@@ -84,7 +84,7 @@ The gate ships as a composite GitHub Action in this repository.
 A workflow step adopts it in its pinned form.
 
 ```yaml
-- uses: david-engelmann/almanac@v0.1.0
+- uses: david-engelmann/almanac-ai@v0.1.0
   with:
     site: .
     fail-at: major
