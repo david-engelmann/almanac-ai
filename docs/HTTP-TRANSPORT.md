@@ -34,10 +34,19 @@ implements. Every request
 carries a _meta block naming io.modelcontextprotocol/protocolVersion
 with the revision, the client identity and the client
 capabilities, because identity travels per request now, not in a
-handshake. The discover result is read for the same fields the
+handshake. The Final transport text also requires the
+MCP-Protocol-Version header on every POST, matching the _meta
+value, and the standard request headers, Mcp-Method on every
+request and Mcp-Name on a read; the probe sends all three on the
+stateless path (the forty-second slice proved the baseline
+against the Final text and closed the gap an earlier draft
+understanding had left, under which the version header was not
+sent). The discover result is read for the same fields the
 initialize result carried, serverInfo and protocolVersion, and a
 result that omits the version is recorded under the revision the
-probe offered.
+probe offered. A result carrying resultType input_required is an
+interim answer asking for input the probe cannot give, and the
+request fails rather than being reduced as final.
 
 Deployed servers still run the earlier revisions, so the probe
 keeps the stateful ladder as its fallback. A server that does not
@@ -88,7 +97,8 @@ One probe run against one MCP entry proceeds in this order.
 2. POST server/discover with the _meta block. Record the HTTP
    status and the protocolVersion and serverInfo from the result.
    On a result, walk the lists statelessly, each request carrying
-   the _meta block, no session, no version header, no initialized
+   the _meta block, no session, the version header at the current
+   revision and the standard request headers, no initialized
    notification, no DELETE.
 3. When discover is answered method not found, in the JSON-RPC
    error or as an HTTP 404 or 405, the server predates the

@@ -30,8 +30,8 @@ use ureq::Agent;
 
 use crate::probe::{
     CURRENT_PROTOCOL_VERSION, LIST_KINDS, MAX_PAGES, OFFERED_PROTOCOL_VERSION, RESPONSE_CAP_BYTES,
-    discover_params, failed_snapshot, handshake_snapshot, is_method_not_found, list_params,
-    request_meta,
+    discover_params, failed_snapshot, handshake_snapshot, is_input_required, is_method_not_found,
+    list_params, request_meta,
 };
 use crate::sse;
 
@@ -42,6 +42,56 @@ const TRANSPORT: &str = "streamable-http";
 /// session DELETE courtesy, the endpoint's only requests.
 fn bearer(token: &str) -> String {
     format!("Bearer {token}")
+}
+
+/// A value's form as an Mcp-Name header under the
+/// 2026-07-28 transport: plain when every character is
+/// visible ASCII or an inner space or tab and the value
+/// does not itself wear the sentinel's shape, otherwise
+/// the base64 sentinel over the value's UTF-8 bytes.
+fn header_value(value: &str) -> String {
+    let plain = !value.is_empty()
+        && value
+            .chars()
+            .all(|c| ('!'..='~').contains(&c) || c == ' ' || c == '\t')
+        && !value.starts_with([' ', '\t'])
+        && !value.ends_with([' ', '\t'])
+        && !(value.starts_with("=?base64?") && value.ends_with("?="));
+    if plain {
+        value.to_string()
+    } else {
+        format!("=?base64?{}?=", base64_encode(value.as_bytes()))
+    }
+}
+
+/// Standard-alphabet base64 with padding, the header
+/// sentinel's encoding. Hand-rolled: the crate's other
+/// base64 is the URL-safe JWS form in almanac-core,
+/// which is a different alphabet and no padding.
+fn base64_encode(bytes: &[u8]) -> String {
+    const ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for chunk in bytes.chunks(3) {
+        let b = [
+            chunk[0],
+            *chunk.get(1).unwrap_or(&0),
+            *chunk.get(2).unwrap_or(&0),
+        ];
+        let n = u32::from_be_bytes([0, b[0], b[1], b[2]]);
+        out.push(ALPHABET[(n >> 18) as usize & 63] as char);
+        out.push(ALPHABET[(n >> 12) as usize & 63] as char);
+        out.push(if chunk.len() > 1 {
+            ALPHABET[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            ALPHABET[n as usize & 63] as char
+        } else {
+            '='
+        });
+    }
+    out
 }
 
 fn build_agent() -> Agent {
@@ -68,9 +118,12 @@ struct RpcOutcome {
 
 /// One endpoint conversation: the URL every request
 /// posts to, and the riders its requests carry. The
-/// session and the version exist only on the legacy
-/// ladder, the token only when the publisher supplied
-/// one, and all four travel together through the entry
+/// session exists only on the legacy ladder; the
+/// version rides both paths, the current revision on
+/// the stateless one and the negotiated one on the
+/// ladder, as each transport text requires its
+/// header; the token only when the publisher supplied
+/// one; and all four travel together through the entry
 /// walk, the ladder, the list walk, and each request,
 /// so they are one value rather than four arguments
 /// repeated at every layer.
@@ -79,6 +132,12 @@ struct Conversation<'a> {
     session: Option<&'a str>,
     version: Option<&'a str>,
     token: Option<&'a str>,
+    /// Whether this conversation speaks the current
+    /// revision statelessly. The standard request
+    /// headers key on the path, never on the version
+    /// value, so a ladder server claiming the current
+    /// version at initialize cannot switch them on.
+    stateless: bool,
 }
 
 fn rpc(
@@ -110,6 +169,19 @@ fn rpc(
     }
     if let Some(version) = conversation.version {
         request = request.header("MCP-Protocol-Version", version);
+    }
+    // The 2026-07-28 transport's standard request headers
+    // ride the stateless path only: Mcp-Method on every
+    // request, Mcp-Name on the one named request the probe
+    // makes. The legacy ladder speaks the earlier revisions
+    // as they were and carries neither.
+    if conversation.stateless {
+        request = request.header("Mcp-Method", method);
+        if method == "resources/read"
+            && let Some(uri) = params.get("uri").and_then(|v| v.as_str())
+        {
+            request = request.header("Mcp-Name", header_value(uri));
+        }
     }
     let mut response = request
         .send_json(&payload)
@@ -637,10 +709,10 @@ enum ListWalk {
 /// Walk the four lists into the snapshot over HTTP, following
 /// pagination to completion. Under the current revision the
 /// requests are stateless, identity in the meta block, no
-/// session and no version header. Under the earlier revisions
-/// the session and the negotiated version header ride along.
-/// Both shapes share this walk, because a partial list is a
-/// wrong list under either.
+/// session, and the version and standard headers ride along.
+/// Under the earlier revisions the session and the negotiated
+/// version header ride along. Both shapes share this walk,
+/// because a partial list is a wrong list under either.
 fn walk_lists(
     agent: &Agent,
     conversation: &Conversation,
@@ -703,6 +775,15 @@ fn walk_lists(
                 return ListWalk::Done;
             }
             let page = message.get("result").cloned().unwrap_or(Value::Null);
+            if is_input_required(&page) {
+                snapshot.failure = Some(ProbeFailure {
+                    step: method.into(),
+                    detail: format!(
+                        "server answered {method} with an input request the probe cannot answer"
+                    ),
+                });
+                return ListWalk::Done;
+            }
             kind.apply(snapshot, &page);
             match page.get("nextCursor").and_then(|v| v.as_str()) {
                 Some(next) if Some(next) != cursor.as_deref() => {
@@ -798,6 +879,7 @@ fn read_resource_contents_http(
             continue;
         }
         if let Some(result) = message.get("result")
+            && !is_input_required(result)
             && let Some(hash) = contents_hash(result)
         {
             snapshot.resource_contents.insert(uri, hash);
@@ -882,8 +964,9 @@ fn entry_walk(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutcome {
     let conversation = Conversation {
         url,
         session: None,
-        version: None,
+        version: Some(CURRENT_PROTOCOL_VERSION),
         token,
+        stateless: true,
     };
     let outcome = match rpc(
         agent,
@@ -923,6 +1006,13 @@ fn entry_walk(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutcome {
         };
         return EntryOutcome::Snapshot(failed_snapshot(TRANSPORT, "server/discover", detail));
     };
+    if is_input_required(result) {
+        return EntryOutcome::Snapshot(failed_snapshot(
+            TRANSPORT,
+            "server/discover",
+            "server answered server/discover with an input request the probe cannot answer".into(),
+        ));
+    }
     let mut snapshot = handshake_snapshot(TRANSPORT, result, true);
     if snapshot.server_name.is_empty() {
         return EntryOutcome::Snapshot(failed_snapshot(
@@ -963,6 +1053,7 @@ fn initialize_ladder(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutc
         session: None,
         version: None,
         token,
+        stateless: false,
     };
     let init = match rpc(
         agent,
@@ -1010,6 +1101,13 @@ fn initialize_ladder(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutc
         ));
     }
     let result = init_message.get("result").cloned().unwrap_or(Value::Null);
+    if is_input_required(&result) {
+        return EntryOutcome::Snapshot(failed_snapshot(
+            TRANSPORT,
+            "initialize",
+            "server answered initialize with an input request the probe cannot answer".into(),
+        ));
+    }
     let negotiated = result
         .get("protocolVersion")
         .and_then(|v| v.as_str())
@@ -1031,6 +1129,7 @@ fn initialize_ladder(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutc
         session,
         version,
         token,
+        stateless: false,
     };
     if let Ok(outcome) = rpc(
         agent,
@@ -1074,4 +1173,29 @@ fn initialize_ladder(agent: &Agent, url: &str, token: Option<&str>) -> EntryOutc
         let _ = delete.call();
     }
     EntryOutcome::Snapshot(snapshot)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{base64_encode, header_value};
+
+    #[test]
+    fn header_values_encode_only_when_they_must() {
+        // Plain ASCII rides as itself, the fixture's own
+        // resource URIs among them.
+        assert_eq!(
+            header_value("resource://demo/scene"),
+            "resource://demo/scene"
+        );
+        assert_eq!(header_value("with space"), "with space");
+        // Non-ASCII, edge whitespace, and a value wearing
+        // the sentinel's own shape all take the sentinel.
+        assert_eq!(header_value(" padded "), "=?base64?IHBhZGRlZCA=?=");
+        assert_eq!(
+            header_value("=?base64?literal?="),
+            "=?base64?PT9iYXNlNjQ/bGl0ZXJhbD89?="
+        );
+        assert_eq!(base64_encode(b"Hello"), "SGVsbG8=");
+        assert_eq!(base64_encode(&[0xfb, 0xff]), "+/8=");
+    }
 }
