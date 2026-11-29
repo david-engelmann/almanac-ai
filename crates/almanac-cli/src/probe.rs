@@ -397,6 +397,16 @@ pub fn prompt_surfaces(result: &Value) -> Vec<PromptSurface> {
         .unwrap_or_default()
 }
 
+/// True when a result is an interim input request under the
+/// 2026-07-28 core (resultType "input_required"). The probe
+/// declares no client capabilities and cannot answer input
+/// requests, so such a result is never reduced as final: a
+/// missing resultType is an earlier-protocol result and reads
+/// as complete, as the revision's changelog requires.
+pub fn is_input_required(result: &Value) -> bool {
+    result.get("resultType").and_then(|t| t.as_str()) == Some("input_required")
+}
+
 /// True when a JSON-RPC error is method-not-found, which for the
 /// optional list methods means an empty set, not a failure.
 pub fn is_method_not_found(response: &Value) -> bool {
@@ -550,7 +560,13 @@ impl StdioClient {
                     }
                     return Err(format!("server answered {method} with error {error}"));
                 }
-                return Ok(value.get("result").cloned().unwrap_or(Value::Null));
+                let result = value.get("result").cloned().unwrap_or(Value::Null);
+                if is_input_required(&result) {
+                    return Err(format!(
+                        "server answered {method} with an input request the probe cannot answer"
+                    ));
+                }
+                return Ok(result);
             }
         }
     }

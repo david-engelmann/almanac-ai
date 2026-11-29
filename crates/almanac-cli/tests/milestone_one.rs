@@ -446,7 +446,9 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
             // from, so the family is these two names and no
             // prefix test widens it silently (the
             // thirty-first slice's ruling).
-            let speaks_2026 = mode == "open-2026" || mode == "open-2026-reads-protected";
+            let speaks_2026 = mode == "open-2026"
+                || mode == "open-2026-reads-protected"
+                || mode == "open-2026-input-required";
             // The credential mode serves the walk only to the
             // request carrying the fixture's token, and
             // challenges everything else.
@@ -468,17 +470,46 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
             let method_name = request.get("method").and_then(|v| v.as_str()).unwrap_or("");
             log.lock().expect("log lock").push(method_name.to_string());
             // The current revision's mode is strict the other
-            // way: a stateless request carries no session id and
-            // no protocol version header, and identity rides in
-            // the _meta block on every call, so the fixture
-            // refuses the headers and requires the meta.
+            // way: a stateless request carries no session id,
+            // and the Final transport text requires the version
+            // header matching the _meta block, Mcp-Method on
+            // every request, and Mcp-Name on a read, so the
+            // fixture refuses a session header and requires the
+            // rest (the forty-second slice's proof; the draft
+            // understanding this fixture first encoded, that a
+            // stateless request carries no version header, did
+            // not survive into the Final text).
             if speaks_2026 {
                 let request_id = request
                     .get("id")
                     .cloned()
                     .unwrap_or(serde_json::Value::Null);
-                if headers.contains("mcp-session-id:") || headers.contains("mcp-protocol-version:")
-                {
+                // The version header must equal the _meta
+                // protocolVersion exactly, the transport
+                // text's own comparison, not a prefix of it.
+                let header_version = headers
+                    .lines()
+                    .find_map(|line| line.strip_prefix("mcp-protocol-version:"))
+                    .map(|v| v.trim());
+                let meta_version = request
+                    .get("params")
+                    .and_then(|p| p.get("_meta"))
+                    .and_then(|m| m.get("io.modelcontextprotocol/protocolVersion"))
+                    .and_then(|v| v.as_str());
+                let header_mismatch = headers.contains("mcp-session-id:")
+                    || header_version.is_none()
+                    || header_version != meta_version
+                    || !headers.contains(&format!("mcp-method: {method_name}"))
+                    || (method_name == "resources/read"
+                        && !headers.contains(&format!(
+                            "mcp-name: {}",
+                            request
+                                .get("params")
+                                .and_then(|p| p.get("uri"))
+                                .and_then(|v| v.as_str())
+                                .unwrap_or("")
+                        )));
+                if header_mismatch {
                     respond(
                         stream,
                         400,
@@ -486,7 +517,7 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                         "",
                         &serde_json::json!({
                             "jsonrpc": "2.0", "id": request_id,
-                            "error": {"code": -32602, "message": "stateless requests carry no session or version header"}
+                            "error": {"code": -32020, "message": "header mismatch"}
                         })
                         .to_string(),
                     );
@@ -557,6 +588,20 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                 .and_then(|c| c.as_str())
                 .map(String::from);
             let payload = match method_name {
+                "server/discover" if speaks_2026 && mode == "open-2026-input-required" => {
+                    serde_json::json!({
+                        "jsonrpc": "2.0", "id": id,
+                        "result": {
+                            "resultType": "input_required",
+                            "inputRequests": {
+                                "confirm": {
+                                    "method": "elicitation/create",
+                                    "params": {"message": "confirm", "requestedSchema": {}}
+                                }
+                            }
+                        }
+                    })
+                }
                 "server/discover" if speaks_2026 => serde_json::json!({
                     "jsonrpc": "2.0", "id": id,
                     "result": {
@@ -724,6 +769,34 @@ fn http_clean_then_planted_breaks() {
     assert!(
         stdout.contains("tool-schema-changed"),
         "report was {stdout}"
+    );
+}
+
+#[test]
+fn http_input_required_discover_fails_the_probe() {
+    // The forty-second slice: an interim input_required
+    // result is not a surface. The probe declares no
+    // capabilities and cannot answer input requests, so
+    // the run fails at server/discover naming that,
+    // rather than reducing the interim result into an
+    // empty surface the server never stated. The header
+    // proof stands elsewhere in this suite, in the tests
+    // that run the fixture's strict 2026 modes, which
+    // refuse any stateless request whose version,
+    // method, or read-name header is wrong.
+    let (url, mode) = start_http_fixture();
+    let site = temp_site("http-input-required");
+    let (code, _, stderr) = generate_http(&site, &url);
+    assert_eq!(code, 0, "generate failed with {stderr}");
+    let (code, stdout, _) = check_http(&site, &url);
+    assert_eq!(code, 0, "clean check failed with {stdout}");
+
+    *mode.lock().expect("mode") = "open-2026-input-required".to_string();
+    let (code, stdout, stderr) = check_http(&site, &url);
+    assert_ne!(code, 0, "input_required must not check clean: {stdout}");
+    assert!(
+        format!("{stdout}{stderr}").contains("input request the probe cannot answer"),
+        "report was {stdout} {stderr}"
     );
 }
 

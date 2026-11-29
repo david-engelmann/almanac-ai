@@ -6438,3 +6438,198 @@ version string, no flag, and the Action's
 crates.io install step correctly stands
 unchanged, the rename being of the repo and not
 of the crates.
+
+## Forty-second slice: the 2026-07-28 baseline, proven (design, 2026-11-29)
+
+Charged by Main 2026-11-29 from the standards
+census (items 29 and 30, rank 2): prove the
+transport baseline against the MCP revision
+2026-07-28 changelog item by item at the primary
+source, and both server-card placements against
+SEP-2127 Final, recording what changed, what
+already conformed, and what stands deprecated in
+this surface. The census's premise needs one
+correction at the head: the re-baseline it calls
+unproven did land, on 2026-11-23 (transport
+re-baseline, main ba93b3b; card placements,
+5961c4b, reconciled to the Final schema in PR
+#2). What was missing is exactly what this slice
+supplies, the item-by-item proof against the
+primary texts, and the proof found real work.
+
+The audit read the changelog and the Streamable
+HTTP transport text at
+modelcontextprotocol.io/specification/2026-07-28
+and SEP-2127 at its Final text, against the
+probe code as it stands. Two gaps, both in the
+HTTP transport's stateless path:
+
+First, the version header. The 2026-07-28
+transport requires every POST to carry
+MCP-Protocol-Version matching the _meta
+protocolVersion, and a server that does not
+support earlier clients must reject a request
+without it. The probe sends that header only on
+the legacy ladder, with the negotiated version;
+the stateless conversations carry version None,
+so a strict 2026-07-28 server would refuse the
+probe's first request. The fix: the stateless
+conversations carry the current version, so the
+header rides every stateless POST with the same
+value the _meta block already states.
+
+Second, the standard request headers. The same
+text requires Mcp-Method on all requests and
+Mcp-Name on resources/read (from params.uri),
+with a base64 sentinel encoding for values that
+are not plain-ASCII safe. The probe sends
+neither. The fix: rpc sends Mcp-Method with the
+request's method on the stateless path, and
+Mcp-Name with the read's URI on resources/read,
+encoded under the sentinel rule when the URI is
+not header-safe. The legacy ladder is untouched
+by both fixes: it speaks the earlier revisions
+as they were, headers included.
+
+Third, a posture the proof makes a behavior.
+Results now carry resultType; an input_required
+result is an interim answer asking the client
+for input, and the probe declares no
+capabilities and cannot answer. Where a result
+is accepted today (the stdio request, the HTTP
+list page, the HTTP read, the discover result),
+an input_required result will fail that request
+in the ordinary error form rather than be
+reduced as final, because reducing it would
+record an empty surface the server never
+stated. A missing resultType is treated as
+complete, as the changelog requires for
+earlier-protocol servers.
+
+The proof stands in the fixture: its 2026 modes
+enforce the header rules as a strict server
+would, refusing a stateless POST whose version
+header is absent or mismatched, whose
+Mcp-Method disagrees with the body's method, or
+whose read lacks the Mcp-Name its URI requires,
+so the existing end-to-end suite passing is the
+conformance shown, not asserted. The closure
+table for every remaining changelog item, and
+for SEP-2127's placements and shape, stands in
+this slice's as-built with its code evidence
+item by item.
+
+### As built (2026-11-29)
+
+Built as charged on landed main 064a7734, the
+base re-verified before the reviews: every file
+outside the slice is blob-identical to the
+landed tree, and the working record differs from
+the landed DECISIONS by exactly this slice's own
+entry appended. A CLAIM notice naming the audit
+surface was filed in the fleet-records
+coordination log before the build and verified
+on the remote. The local evidence stands beside
+the hosted gate: a full compile of the crate and
+its tests clean, format clean, the HTTP end-to-
+end family green twice over (before and after
+the fix pass), and the header-encoding unit test
+green. The three reviews ran on the file-based
+route and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 2 minor), standards PASS (0
+critical, 0 major, 2 minor), red team FAIL on
+one major, that the HTTP ladder's initialize
+result was a fifth result seam standing
+unguarded against an interim input request. The
+fix pass closes it and the minors in substance:
+the initialize result is guarded like every
+other seam; the standard headers now key on a
+stateless flag carried by the conversation
+itself rather than on the version value, so a
+ladder server claiming the current version at
+initialize cannot switch them on; the fixture
+compares the version header against the
+request's own _meta value exactly; the stale
+walk comment and the new test's overstated
+comment are corrected. One red-team minor stands
+recorded as a bound on the proof rather than a
+defect: the fixture's only resource URI is
+ASCII, so the sentinel-encoded Mcp-Name form
+rests on the unit test, never exercised end to
+end.
+
+The closure itself, item by item against the
+2026-07-28 changelog and SEP-2127 Final.
+
+Changed by this slice. The version header now
+rides every stateless POST at the current
+revision, matching the _meta block, where it
+previously rode only the ladder. Mcp-Method
+rides every stateless request and Mcp-Name the
+read, under the sentinel encoding, where neither
+was sent. An input_required result fails the
+request at all five seams where a result is
+accepted, the stdio request, the HTTP discover,
+list page, and read, and the ladder's initialize
+result, where the enumeration originally named
+four. The test fixture's 2026 modes enforce the
+header rules as a strict server would, answering
+with the HeaderMismatch code, where they
+previously refused the version header under a
+draft understanding the Final text reversed; the
+transport note is corrected to the Final text in
+the same places.
+
+Already conformed, verified in the code. The
+stateless core: discover is the entry, every
+request carries the _meta block with the
+protocol version, the client identity, and empty
+client capabilities, no initialize is sent on
+the current path, and no session header exists
+there, the session living only on the ladder.
+Nothing subscribes and no GET stream is opened,
+so the subscriptions/listen replacement has
+nothing to replace here. The removed methods are
+never sent: no ping, no logging/setLevel, no
+notifications/roots/list_changed, anywhere in
+the source. Tasks were never used, so their move
+to an extension touches nothing. No
+Last-Event-ID is ever sent, so the resumability
+removal is already the behavior. Results without
+a resultType reduce as complete, as the
+changelog requires for earlier servers. The only
+error code the probe branches on is -32601, so
+the resource-not-found renumber is inert here.
+The cacheable-result fields, ttlMs and
+cacheScope, are server-side result fields the
+probe's parsing tolerates without requiring. For
+SEP-2127: both placements are fetched, the
+endpoint-adjacent path the SEP reserves as
+recommended and the legacy well-known path the
+scanners request, each digest-bound per URL;
+cards are read for identity and remotes only,
+never for primitives or capabilities, which the
+Final text excludes from cards; on disagreement
+the live discover result wins, the SEP's own
+preference; the card shape stands as reconciled
+to the Final schema in PR #2, and the digest
+story is unchanged.
+
+Deprecated in this surface, stated plainly.
+Roots, Sampling, and Logging were never adopted:
+the client capabilities are empty, there are no
+roots or sampling handlers, and nothing calls
+logging, so there is nothing to retire. The
+HTTP+SSE transport is never opened; a card may
+still advertise an sse remote, which the probe
+reads as card data and never speaks, and reading
+an advertisement is not adopting a transport.
+OAuth Dynamic Client Registration is never used;
+the authentication ladder reads the RFC 9728 and
+RFC 8414 discovery documents only. The one
+deprecated-era shape the probe does speak is
+the 2025 ladder itself, initialize and sessions
+included, kept strictly as an evidence-gated
+fallback for servers that predate discover, as
+recorded since the re-baseline.
