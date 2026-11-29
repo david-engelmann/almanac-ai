@@ -5,7 +5,7 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 description = "Core library for almanac, the drift gate for agent discovery catalogs. Catalog model, generation rules, baseline format and drift logic, free of network and filesystem code."
-repository = "https://github.com/david-engelmann/almanac"
+repository = "https://github.com/david-engelmann/almanac-ai"
 readme = "../../README.md"
 keywords = ["ard", "agent-discovery", "mcp", "drift", "ci"]
 

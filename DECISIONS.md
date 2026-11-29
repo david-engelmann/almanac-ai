@@ -6354,3 +6354,87 @@ section stands as the design under review; when
 the tag is cut, the seat executes it without
 waiting for a further charge, the charge being
 this design's approval.
+
+## Forty-first slice: the rename follow (design, 2026-11-29)
+
+Charged by Main 2026-11-29 as its own slice, not
+folded into the first-release work. The GitHub
+repo was renamed on David's ruling from
+david-engelmann/almanac to
+david-engelmann/almanac-ai, the -ai form his own
+pick. GitHub redirects the old path, so nothing
+is broken; what the rename leaves behind is
+four live references naming a name the project
+no longer carries, and this slice corrects them
+to the canonical form while the correction is
+three lines rather than a habit.
+
+The changes are exactly: the README adoption
+section's pinned Action reference, from
+david-engelmann/almanac@v0.1.0 to
+david-engelmann/almanac-ai@v0.1.0; the repository
+field in both crates' manifests, from the old
+URL to https://github.com/david-engelmann/almanac-ai;
+the contract test that pins the reference,
+asserting the new form; and a fourth the seat's
+own sweep for remaining references found after
+the first three were named, the generated CI
+workflow text the tool writes into a publisher's
+repo, whose install step clones the old path.
+That last one is the most consequential of the
+four: it is text the product emits, copied into
+other people's repositories, and it is corrected
+on the same reasoning. The historical mentions
+in DESIGN and in this record stand as written:
+they describe the repo as it was named when
+those entries were made, and rewriting history
+to match a rename would falsify the record the
+same way rewriting it for any other later fact
+would. The fortieth slice's fifth step reads the
+pinned reference when the first tag lands; after
+this slice it reads the canonical name, and the
+tag's version check is untouched, the rename
+changing the repo's name and nothing about its
+versions.
+
+### As built (2026-11-29)
+
+Built as charged on landed main d79bc6d5, the
+base re-verified before the reviews: every file
+outside the slice is blob-identical to the
+landed tree, and the working record differs from
+the landed DECISIONS by exactly this slice's own
+entry appended. The coordination protocol's
+first use from this seat stands ahead of the
+build in the record's margin: a CLAIM notice
+naming this slice's surface and base was written
+to the fleet-records coordination log through
+the Git Data API route and verified on the
+remote, the fleet's board carrying no claim
+against any surface here. All four references
+now read in the canonical form, the README pin,
+both manifest repository fields, and the
+generated wiring's install step, the last found
+by the seat's own sweep after the charge named
+three and corrected in the design above before
+the reviews ran. The three reviews ran on the
+file-based route and were read firsthand from
+the written report. Verdicts: spec fidelity PASS
+(0 critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 0 minor, the review lane's
+own sweep finding the old form only in the
+historical mentions that stand and in this
+entry's from-quotations), red team PASS (0
+critical, 0 major, 2 minor). The fix pass closes
+the minors in substance: the design's lead now
+counts the references as four, as its own
+enumeration does; the contract test pins the old
+pin's absence beside the new form's presence;
+and the generated wiring's install URL, the most
+consequential reference and previously pinned by
+no test, is now asserted in the migration test
+that writes the wiring. Nothing else moved: no
+version string, no flag, and the Action's
+crates.io install step correctly stands
+unchanged, the rename being of the repo and not
+of the crates.

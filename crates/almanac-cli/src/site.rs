@@ -3384,7 +3384,7 @@ fn write_ci(
         _ => String::new(),
     };
     let text = format!(
-        "name: almanac\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 5 * * 1\"\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Install almanac\n        run: cargo install --git https://github.com/david-engelmann/almanac almanac-cli --locked\n      - name: Repo mode check\n        run: almanac check --site {site_display}\n{live}"
+        "name: almanac\n\non:\n  pull_request:\n  schedule:\n    - cron: \"17 5 * * 1\"\n\njobs:\n  check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - name: Install almanac\n        run: cargo install --git https://github.com/david-engelmann/almanac-ai almanac-cli --locked\n      - name: Repo mode check\n        run: almanac check --site {site_display}\n{live}"
     );
     write_file(path, text.as_bytes())?;
     notes.push(format!("CI wiring written to {}", path.display()));

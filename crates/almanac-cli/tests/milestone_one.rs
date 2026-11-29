@@ -1191,6 +1191,14 @@ fn migrate_carries_tool_claims_unverified_from_a_final_card() {
         stdout.contains("carried unverified"),
         "the report must say the claims carried unverified, report was {stdout}"
     );
+    // The wiring the migration writes installs the
+    // tool from its canonical repo, the forty-first
+    // slice's pin on the generated text.
+    let wiring = std::fs::read_to_string(&ci).expect("CI wiring written");
+    assert!(
+        wiring.contains("cargo install --git https://github.com/david-engelmann/almanac-ai"),
+        "wiring was {wiring}"
+    );
     let migrated: serde_json::Value = serde_json::from_slice(
         &std::fs::read(site.join(".well-known/ard.json")).expect("migrated catalog"),
     )
@@ -4685,7 +4693,8 @@ fn the_readme_carries_the_adoption_contract() {
         .next()
         .expect("the section is bounded by the next heading");
     assert!(
-        section.contains("david-engelmann/almanac@v0.1.0"),
+        section.contains("david-engelmann/almanac-ai@v0.1.0")
+            && !section.contains("david-engelmann/almanac@v0.1.0"),
         "the Action is referenced in its pinned form"
     );
     // The prose pins read on whitespace-normalized
