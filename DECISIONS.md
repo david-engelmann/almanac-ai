@@ -6633,3 +6633,110 @@ the 2025 ladder itself, initialize and sessions
 included, kept strictly as an evidence-gated
 fallback for servers that predate discover, as
 recorded since the re-baseline.
+
+## Forty-third slice: the census follow-on charges, recorded (2026-11-29)
+
+The standards census of 2026-11-29 queued three
+further charges for this repo behind the rank 2
+closure the forty-second slice discharged. Each
+is a records charge by its own terms, and each
+is discharged here on evidence read firsthand,
+with one correction the evidence required.
+
+Rank 4 (ARD, item 33): keep dual-path generation
+and drift as the core, and record the DAWN
+drafts as the watch item they are, not as a
+rebuild trigger. The dual path stands as the
+core since milestone one: one internal model
+writes both well-known paths and the check
+fails on their divergence. The watch item
+already stands in this record, at the
+applicability charges' third charge: the three
+-00 drafts, the working group's 2026-11-19
+discussion, the chairs keeping catalog work out
+of scope, and the named trigger (adoption, or a
+manifest shape diverging from the v0.91
+envelope) under which the catalog model gets a
+second look. The census adds a framing caution,
+that ARD's Linux Foundation framing in the
+research dossier is unconfirmed and the
+verifiable standards track is the DAWN working
+group; this repo's own record carries no such
+framing (verified by search across the record
+and the docs), so there is nothing here to
+correct, and the charge closes as recorded.
+
+Rank 13 (schema.org, item 21): note version 30.x
+as the vocabulary baseline for any catalog
+enrichment work; no build. Noted: schema.org
+30.1 (2026-09-16) is the baseline any future
+enrichment starts from. No enrichment work
+exists today (verified: no schema.org reference
+anywhere in the code or the docs), so the note
+binds nothing current; it exists so that when
+enrichment opens, it opens against 30.x and not
+against a remembered older version.
+
+Rank 14 (A2A, item 34): target both A2A 1.0.1
+card shapes when generation work opens, and
+record the media-type distinction so no
+validator is built on the wrong term. The
+distinction, from the census's primary-source
+reading: no A2A version defines a dedicated
+media type for the card document itself, which
+is application/json; application/a2a+json is
+the HTTP binding's protocol media type; and
+application/a2a-agent-card+json is ARD's type
+term for cards inside ARD entries, not an A2A
+content type. A2A's current release is v1.0.1
+and 1.1 is roadmap-only. This corrects the
+standing watch item at the applicability
+charges' third charge, which states that A2A
+1.1 defines that media type: it does not, on
+the primary source, and the item's instruction
+is restated accordingly. The earlier wording
+stands in its own entry as written; this entry
+is the correction of record. The code needs no
+correction: the term is used in its correct
+home, as the ARD entry type that dispatches
+the A2A comparison in the drift engine and
+constructs A2A entries at generation, never as
+a served content type the reader demands. When
+A2A card generation opens, it targets both
+1.0.1 card shapes, and no validator is to treat
+the ARD term as the card document's type.
+
+### As built (2026-11-29)
+
+Staged on landed main 00fafd6b, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the records
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major, 0
+minor, every claim in the entry verified
+against the code and the record firsthand,
+including the term's third use the entry did
+not name, the migrate dispatch, which is the
+same entry-type use and changes nothing),
+red team PASS (0 critical, 0 major, 1 minor).
+The minors stand as follows: the rank 4
+discharge works by reference to the standing
+watch item with its substance restated, which
+the review confirms discharges the charge as
+written; and the entry's first draft borrowed
+the design record's word for the dual-path
+write, where the mechanism is two sequential
+writes backstopped by the divergence check,
+so the word is dropped from this entry and the
+sentence states the mechanism. With this
+entry, every census charge naming this repo
+(ranks 2, 4, 13, and 14) stands discharged on
+record.
