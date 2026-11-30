@@ -9,6 +9,76 @@ disagree, agents get sent to tools that no longer exist and never
 learn about the ones that do. almanac exists to catch that the moment
 it happens.
 
+## Run it from a clone
+
+The script below builds the CLI and two small stdio fixture
+servers, generates a catalog from the first, checks it clean,
+then checks it against a twin whose one tool was renamed in
+source. It writes only inside a temporary directory.
+
+```sh
+git clone https://github.com/david-engelmann/almanac-ai
+cd almanac-ai
+sh examples/drift-demo.sh
+```
+
+The clean check exits 0 with no findings. The renamed twin fails
+the gate. This is the last step of the real output; the whole run
+is in [examples/drift-demo.out](examples/drift-demo.out).
+
+```text
+$ almanac check --site site --command fixture_server_renamed
+{
+  "mode": "live",
+  "counts": {
+    "CRITICAL": 2,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "kind": "announced-tool-missing",
+      "entry": "urn:air:example.com:mcp:telorama",
+      "detail": "catalog announces tool render_scene, live server does not serve it"
+    },
+    {
+      "severity": "CRITICAL",
+      "kind": "unannounced-tool-served",
+      "entry": "urn:air:example.com:mcp:telorama",
+      "detail": "live server serves tool render_scenes, catalog never announced it"
+    }
+  ]
+}
+exit 1
+```
+
+## Scope and boundaries
+
+| almanac does | almanac does not |
+| --- | --- |
+| Generate the ARD catalog at /.well-known/ard.json and the legacy /.well-known/ai-catalog.json from one model | Remove the legacy path on its own |
+| Record a baseline of what the server served at generation | Treat a broken gate as a pass: a check that could not run exits 2 |
+| Compare catalog, baseline and live surface, and exit 1 at or above the chosen severity | Fetch remote documents on an offline check: only a run with an HTTP target or --fetch-remote fetches |
+| Probe a protected surface live with a credential from the environment | Take a credential from an argument or a file |
+| Verify a legacy ai-catalog.json before migrating it | Silently carry or drop an entry that fails verification |
+
+## Related repos
+
+- [telorama](https://github.com/david-engelmann/telorama), the
+  stdio MCP server the design gate's cheapest failure test ran
+  against (docs/DESIGN.md, section 9).
+
+## Docs
+
+- [docs/DESIGN.md](docs/DESIGN.md), the design record.
+- [docs/HTTP-TRANSPORT.md](docs/HTTP-TRANSPORT.md), the Streamable
+  HTTP probe and the authenticated path.
+- [DECISIONS.md](DECISIONS.md), decisions and named work.
+- [examples/](examples/), the runnable drift demo and its output.
+
 ## What it does
 
 almanac generates a publisher catalog from a project's live server
