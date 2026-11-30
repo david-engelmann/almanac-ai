@@ -6740,3 +6740,117 @@ sentence states the mechanism. With this
 entry, every census charge naming this repo
 (ranks 2, 4, 13, and 14) stands discharged on
 record.
+
+## Forty-fourth slice: the release-readiness audit (2026-11-30)
+
+The fortieth slice armed a protocol for the
+first tag, and its preflight was last verified
+against an older main. This audit re-verifies
+every fact the tag and the crates.io
+publication will rely on, against landed main
+cdccc776, and proves the one part that reading
+alone cannot: that both crates package.
+
+The tag gate, read in the release workflow
+itself: the gate job extracts the version from
+the first version line of the CLI crate's
+manifest and requires the tag to read v plus
+that version exactly. The manifest reads
+0.1.0, so the first tag is v0.1.0, and a tag
+naming anything else fails the gate before
+anything builds.
+
+The publication metadata, read in both
+manifests at this main: each crate carries its
+own description, the canonical repository, the
+readme at the workspace root, five keywords,
+and the workspace license (MIT OR Apache-2.0,
+with both license files present at the root);
+the CLI adds its category and its binary name.
+The workspace dependency on the core crate
+carries a version beside its path, which is
+what lets the CLI publish at all.
+
+The packaging proof, run in a per-repo
+Codespace on this exact main so the small
+local box carried none of it: cargo package
+packaged and verified both crates, exit 0,
+each packaged crate building standalone from
+its packaged form. A publish dry run of the
+core crate then reached the upload step and
+stopped only because the run was a dry run.
+The same dry run for the CLI fails today for
+exactly one reason, that the core crate is
+not on crates.io yet, which fixes the
+publication order mechanically: core first,
+then the CLI, and the Action's install step
+(which installs the CLI from crates.io at the
+pinned version) can only resolve after both.
+That ordering is the state the fortieth
+protocol already records as reportable, not
+a failure.
+
+The build job the protocol's second and
+third steps rest on, also read at this main:
+a three-target matrix (Linux, Windows,
+macOS), a locked release build of the CLI,
+both smoke steps the thirty-seventh slice
+added, and packages named for the tag and
+the target beside a checksums file, which is
+the asset set the protocol promises to
+verify.
+
+The remaining pins agree at this main: the
+Action's version input defaults to 0.1.0 and
+the README's pinned Action reference names
+the canonical repo at v0.1.0. No defect was
+found, so this slice changes no code and no
+workflow; what it retires is the staleness of
+the preflight, which now stands verified at
+the main the first tag will actually be cut
+from.
+
+### As built (2026-11-30)
+
+Staged on landed main cdccc776, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the audit
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote (its first filing
+hit the notices race the fleet knows and was
+re-filed by the contents route). The
+Codespace built for the packaging proof was
+stopped the moment its runs finished, under
+the rotation discipline. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+0 minor, every claim verified line by line
+against the workflow, the manifests, the
+license files, the Action, and the README),
+red team PASS (0 critical, 0 major, 2
+minors). The minors stand as follows: the
+entry's first draft claimed every preflight
+fact without enumerating the build-job facts
+the protocol's second and third steps rest
+on; those facts were verified in the
+workflow (by the review, and again firsthand
+before this record was written) and the
+entry now names them. The audit never named
+the lockfile, although two release-path
+commands run locked; the review verified the
+committed lock coherent with both manifests,
+so the substance stands and the omission is
+recorded here. And neither the audit nor the
+protocol ever runs the Action end to end as
+a consumer: that seam can only close after
+publication, and it is recorded here as a
+closing step of the fortieth protocol's
+execution, one scratch-repo run against the
+published CLI before the first release is
+reported done.
