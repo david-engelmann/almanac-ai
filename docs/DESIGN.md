@@ -480,10 +480,18 @@ One internal model, two files, written in a single run.
   the media type to be set.
 - The legacy path is /.well-known/ai-catalog.json, carrying the same
   entries array and the same host block, byte identical in content.
-- The two files are generated atomically from the same model. There
-  is no mode that writes one without the other. A check run fails on
-  path divergence, defined as any difference between the two entries
-  arrays, so the pair cannot quietly split after generation.
+- The two files are written in one run from the same model, two
+  sequential writes, not an atomic swap. There is no mode that
+  writes one without the other. A check run fails on path
+  divergence, defined as any difference between the two entries
+  arrays at critical, and at major when the ard.json path stands
+  present with no ai-catalog.json beside it, so the pair cannot
+  quietly
+  split after generation. The mechanism and the missing-file
+  case are corrected and recorded 2026-12-01 by the fifty-fifth
+  slice's reconciliation; an earlier wording of this bullet
+  claimed atomicity the writes never had, the divergence check
+  being the actual backstop.
 - The server card, when the project has an MCP server, lives at two
   locations with identical content. The normative location is the
   one SEP-2127 Final defines, the endpoint's own path with
@@ -495,8 +503,8 @@ One internal model, two files, written in a single run.
   endpoint lives on the site's own origin. A stdio server has no
   endpoint to append to, and an endpoint hosted on another origin
   keeps its normative copy with the server's operator, so those
-  sites carry the well known copy alone and say so in the run's
-  output.
+  sites carry the well known copy alone, saying so in the run's
+  output in the cross-origin case.
   The catalog entry references the card by url at the well known
   path, because that path exists for every transport, including
   stdio servers that have no endpoint URL to append to. The
@@ -511,7 +519,20 @@ One internal model, two files, written in a single run.
   copies carry the same bytes, the entry's one digest binds both,
   and the baseline records both as artifacts of the entry, so a
   copy that diverges or disappears is drift like any other
-  announced artifact.
+  announced artifact. For a protected surface the probe cannot
+  walk, generation adopts the publisher's served card as it
+  stands rather than authoring one, with exactly one gated
+  append: where the card names no endpoint, the run's endpoint
+  is appended to its remotes, a list appended to, the field
+  created when absent, and a present non-list remotes value
+  refusing the completion outright, since completing it would
+  mean replacing a publisher's statement. That three-way
+  completion is the Final-shaped card's; an earlier-shaped card
+  is completed at its endpoint field instead. The adoption
+  posture
+  is the forty-sixth slice's, ratified there, and the refusal
+  the forty-eighth slice's, both recorded 2026-12-01 by the
+  fifty-fifth slice's reconciliation.
 - Canonical form. Keys sorted, two space indent, LF line endings, one
   trailing newline. Same inputs produce the same bytes. This is what
   makes a catalog reviewable in a pull request diff.
@@ -526,8 +547,8 @@ One internal model, two files, written in a single run.
 - Sunset rule. The legacy file is dropped only when both reader
   populations have moved, meaning the ARD spec no longer names the
   predecessor path and the MCP card extension names ard.json. Until
-  then the pair ships. The tool warns about the legacy path's status
-  and never removes it on its own.
+  then the pair ships. The tool notes the legacy path's status in
+  every generation report and never removes it on its own.
 
 Why both paths, in evidence. 52 percent of 527 measured publishers
 still serve only the legacy path, a conformant ARD registry is not
