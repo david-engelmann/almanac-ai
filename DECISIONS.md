@@ -8565,3 +8565,90 @@ plural envelopes included. The design
 stands banked for Main's ruling: close the
 posture as designed behaviour, or charge
 one of the two named builds.
+
+## Sixty-third slice: the ruling recorded, the queue stated (2026-12-01)
+
+Main ruled on the sixty-second slice's
+banked design on 2026-12-01, and this entry
+records the ruling and states what remains.
+The third-party posture is CLOSED as
+designed behaviour, on the banked
+recommendation and its surviving grounds:
+the plural envelopes' judgments as built
+are coherent, the residual asymmetry
+stands stated in the record in one
+sentence, and neither named build earns
+its cost, the gate's removal spending a
+real protection against a hypothetical
+case and the reporting closure duplicating
+a pattern the keyless minors already
+carry. If a genuine third-party envelope
+case ever arrives with evidence, the
+design entry's two build shapes stand
+named for that day. A CLAIM notice naming
+this entry was filed in the fleet-records
+coordination log before the work began.
+
+With the posture closed, the seat's own
+design and build queue stands empty, and
+what remains sits in named hands.
+Publication is the owner's: the
+forty-seventh slice's five-step sequence
+stands recorded and ready, the fortieth
+protocol armed behind it including its
+closing consumer run, and the Action's
+install step unexercised until that day
+exercises it. The dusk.fm reference
+catalog is David's, parked unbuilt as the
+sixtieth slice's record states. The watch
+items stand evidence-gated, none ripe:
+the A2A card shapes past the current
+1.0.1, taken up when A2A card generation
+opens; the next MCP revision, targeted
+for 2027-03-30 in the transport
+re-baseline record; schema.org 30.x as
+the vocabulary baseline for any future
+catalog enrichment; the DAWN drafts,
+whose adoption or divergence reopens the
+catalog model. Two ruled postures stand
+closed above the seat and are named for
+the map's completeness: Amendment D's
+deferral of trust-manifest signing, and
+the agents.txt pointer snippet, recorded
+an unkept v1 intent whose building Main
+ruled not charged. One build debt stands
+conditionally owed: the HTTP form of the
+source-level rename exercise, owed if the
+HTTP fixture ever becomes a shipped
+binary rather than test harness code, the
+condition the first milestone's record
+set and the fifty-ninth slice confirmed
+unmet. The seat holds at readiness on
+this statement; new evidence, a ruling,
+or the owner's word reopens work, and
+nothing on this list is manufactured into
+a slice before its condition arrives.
+
+### As built (2026-12-01)
+
+Staged on landed main b52f26bf. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 2 minors), standards
+PASS (0 critical, 0 major, 1 minor), red
+team PASS (0 critical, 0 major, 1 minor).
+The ruling's record verified faithful to
+the banked design, the withdrawn ground
+not revived, and the red team's full
+sweep of the record found no live item
+the inventory omits. The minors are
+answered in the entry: the A2A shapes and
+the revision date now carry their exact
+attributions, the two ruled postures stand
+named for the map's completeness, and the
+publication sentence's holder compression
+stands as written, the closing run's
+execution being this seat's standing
+charge under the fortieth design, which
+the sentence's protocol reference carries.
