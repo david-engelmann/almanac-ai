@@ -7976,3 +7976,78 @@ triggers, the redirect posture, the metadata
 ladder, the declared-evidence labelling, the
 credential terms) and found nothing else
 stale.
+
+## Fifty-fifth slice: the dual path contract, reconciled (2026-12-01)
+
+DESIGN section 5 states the output contract,
+and two of its sentences had drifted from
+the code while a third subject stood
+recorded only in this file. This slice maps
+the section against the write and check
+code and corrects it. A CLAIM notice naming
+the section was filed in the fleet-records
+coordination log before the work began.
+
+The corrections. The bullet that said the
+pair is generated atomically now states the
+mechanism as it stands: two sequential
+writes from one model in one run, the
+divergence check being the backstop, a
+precision the forty-sixth slice's reviews
+established in this record while the design
+text kept the stronger word. The path
+divergence definition gains its second
+case, the ard.json path present with no
+ai-catalog.json beside it at major, beside
+the entries-differ case at critical. And
+the card paragraph gains the protected
+surface's posture, which the section never
+stated: generation adopts the publisher's
+served card as it stands, with exactly one
+gated append for a card naming no endpoint,
+and a present non-list remotes value
+refusing the completion outright. The
+canonical form, the digest binding and the
+sunset rule read as written against the
+code. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 726c6ff6 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards FAIL (0 critical, 1 major,
+0 minors), red team PASS (0 critical, 0
+major, 2 minors). The spec axis verified the
+whole amendment in code: the two sequential
+writes from one byte string in generate and
+migrate alike, path divergence's two cases
+and their commands, the adoption posture,
+the three-way remotes match and the refusal
+guarding completion rather than publication.
+The standards major is a correction of this
+entry's own attribution, made here as the
+record requires: the two-sequential-writes
+precision was established by the
+forty-third slice's reviews (its red team's
+first minor) and banked in that slice's
+as-built, not by the forty-sixth slice's
+reviews as the entry above states; the
+forty-sixth slice's contribution was the
+ratified adoption posture, which the entry
+names correctly. The minors are answered in
+the section: the adoption sentence now
+scopes its three-way completion to
+Final-shaped cards, with the earlier shape
+completed at its endpoint field; the
+divergence bullet states the differ case's
+critical beside the new case's major; the
+well-known-only sites say so in the run's
+output in the cross-origin case, a stdio run
+saying nothing; and the sunset rule's
+warning is stated as what the code emits,
+an informational note in every generation
+report.
