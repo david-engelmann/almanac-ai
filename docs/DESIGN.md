@@ -279,14 +279,23 @@ Four commands in version 1.
   named neither the completeness and digest judgments nor the
   expiry half of the trust layers.
 - check is the drift gate. It compares published catalog, baseline and
-  live surface and exits for CI. It runs in two modes. Repo mode is
-  offline and compares the catalog against the repo's own artifacts.
-  Live mode probes the deployed surface and compares all three sides.
+  live surface and exits for CI. Its runs are named in the
+  report's own vocabulary, which has grown past the two-mode
+  account this bullet first carried: repo mode, offline,
+  comparing the catalog against the repo's own artifacts; live
+  mode, probing the surface a named target or the catalog's own
+  announced endpoint supplies, a bare invocation going live by
+  that resolution when it can; and declared evidence only, the
+  degraded form a protected surface draws. Over any of them a
+  fetching run adds the deployed catalog to the comparison,
+  engaged by an HTTP target or by flag. Amended 2026-12-01 by
+  the sixtieth slice's reconciliation.
 - migrate is the adoption wedge, aimed at the 52 percent of measured
   publishers stranded on the legacy path. It ingests an existing
   ai-catalog.json, treats it as a claim to be verified rather than a
-  truth to be copied, checks every entry against the live surface and
-  the repo's artifacts, and emits the dual path pair plus a baseline
+  truth to be copied, checks every entry, its server entry against
+  the live surface and every entry against the repo's artifacts,
+  generic entries at existence and digest level, and emits the dual path pair plus a baseline
   and the CI gate wiring. Entries that verify carry over. Entries
   that fail verification are reported, never silently carried and
   never silently dropped. Section 5 sets out how this reaches the
@@ -351,8 +360,12 @@ surface on hand in this workspace. That exercises generation, the
 baseline and every drift class over stdio. It does not exercise the
 Streamable HTTP transport or the authenticated degradation path, and
 this record names that gap rather than letting the telorama result
-stand in for it. The HTTP probe and the dusk.fm catalog are the
-first build milestone after creation, in that order.
+stand in for it. The HTTP probe named here as half of the
+first build milestone after creation has landed, its transport
+the subject of the companion note. The dusk.fm catalog, the
+milestone's other half, stands unbuilt and parked for David,
+the reference work this section designs against and no more.
+Recorded 2026-12-01 by the sixtieth slice's reconciliation.
 
 ## 4. Generation inputs and their precedence
 
