@@ -1042,17 +1042,28 @@ milestone after creation.
 ## 11. Risks and open questions
 
 - ARD is still a proposal at v0.91. The spec may move fields before
-  it settles. Mitigation, the catalog model is one module with the
-  spec version pinned in one place, and the baseline records the
-  spec version it was generated against.
+  it settles. Its path since this record was written runs through
+  the IETF, three Internet-Drafts submitted 2026-10-30, which is
+  where movement would arrive from. Mitigation, the catalog model
+  is one module with the spec version pinned in one place, and
+  the baseline records the spec version it was generated
+  against.
 - Authenticated surfaces limit the live probe. A server behind OAuth
   may expose nothing to an unauthenticated handshake beyond the fact
   of the 401. The check then degrades to card against catalog, and
   the report must say so rather than claim a live pass. This is the
   known weak leg and dusk.fm, an authenticated service, will hit it
-  first. A credential aware probe, using a publisher supplied token
-  from the CI secret store, is the planned answer and is flagged as
-  the first post launch enhancement.
+  first. The planned answer has landed: the credential aware
+  probe, a publisher supplied token read from the environment
+  and presented only to the MCP endpoint, walking the surface
+  live where the credential opens it, its retry extended to the
+  read step by the twenty-ninth slice. The risk's residual form
+  is narrower than the one written here: a surface no supplied
+  credential opens still degrades to declared evidence only,
+  and the report still says so in those words, a refused
+  credential named in the run's notes on the way. Both bullets
+  are restated
+  2026-12-01 by the fifty-eighth slice's reconciliation.
 - Skill entry media typing is not settled in the ecosystem. This
   record uses text/markdown for a SKILL.md artifact and flags it as
   an open question to confirm against the ARD registry's practice
