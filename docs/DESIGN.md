@@ -864,18 +864,27 @@ Where the two formats differ, in the ways that matter.
 
 What almanac does about agents.txt in version 1.
 
-- It reads agents.json blocks as corroborating input under Rule 6.
+- It reads agents.json blocks as corroboration under Rule 6, on
+  the check side: generation reads neither agents file, and the
+  corroboration is the check command's cross check below.
 - It cross checks. If agents.json names an MCP endpoint that the ARD
   catalog does not announce, or the reverse, that is a minor finding
-  in repo mode, because two public claims about one surface should
-  not disagree.
-- It can emit a short pointer snippet for a publisher to add to
-  agents.json referencing their ard.json, which the agents.txt spec
-  explicitly invites when it says to publish extra discovery files
-  and reference them. almanac does not write or own the
-  agents.txt files themselves. herald's seat is generation of that
-  format, and this product does not duplicate a neighbour's working
-  tool.
+  in every mode the check runs, because two public claims about one
+  surface should not disagree.
+- A short pointer snippet for a publisher to add to agents.json
+  referencing their ard.json was part of this section's version 1
+  intent, which the agents.txt spec explicitly invites when it
+  says to publish extra discovery files and reference them. The
+  emission was never built: no command prints such a snippet,
+  and the shipped tool's whole agents.txt surface is the cross
+  check above and the minor finding that stands when the file
+  cannot be read. The intent stands unkept and is recorded as
+  such
+  2026-12-01 by the fifty-seventh slice's reconciliation, on
+  the same footing as the fifty-third slice's Rule 3 record.
+  almanac does not write or own the agents.txt files
+  themselves. herald's seat is generation of that format, and
+  this product does not duplicate a neighbour's working tool.
 - If a later version generates agents.txt, that decision gets its
   own gate. It is not smuggled into version 1.
 
