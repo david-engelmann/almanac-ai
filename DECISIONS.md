@@ -8313,3 +8313,65 @@ answered here: the rulings paragraph's
 qualifications sit mid-paragraph, not
 closing it, the entry's word standing
 corrected.
+
+## Sixtieth slice: the product definition, completed (2026-12-01)
+
+DESIGN section 3 defines the product, and
+its validate sentence was reconciled by the
+fifty-second slice while the check bullet
+and the section's closing record kept
+their first forms. This slice completes
+the section. A CLAIM notice naming the
+section was filed in the fleet-records
+coordination log before the work began.
+
+The completions. The check bullet's two
+modes were the milestone one model; it now
+states the run shapes the record has
+grown: repo mode, a live run by a named
+target or by the target the catalog itself
+announces, and a fetching run comparing
+the deployed catalog. And the closing
+paragraph's milestone sentence, which
+named the HTTP probe and the dusk.fm
+catalog together as the first build
+milestone after creation, is discharged in
+its two halves: the probe landed, and the
+catalog stands unbuilt and parked for
+David, as the programme has held it since
+the launch. The generate and migrate
+bullets and the first customer record read
+as written against the code and the survey
+facts. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main af03268e after a fix
+pass the reviews charged on two majors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity FAIL (0
+critical, 1 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+FAIL (0 critical, 1 major, 1 minor). The
+spec major: the check bullet's first
+restated taxonomy was this seat's, not the
+code's; fetching is a derived modifier over
+the run, engaged by an HTTP target or by
+flag, and the report's mode vocabulary is
+repo, live and declared evidence only. The
+bullet now names the vocabulary as the code
+carries it, fetching in its modifier place.
+The red team major charged the migrate
+bullet the entry above had certified: its
+every entry against the live surface
+overstates the generic arm, which verifies
+at existence and digest level under the
+recorded accepted limit; the bullet now
+divides the arms. The entry's closing
+certification of the generate and migrate
+bullets stands corrected by that amendment
+itself. Target resolution, the probe's
+landing and the dusk.fm catalog's unbuilt
+state all verified exact.
