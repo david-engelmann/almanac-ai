@@ -7189,3 +7189,129 @@ gate disagreeing with the runbook) held
 against the recorded postures and the
 protocol's own first step, and are not
 re-litigated here.
+
+## Forty-eighth slice: the remotes append, made honest (design, 2026-12-01)
+
+The forty-sixth slice's reviews recorded a
+branch the ratified preservation posture does
+not cover. When generate completes a
+Final-shaped card that names no endpoint, it
+appends a remotes entry; but the append's
+match falls through to replacement for any
+remotes value that is not a list, so a card
+carrying a malformed remotes value (a string,
+an object) has that value silently discarded
+and replaced with the single appended remote.
+The code's own comment states the principle
+the branch breaks: appending, never
+replacing, because a card's existing remotes
+are the publisher's own statements.
+
+Three postures are available. Replacement,
+the current behaviour, is the one posture
+the preservation ruling forecloses: it puts
+almanac's authorship over declared evidence
+by deletion, the exact move slice 46's
+ratification reasoned against. Appending
+alongside, publishing a remotes list whose
+first member is not a remote at all, makes
+the published card worse than malformed, it
+makes it false. Refusal: generation fails
+with a named error, that the card's remotes
+field is not a list and so the card cannot
+be completed truthfully. Refusal is this
+codebase's standing answer to declared
+evidence it cannot carry honestly (an
+unparseable card refuses, conflicting
+duplicate extension flags refuse), and it
+leaves the fix where the fact lives, with
+the publisher's card.
+
+The design is refusal, scoped tightly. The
+branch splits three ways instead of two: a
+list appends as today; an absent field is
+created as today; a present value that is
+not a list refuses, naming the field and the
+surface (a null is a present value, not an
+absent field, and refuses with the rest).
+The refusal's blast radius differs by
+caller, and the design names both: in
+generate it fails the run, and in migrate,
+the completion's second caller, it lands as
+that entry's failure, which migrate already
+reports per entry without failing the rest.
+The legacy endpoint append is untouched (it
+writes a field the earlier shape defines,
+into a card carrying no such field; a legacy
+card already naming an endpoint never
+reaches the append at all), and the branch
+is reached only through the schema-field
+test, so a card whose only Final marker is a
+remotes field takes the legacy path, where
+remotes is never touched. One
+counter-precedent stands in the same
+reduction family and is answered rather than
+ignored: a tools field the model cannot
+carry is reduced, not refused. The
+difference is that the reduced field leaves
+a surface that still records truthfully,
+where a non-list remotes carried forward in
+any form falsifies the published card
+itself. The trade is acknowledged plainly: a
+generation run that succeeds today against a
+malformed card will fail under this design,
+and that failure, naming the field, is the
+honesty the posture requires.
+
+Tests: the build must add the pins, not
+merely keep them, because the suite's only
+Final fixture card carries its endpoint
+inside remotes and the append gate therefore
+never fires for a Final card today. A Final
+card with a remotes list and no endpoint
+(the append fires), a Final card with no
+remotes field (creation), a Final card with
+a non-list remotes value (the named
+refusal), and the migrate caller drawing the
+refusal as a per-entry failure. The change
+is one match arm and its error in the card
+completion, plus the tests.
+
+### Design banked (2026-12-01)
+
+Banked records-only ahead of the build, which
+waits on Main's approval under the design
+gate. A CLAIM notice naming the design
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The whole-tree
+proof behind the publication sequence was
+also re-run at the current main in this pass:
+against the audit's main, exactly one file
+still differs, this record. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards FAIL (0 critical, 1 major,
+1 minor), red team PASS (0 critical, 0 major,
+4 minors). The major was the design's claim
+that the two append behaviours stand pinned:
+they do not, for a Final card, the suite's
+only Final fixture carrying its endpoint
+inside remotes so the gate never fires. The
+fix pass rewrote the test plan to add the
+pins, and folded the minors in: migrate is
+named as the completion's second caller with
+its per-entry blast radius, the null
+disposition is stated, the tools-field
+counter-precedent is answered in the open,
+the schema-test routing bound is stated, and
+the proportionality trade (a run that
+succeeds today will fail) is acknowledged as
+the posture's price rather than passed over.
+The red team also confirmed the silence
+premise is worse than the design stated: no
+warning channel names the replacement today,
+and the baseline records only the completed
+bytes, so the discarded value leaves no
+trace anywhere.
