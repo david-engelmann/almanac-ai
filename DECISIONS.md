@@ -7535,3 +7535,100 @@ changed enforcement passes whole (6 of 6).
 The forty-second slice's recorded bound is
 closed: the sentinel form now stands proven
 end to end.
+
+## Fiftieth slice: the README, proven claim by claim (2026-12-01)
+
+Publication makes the README the crates.io
+page for both crates, so this slice proves
+every claim it makes against the code and
+the record, and corrects what does not hold.
+A CLAIM notice naming the README surface was
+filed in the fleet-records coordination log
+before the audit ran.
+
+Verified as written, each against its
+source: the dual-path generation from one
+model and the baseline the generation run
+records; the three-sided check and its named,
+severitied findings; protected generation
+from the card with the authentication
+metadata recorded, and the live walk when a
+credential is available through the
+environment; OpenAPI documents and A2A agent
+cards announced as entries with their
+operations and skills baselined; the
+generation report's contents; REST-only
+generation; validate's recorded coverage
+(URN anchoring, exactly one of url or data,
+representative query counts, dual-path
+coherence, trust manifest shape and expiry);
+the refused credential named rather than
+silently fallen back from; remote fetching
+under --fetch-remote; the card display
+warning; the served media type warning; the
+agents.json cross check; migrate's verify
+and report discipline; the Action's inputs
+and defaults read from action.yml itself
+(site ".", fail-at major, version 0.1.0, the
+target's resolution and fallback); the exit
+codes; the source install line; the 2026-11-20
+design gate account against its test report;
+and the closing claim, re-verified for this
+audit (no tags on the remote, both crates
+absent from the registry). The copy scans
+clean under the public bar by codepoint
+count (no em dashes, no semicolons, no prose
+colons).
+
+Two claims did not hold. The State section
+was a first-week account standing in a
+finished product's README: it described
+OpenAPI and A2A inputs as a roadmap under
+way that the Commands section of the same
+page describes as working, and it said
+nothing of trust verification or the
+distribution work. It is rewritten to the
+current fact, in finished-state language.
+And the precedence sentence said the
+publisher's config speaks first for the host
+name, where the --name flag outranks every
+file source; the sentence now names the flag
+and scopes the config's first place to
+files. Both corrections ride this slice.
+
+### As built (2026-12-01)
+
+Staged on landed main da503285, two files:
+the README corrections and this record. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 3 minors). The
+spec axis independently re-proved its sample
+against the code (the Action defaults, the
+exit codes, the generation report's fields,
+validate's coverage, the refused credential's
+naming, and the precedence chain in the
+source), and the red team read the README
+end to end hunting for claims the audit had
+missed; it found none false and neither
+correction introducing a falsehood. Its
+completeness minors are answered here by
+naming the verified claims the entry's list
+carried only generically: the catalog paths
+themselves, the server card written during
+generation, the repo metadata editorial
+claim with its low-confidence flag, the
+Action's composite form and install step,
+the five worked drift examples in the What
+it does section, the two check modes, and
+the license line, each verified in the audit
+and confirmed on the red team's own read.
+One claim is recorded as true by the
+platform's semantics rather than by this
+repo's record: the pinned reference resolves
+once the tag is cut, which is how a GitHub
+ref behaves, consistent with the verified
+fact that no tag exists today.
