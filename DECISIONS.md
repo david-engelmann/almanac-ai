@@ -7909,3 +7909,70 @@ the generator's single named file; Rule 5
 notes its collision case does not arise in
 the consumed shapes; and Rule 2's sentence
 is rewrapped to the section's measure.
+
+## Fifty-fourth slice: the transport note, completed (2026-12-01)
+
+The transport note in docs/HTTP-TRANSPORT.md
+has been maintained alongside the transport
+slices and states most of what the probes
+do. This slice maps it against the probe
+code for the three points the code pins and
+the note did not state, and records them in
+the note's own voice. A CLAIM notice naming
+the note was filed in the fleet-records
+coordination log before the work began.
+
+The three points. The Mcp-Name header's
+value rule: the note named the header among
+the stateless set but never said what value
+a read carries when the resource's URI is
+not plain-ASCII safe; it now states the
+plain-or-sentinel encoding whole (plain when
+non-empty, printable ASCII or space or tab,
+no leading or trailing space or tab, not
+already in the encoded form; otherwise the
+sentinel form, base64 in the standard
+alphabet with padding between the markers),
+the form the forty-ninth slice proved end
+to end. The response cap's counting rule:
+the note stated the per-line stdio
+application but not that the cap counts
+payload bytes only, the terminating newline
+being framing, so an exactly-cap payload
+reads clean terminated or at end of stream;
+that is the thirtieth slice's rule, now
+stated beside the cap. And the
+input_required refusal: the note stated it
+at the discover result, and it now names
+every seam the code enforces it at (a stdio
+answer, the discover result, a list page, a
+read, and the ladder's initialize result).
+The slice's reviews verify each statement
+against the probe sources before this
+lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 418e2dde. The three
+reviews ran on the file-based route and were
+read firsthand from the written report.
+Verdicts: spec fidelity PASS (0 critical, 0
+major, 1 minor), standards PASS (0 critical,
+0 major, 0 minors), red team PASS (0
+critical, 0 major, 0 minors). The spec axis
+verified the encoding rule condition for
+condition against the probe source, counted
+exactly the five input_required seams the
+note now names, and confirmed the cap's
+payload-only counting at the boundary. Its
+one minor is answered in the note: at the
+read seam the refusal takes its quieter
+form, the read's contents skipped rather
+than the step failing, and the seams
+sentence now says so. The red team
+re-verified the note's remaining transport
+claims against the code (the ladder
+triggers, the redirect posture, the metadata
+ladder, the declared-evidence labelling, the
+credential terms) and found nothing else
+stale.
