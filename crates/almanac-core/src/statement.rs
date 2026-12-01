@@ -9,7 +9,7 @@
 //! array of items with a name and a digest object),
 //! an ARD-shaped subject object as the draft's own
 //! envelope subject carries it (an identifier and a
-//! digest in <alg>:<hex> form), read through one
+//! digest in `<alg>:<hex>` form), read through one
 //! DSSE unwrap when the document is an envelope
 //! typed for in-toto whose payload decodes to the
 //! statement. Malformed input follows the house
@@ -20,7 +20,7 @@
 
 /// The subject claims one attestation statement
 /// makes: the digests it names, normalized to
-/// <alg>:<hex> with a lowercase algorithm, and the
+/// `<alg>:<hex>` with a lowercase algorithm, and the
 /// names it names.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct StatementClaims {
