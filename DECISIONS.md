@@ -8051,3 +8051,71 @@ saying nothing; and the sunset rule's
 warning is stated as what the code emits,
 an informational note in every generation
 report.
+
+## Fifty-sixth slice: the stack, reconciled (2026-12-01)
+
+DESIGN section 8 describes the stack, and
+two of its bullets had fallen behind the
+manifests and the distribution work. This
+slice maps the section against the two
+Cargo manifests and the built routes and
+corrects it. A CLAIM notice naming the
+section was filed in the fleet-records
+coordination log before the work began.
+
+The corrections. The dependency bullet
+named serde and serde_json and a small HTTP
+client and nothing else; it now states the
+set whole as the manifests carry it (sha2
+in the core for the digests, ring and ryu
+for trust verification with their reasons
+written in the manifest itself, serde_yaml
+and toml in the CLI, ureq with rustls as
+the client). And the distribution bullet
+ran three routes together in the present
+tense and had the composite Action
+installing a released binary; it now states
+the routes separately with their states
+(the Action built, installing the CLI from
+crates.io at a pinned version; the release
+workflow built and unrun, its first run
+waiting on the first tag; publication the
+owner-side act whose sequence the
+forty-seventh slice recorded). The
+workspace shape, the blocking probe client
+and the determinism constraint read as
+written against the code. The slice's
+reviews verify each statement before this
+lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 034fc02e after a fix
+pass answering the reviews' minors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 4 minors), standards
+PASS (0 critical, 0 major, 1 minor), red
+team PASS (0 critical, 0 major, 3 minors).
+The spec axis accounted for every
+dependency in the manifests against the
+bullet and read the Action's install step
+and the release workflow's trigger and
+matrix firsthand. The minors are answered
+in the section: the dependency list now
+names the CLI's own core crate and the
+float_roundtrip feature the trust work
+required; the distribution bullet counts
+publication and release as the two carrying
+routes with the Action consuming the first,
+and names the release workflow's gate job;
+the section's opening line records that the
+proposed stack stands as built; and the
+determinism bullet's attestation sentence
+now scopes pin verification to the fetching
+runs of either command. One correction of
+the entry above stands here: the manifests
+mapped are three, the workspace manifest
+carrying the shared entries beside the two
+crate manifests the entry counted.
