@@ -6854,3 +6854,105 @@ closing step of the fortieth protocol's
 execution, one scratch-repo run against the
 published CLI before the first release is
 reported done.
+
+## Forty-fifth slice: the consumer run, in pre-publication form (2026-11-30)
+
+The forty-fourth slice's as-built recorded
+one seam nothing had exercised: the composite
+Action has never run as a consumer runs it.
+Publication is the first moment the Action's
+own install step can run as shipped, and the
+protocol's closing step holds that run. This
+slice runs everything around that one step
+now, in the open, so the post-publication run
+holds no surprises the pre-publication form
+could have found.
+
+The journey, run with a binary built from
+landed main d0b6309f under the committed lock:
+a fixture publisher site holding one skill;
+generate from the installed binary's own
+command line, naming the domain and the
+skill, which wrote the dual-path pair and the
+baseline and exited 0; then the check in the
+Action's exact argument shape (check, the
+site, fail at major), which exited 0 with no
+findings; then the site's copy of the skill
+changed by one appended line, and the same
+check exited 1, reporting the digest mismatch
+as critical on both paths and the skill
+content change at major. That is the gate a
+consumer's CI would feel: silent when the
+catalog tells the truth, red the moment an
+announced artifact moves without
+regeneration.
+
+The substitutions, stated plainly. The
+install step itself did not run: from this
+machine, cargo's registry access is refused
+under both proxy configurations, and the
+account's Codespace slots were held by two
+other seats' live work, so the binary was
+built offline from the landed tree instead of
+installed from a remote source. The build is
+the same compilation the forty-fourth slice
+proved from the packaged form, but nothing
+more than the compilation: cargo install has
+never run in this project's automation in any
+form (the release workflow builds under the
+lock; the only install texts are the Action's
+own step and the wiring text the generator
+emits for publishers, neither executed here),
+so the unexercised remainder is the whole
+install step, its version resolution against
+the registry, its isolated build, and its
+placement of the binary, and not merely the
+download. That remainder is what the
+protocol's closing step holds, in its full
+recorded form: one scratch-repo run of the
+Action against the published CLI, after
+publication. The check also ran in its
+no-target form only, the fixture resolving
+no live target and falling back to repo mode;
+the target form stands exercised by the
+suite, not by this run. Nothing in the run
+touched the product: no defect was found,
+and the Action's argument shape needed no
+correction.
+
+### As built (2026-11-30)
+
+Staged on landed main d0b6309f, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the
+records surface was filed in the fleet-records
+coordination log before the run and verified
+on the remote. The run's artifacts (the
+fixture, the generated site, and the three
+command outputs) stand outside the repo in
+the seat's workspace, where the reviews read
+them. The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity PASS
+(0 critical, 0 major, 2 minors), standards
+FAIL (0 critical, 1 major, 3 minors), red
+team FAIL (0 critical, 1 major, 3 minors),
+the two majors being one sentence reached
+independently from both briefs: the entry's
+first draft claimed the offline build
+replaced a locked install the release path
+already exercises, and no such install exists
+in this project's automation. The fix pass
+corrected the sentence to the verified facts
+and restated the unexercised remainder in
+full, and the remaining minors stand
+dispositioned in the entry itself: the check
+ran in its no-target form only, and the
+protocol's closing step is restated in its
+full recorded form rather than narrowed to
+the download. No axis found a product defect,
+and the run's observed evidence verified
+firsthand on every axis.
