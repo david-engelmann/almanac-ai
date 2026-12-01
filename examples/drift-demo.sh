@@ -4,7 +4,7 @@
 # Run from the repository root. Writes only inside a temporary directory.
 set -u
 cargo build --locked --quiet --bin almanac --examples || exit 2
-bin="$(pwd)/target/debug"
+bin="${CARGO_TARGET_DIR:-$(pwd)/target}/debug"
 site="$(mktemp -d)/site"
 
 echo "$ almanac generate --site site --domain example.com --name Example --command fixture_server"

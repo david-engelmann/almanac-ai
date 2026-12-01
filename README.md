@@ -77,7 +77,10 @@ exit 1
 - [docs/HTTP-TRANSPORT.md](docs/HTTP-TRANSPORT.md), the Streamable
   HTTP probe and the authenticated path.
 - [DECISIONS.md](DECISIONS.md), decisions and named work.
-- [examples/](examples/), the runnable drift demo and its output.
+- [docs/FINDINGS.md](docs/FINDINGS.md), every finding kind, its
+  severity, and the exit codes.
+- [examples/](examples/), the runnable drift and validate demos
+  and their output. [docs/README.md](docs/README.md) indexes both.
 
 ## What it does
 
