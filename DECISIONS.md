@@ -8245,3 +8245,71 @@ section 12's dated outcome sentence keeps a
 stale present tense about a long-passed
 hold, outside this slice's surface and
 noted for a future records pass.
+
+## Fifty-ninth slice: the amendments and the access record, reconciled (2026-12-01)
+
+DESIGN sections 10 and 12 are the design's
+ruling and access records, and both carried
+statements the programme has since
+qualified or discharged. This slice maps
+them against the record and completes
+them. A CLAIM notice naming the sections
+was filed in the fleet-records coordination
+log before the work began.
+
+The completions. Section 10 gains a head
+note and a closing qualification in its
+rulings paragraph: Amendment B's generated
+where missing now stands beside the
+protected surface's adoption posture, and
+Amendment D's narrowing is completed with
+check's judging of the same envelopes since
+the fifteenth slice, where the paragraph
+named validate alone. The rulings tail is
+discharged honestly: the Streamable HTTP
+milestone landed as milestone one, and the
+source level rename with a rebuild, owed
+in 2026-11, was never run as a test
+exercise, its substance covered by the
+shipped suite's rename classes. Section 12
+gains its resolution: the deploy key
+registered the day after the recorded hold,
+the dedicated flagships credential
+superseding the token wrinkle for API work,
+so the section no longer ends on a hold
+that has not stood since 2026-11-22. The
+slice's reviews verify each statement
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 024403b0 after a fix
+pass the reviews charged on two majors, one
+of them this seat's own false premise. The
+three reviews ran on the file-based route
+(the first seating died at bootstrap on a
+database timeout and was reseated) and were
+read firsthand from the written report.
+Verdicts: spec fidelity FAIL (0 critical, 1
+major, 1 minor), standards PASS (0 critical,
+0 major, 1 minor), red team FAIL (0
+critical, 1 major, 1 minor). The spec major:
+the entry above and the section's first
+draft stated the source level rename was
+never run; the suite runs it (the stdio
+clean-then-source-level-rename test) and
+this file records it at the first milestone
+as owed and discharged, only the HTTP form
+remaining a conditional fixture toggle. The
+section now says so, and the entry's
+contrary sentence stands corrected here.
+The red team major: section 12's every push
+overstated the deploy key's share, the
+staged branches travelling the Git Data API
+under the flagships credential; the
+resolution paragraph now divides the two
+routes as they run. The standards minor is
+answered here: the rulings paragraph's
+qualifications sit mid-paragraph, not
+closing it, the entry's word standing
+corrected.

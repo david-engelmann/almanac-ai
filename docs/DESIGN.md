@@ -992,7 +992,13 @@ was not run, because the test site is local.
 
 These were proposals when written. Main ruled on 2026-11-20, and all
 five are APPROVED. The rulings are recorded at the end of this
-section and bind the build.
+section and bind the build. Two of the rulings have since been
+qualified by the build's own record, and the fifty-ninth
+slice's reconciliation of 2026-12-01 notes them at the rulings
+paragraph below: Amendment B's generation of the card stands
+beside the protected surface's adoption posture, and
+Amendment D's narrowing now runs in both commands that judge
+envelopes.
 
 - Amendment A. Invert the headline. Present the product as a drift
   gate first and a generator second, in the README and the repo
@@ -1031,13 +1037,24 @@ now also verifies the signatures publishers place on their trust
 manifests, subject binding, identity binding, and the ES256
 signature itself, under the IETF draft's rules. Signing and key
 management remain deferred in full. The design and the build are
-recorded in DECISIONS.md under trust manifest verification. E is approved, representative queries are
+recorded in DECISIONS.md under trust manifest verification, and
+check judges the same envelopes inside its drift report since
+the fifteenth slice. On Amendment B, the card is generated
+where the probe walks the surface; for a protected surface it
+cannot walk, generation adopts the publisher's served card
+under the posture the forty-sixth slice ratified, so generated
+where missing holds only where a walk supplies the evidence. E is approved, representative queries are
 templated or configured and never model generated, and determinism
 binds in full. Main also accepted the test's stated limits as stated.
-The source level rename with a rebuild is owed as the stronger
-version of the planted break, and the Streamable HTTP transport with
-the authenticated degradation path stands as the first build
-milestone after creation.
+The source level rename with a rebuild, owed then as the stronger
+version of the planted break, was run against the stdio twin
+and stands recorded at the first milestone in DECISIONS.md;
+only its HTTP form remains a fixture toggle, owed
+conditionally. The Streamable HTTP transport with the
+authenticated degradation path, named here as the first build
+milestone after creation, landed as milestone one. The
+qualifications in this paragraph are the fifty-ninth slice's,
+dated 2026-12-01.
 
 ## 11. Risks and open questions
 
@@ -1100,3 +1117,13 @@ Outcome, 2026-11-21. The sequence ran as this section predicted.
 The repo was created, the keypair generated, the scaffold prepared,
 and registration returned 403. The hold stands until the scope act
 lands, and the first push waits behind it.
+
+Resolution, recorded 2026-12-01 by the fifty-ninth slice. The
+hold did not survive the following day: the deploy key stands
+registered (key id 170768091, write access, verified), and the
+dedicated flagships credential covering the six new repos
+superseded the wrinkle above for API work, its route recorded
+in the seat's connector doc. Git transport runs over the
+deploy key, and the seat's staged branches travel the Git
+Data API under that credential; between the two, the fleet
+pattern this section predicted is the one the repo runs on.
