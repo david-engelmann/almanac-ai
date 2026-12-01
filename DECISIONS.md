@@ -7746,3 +7746,78 @@ command findings recorded in DESIGN section
 section's own subject. The standards axis
 confirmed by diff against the landed blobs
 that DESIGN changed only inside section 6.
+
+## Fifty-second slice: the validate sentence, reconciled (2026-12-01)
+
+The fifty-first slice's reviews scoped four
+validate kinds out of DESIGN section 6 on
+the ground that DESIGN section 3 records
+the validate command's coverage in its own
+prose. This slice tests that ground, as the
+completion of the fifty-first's scoping
+note: section 3's validate sentence mapped
+against every kind the validate source
+emits. A CLAIM notice naming the section
+was filed in the fleet-records coordination
+log before the work began.
+
+The ground held for one kind and failed for
+three. The sentence named URN anchoring,
+the url-or-data shape, representative query
+counts, trust manifest shape and dual path
+coherence, and those stand as written. It
+did not name entry completeness (an empty
+display name and an empty type at major, an
+empty description at minor), nor the digest
+judgments (a url entry carrying no digest
+at minor, a digest that is not a sha256
+lowercase hex form at major), nor the
+expiry half of the trust layers the command
+runs, the same layers section 6 now
+describes for check. Section 3's sentence
+is amended to the code's actual coverage,
+in its own compressed form, with the
+amendment dated and attributed there. The
+severities above are read from the validate
+source itself; the slice's reviews verify
+the amended sentence clause by clause
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 0a03841b after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). The spec axis enumerated all
+twenty production kinds in the validate
+source and found every one accounted for,
+the seven structural kinds named at
+severities matching the code exactly and the
+thirteen trust kinds fairly covered by the
+family phrase read with section 6. The red
+team's major was this seat repeating in
+section 3 the fault the fifty-first slice
+had just charged in section 6: the clause
+"judged by the same code the check command
+runs" inverted the ownership (the envelope
+pass is validate's own; check borrows it)
+and dropped the identical-key-inputs
+qualification. The clause now reads as the
+code stands. Its two minors are answered in
+the same bullet: dual path coherence is
+qualified to when both paths stand
+published, since the single-file form can
+never draw it, and the lead no longer calls
+the command a check of a file on its own,
+since the keyed pass fetches the keys and
+attestations the operator names. The
+remaining minors stand as observations: the
+sentence names completeness by field and
+severity while the entry here carries its
+emptiness trigger, and the bullet runs long
+against its siblings, five of its lines
+being the amendment's own apparatus.
