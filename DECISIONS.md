@@ -8184,3 +8184,64 @@ later-version gate the slice never touched.
 The snippet's absence was proven by
 exhaustive search, and no other version 1
 surface promises it.
+
+## Fifty-eighth slice: the risks, reconciled (2026-12-01)
+
+DESIGN section 11 records the risks and
+open questions as they stood at the design's
+writing, and the programme has since landed
+the answer to its sharpest one. This slice
+maps the section against the landed state
+and restates what moved. A CLAIM notice
+naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+The restatements. The authenticated surface
+risk named the credential aware probe as
+the planned answer and the first post
+launch enhancement; the probe landed as
+the programme's sixth pull request and its
+retry was extended to the read step by the
+twenty-ninth slice, so the bullet now
+records the answer as landed and states
+the risk's residual form, a surface no
+supplied credential opens still degrading
+to declared evidence under its label. The
+ARD risk gains the proposal's path since
+the writing, the three IETF Internet-Drafts
+of 2026-10-30. The media typing question
+and the registry presence question were
+read against the code and stand as written:
+skill entries still carry text/markdown,
+and no registry presence check stands in
+version 1. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main ea52db7e after a fix
+pass answering the reviews' minors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 0 minors), red team
+PASS (0 critical, 0 major, 3 minors). The
+spec axis verified the probe's terms in
+code and the read-step attribution against
+the twenty-ninth and thirty-first slices'
+records. Its minor is answered in the
+bullet: the degradation label is quoted
+whole, declared evidence only, the words
+the report carries. The red team's minors
+are answered in the bullet and here: a
+refused credential is now named in the
+residual sentence, its refusal standing in
+the run's notes; dusk.fm's first-hit
+phrasing stands as the expectation it was
+written as, its reference work parked; and
+section 12's dated outcome sentence keeps a
+stale present tense about a long-passed
+hold, outside this slice's surface and
+noted for a future records pass.
