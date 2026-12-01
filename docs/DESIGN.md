@@ -265,10 +265,19 @@ Four commands in version 1.
 
 - generate reads a project's artifacts and, where reachable, its live
   surface, and writes the dual path catalog plus a baseline file.
-- validate checks a catalog file on its own, beyond schema. URN
-  anchoring to the publisher domain, exactly one of url or data per
-  entry, representative query counts, trust manifest shape, and dual
-  path coherence.
+- validate checks a catalog file, beyond schema. URN anchoring
+  to the publisher domain, exactly one of url or data per entry,
+  entry completeness (a display name and a type at major, a
+  description at minor), representative query counts, the digest
+  a url entry must carry and its sha256 form, dual path coherence
+  when both paths stand published, and the trust envelope
+  layers, shape and expiry among them, judged by the envelope
+  pass the check command also runs, identically for identical
+  key inputs. Amended 2026-12-01 by the fifty-second slice's
+  reconciliation, which mapped this sentence against the
+  validate source kind by kind; the sentence as first written
+  named neither the completeness and digest judgments nor the
+  expiry half of the trust layers.
 - check is the drift gate. It compares published catalog, baseline and
   live surface and exits for CI. It runs in two modes. Repo mode is
   offline and compares the catalog against the repo's own artifacts.
