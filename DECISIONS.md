@@ -7632,3 +7632,117 @@ repo's record: the pinned reference resolves
 once the tag is cut, which is how a GitHub
 ref behaves, consistent with the verified
 fact that no tag exists today.
+
+## Fifty-first slice: the drift model, reconciled with the code (2026-12-01)
+
+DESIGN section 6 presents the drift model's
+list as fixed, and slices have recorded
+their classes there on that footing ever
+since the milestone one checkpoint. This
+slice tests whether the section still
+covers what the code does: every finding
+kind the drift and validate sources emit
+was enumerated from the code and mapped
+against the section. A CLAIM notice naming
+the section was filed in the fleet-records
+coordination log before the work began.
+
+The section already carried the core model
+whole (the entry, tool, skill, OpenAPI
+operation, server, authentication, resource,
+prompt, template, capabilities, contents,
+legacy-path and served-catalog classes, each
+with its slice's footing note). Five
+families the code has carried, some since
+the first week, stood unrecorded there, and
+they are now added in the section's own
+footing: the A2A skill and card classes
+(unannounced at critical; removal, contract,
+capabilities, interfaces, modes, extensions
+and required extensions at major; the two
+descriptions at minor), the OpenAPI servers
+and components changes at major and the
+operation description at minor, the tool
+output schema change at major, the
+agents.json cross check at minor, and the
+trust envelope family, which the section
+now describes as a family with its severity
+split (bindings and an unverifiable
+signature at critical, shape, expiry and
+removal at major, the approaching expiry and
+the two keyless judgments at minor), the
+keyless pair being the thirty-sixth and
+thirty-eighth slices' kinds. The severities
+in the additions are stated from the
+slices' own records; the slice's reviews
+verify each one against the code before
+this lands.
+
+Two lines in the section's CI semantics had
+also drifted from the code and are
+corrected: the findings sort reads severity,
+then kind, then entry, then detail (the
+section said class where the code's field is
+kind, and omitted the detail key), and the
+report carries no timestamp field at all
+(the section's isolated checked-at field
+does not exist in the report the code
+emits).
+
+### As built (2026-12-01)
+
+Staged on landed main 21e765df after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 8 major, 2
+minors), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). The additions as first written
+were accurate everywhere they spoke, and
+every severity the entry stated from the
+slices' records verified exact in the code;
+the failure was completeness, and it was
+this seat's own enumeration that stopped
+early. The fix pass, all of it in section 6,
+records what the review's full extraction
+found: the catalog-versus-baseline
+divergence at critical (the phantom rule);
+the server card divergence at critical for
+its tool set and major for its identity; the
+OpenAPI operation contract change at major
+and the dropped required parameter at minor;
+the two unreadable kinds at critical; the
+probe failure at critical and the unreadable
+agents.json at minor; and the dual path
+kind's major case, a missing ai-catalog.json
+beside ard.json. Two corrections of this
+entry's own text ride here: the trust
+removal stands at critical, not major as the
+entry's severity split first wrote it, and
+the family's minor side carries the keyed
+runs' unverified signature and attestation
+judgments beside the keyless pair. The
+family paragraph is rewritten to the code's
+actual shape: the removal and cross-origin
+kinds are the drift pass's own constructions,
+not the validate layers', and the judgments
+are identical for identical key inputs,
+validate always running keyed where an
+unkeyed check draws the keyless judgments
+instead. The keyless identity bullet is
+narrowed to its plural-slot trigger, the
+critical trust bullet gains the attestation
+pins qualification, and the paragraph notes
+the one minor shape sub-case. The entry's
+method sentence is also scoped here as it
+should have been written: the enumeration
+covered the kinds check emits, and
+validate's four structural kinds
+(entry-incomplete, representative-queries,
+digest-format, digest-missing) are validate
+command findings recorded in DESIGN section
+3's prose, outside section 6's scope by the
+section's own subject. The standards axis
+confirmed by diff against the landed blobs
+that DESIGN changed only inside section 6.
