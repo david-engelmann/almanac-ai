@@ -881,7 +881,9 @@ What almanac does about agents.txt in version 1.
 
 ## 8. Stack proposal
 
-Rust, the fleet default, with no exception requested.
+Rust, the fleet default, with no exception requested. The
+stack this section proposed stands as built, and its bullets
+now record the built state.
 
 - One workspace with two crates. A core library holding the catalog
   model, the generation rules, the baseline format and the drift
@@ -891,8 +893,18 @@ Rust, the fleet default, with no exception requested.
 - The probe client is blocking HTTP and stdio JSON-RPC, with no async
   runtime. A checker that runs in CI should be small, start fast and
   behave identically everywhere. Dependencies stay at the fleet norm,
-  serde and serde_json for data, a small HTTP client for probes, and
-  nothing else without a written reason in the repo.
+  and the set as built is: serde and serde_json for data in both
+  crates, the JSON crate carrying the float_roundtrip feature
+  the trust work required; sha2 in the core for the digests the
+  whole contract binds by; ring and ryu in the core for trust
+  manifest verification, each carrying its written reason in
+  the manifest itself; serde_yaml and toml in the CLI for the
+  documents it reads, beside its own core crate; and ureq with
+  rustls as the small HTTP client for probes. Nothing else
+  stands in either manifest. The set is
+  recorded whole 2026-12-01 by the fifty-sixth slice's
+  reconciliation; the earlier wording named only the data pair
+  and the client.
 - Determinism is a design constraint, not a hope. Canonical JSON
   output, sorted collections everywhere, no wall clock inside the
   core, and hashes over canonical bytes for schemas, cards and skill
@@ -905,7 +917,8 @@ Rust, the fleet default, with no exception requested.
   same envelopes inside its drift report, the signature layer when
   the run holds keys and the removal of a recorded envelope always,
   as the check integration section of DECISIONS.md records.
-  Attestation pins are verified in the runs that fetch, the
+  Attestation pins are verified in the fetching runs of either
+  command, the
   digest an envelope seals against the document its uri
   serves, and the statement's own subject claim is
   judged against the entry it attests in the same
@@ -918,11 +931,24 @@ Rust, the fleet default, with no exception requested.
   cross-origin section of DECISIONS.md records.
 - Distribution. The binary is named almanac and the crates are
   almanac-core and almanac-cli, the bare crate name belonging to a
-  dormant calendar tool, as section 1 records. The crates publish to
-  crates.io, with GitHub releases carrying prebuilt binaries and a
-  composite GitHub Action that installs the released binary and runs
-  check. No npm or PyPI package in version 1, which is why the npm
-  tombstone in section 1 does not block.
+  dormant calendar tool, as section 1 records. Publication and
+  release carry it, and the Action consumes the first; their
+  states differ. The composite GitHub Action stands built: it
+  installs the CLI from crates.io at a pinned version and runs
+  check, so it resolves the moment the crates publish. The
+  release workflow stands built and unrun: on a version tag,
+  behind a gate job that holds the tag to the CLI manifest's
+  version, it builds the prebuilt binaries the GitHub release
+  carries, and its first run waits on the first tag.
+  Publication itself
+  is the owner-side act the forty-seventh slice recorded as a
+  five-step sequence, core first, then the CLI, then the tag.
+  No npm or PyPI package in version 1, which is why the npm
+  tombstone in section 1 does not block. The routes and their
+  states are recorded 2026-12-01 by the fifty-sixth slice's
+  reconciliation; the earlier wording ran them together in the
+  present tense and had the Action installing a release binary
+  it never touches.
 - The Python prototype in this phase is throwaway test scaffolding.
   It is not shipped, not ported and not a second implementation.
 
