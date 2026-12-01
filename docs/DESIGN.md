@@ -27,6 +27,19 @@ pass followed the ruling. This copy carries the almanac name. The
 Phase 1 original in ~/workspace/fingerpost-phase1 keeps the
 fingerpost working name it was written under.
 
+Closing note, 2026-12-01, by the sixty-first slice. The three
+holds this preamble states have all discharged, and the gate
+narrative above stands as written for its day. The name David
+locked stands, and the repo he created under it was renamed
+on his ruling of 2026-11-29 to david-engelmann/almanac-ai, the
+crate names almanac-core and almanac-cli unchanged, the old
+path redirecting. The key registration the preamble holds at
+403 was completed on 2026-11-22 (key id 170768091), and the
+scope route it waited on was superseded for API work by the
+dedicated flagships credential, as section 12's resolution
+records. And code has shipped since 2026-11-21, from milestone
+one on, through the programme DECISIONS.md records.
+
 The product in one sentence. almanac is a drift gate for agent
 discovery metadata. It generates a publisher catalog for the Agentic
 Resource Discovery standard from the artifacts a project actually
@@ -265,19 +278,37 @@ Four commands in version 1.
 
 - generate reads a project's artifacts and, where reachable, its live
   surface, and writes the dual path catalog plus a baseline file.
-- validate checks a catalog file on its own, beyond schema. URN
-  anchoring to the publisher domain, exactly one of url or data per
-  entry, representative query counts, trust manifest shape, and dual
-  path coherence.
+- validate checks a catalog file, beyond schema. URN anchoring
+  to the publisher domain, exactly one of url or data per entry,
+  entry completeness (a display name and a type at major, a
+  description at minor), representative query counts, the digest
+  a url entry must carry and its sha256 form, dual path coherence
+  when both paths stand published, and the trust envelope
+  layers, shape and expiry among them, judged by the envelope
+  pass the check command also runs, identically for identical
+  key inputs. Amended 2026-12-01 by the fifty-second slice's
+  reconciliation, which mapped this sentence against the
+  validate source kind by kind; the sentence as first written
+  named neither the completeness and digest judgments nor the
+  expiry half of the trust layers.
 - check is the drift gate. It compares published catalog, baseline and
-  live surface and exits for CI. It runs in two modes. Repo mode is
-  offline and compares the catalog against the repo's own artifacts.
-  Live mode probes the deployed surface and compares all three sides.
+  live surface and exits for CI. Its runs are named in the
+  report's own vocabulary, which has grown past the two-mode
+  account this bullet first carried: repo mode, offline,
+  comparing the catalog against the repo's own artifacts; live
+  mode, probing the surface a named target or the catalog's own
+  announced endpoint supplies, a bare invocation going live by
+  that resolution when it can; and declared evidence only, the
+  degraded form a protected surface draws. Over any of them a
+  fetching run adds the deployed catalog to the comparison,
+  engaged by an HTTP target or by flag. Amended 2026-12-01 by
+  the sixtieth slice's reconciliation.
 - migrate is the adoption wedge, aimed at the 52 percent of measured
   publishers stranded on the legacy path. It ingests an existing
   ai-catalog.json, treats it as a claim to be verified rather than a
-  truth to be copied, checks every entry against the live surface and
-  the repo's artifacts, and emits the dual path pair plus a baseline
+  truth to be copied, checks every entry, its server entry against
+  the live surface and every entry against the repo's artifacts,
+  generic entries at existence and digest level, and emits the dual path pair plus a baseline
   and the CI gate wiring. Entries that verify carry over. Entries
   that fail verification are reported, never silently carried and
   never silently dropped. Section 5 sets out how this reaches the
@@ -342,8 +373,12 @@ surface on hand in this workspace. That exercises generation, the
 baseline and every drift class over stdio. It does not exercise the
 Streamable HTTP transport or the authenticated degradation path, and
 this record names that gap rather than letting the telorama result
-stand in for it. The HTTP probe and the dusk.fm catalog are the
-first build milestone after creation, in that order.
+stand in for it. The HTTP probe named here as half of the
+first build milestone after creation has landed, its transport
+the subject of the companion note. The dusk.fm catalog, the
+milestone's other half, stands unbuilt and parked for David,
+the reference work this section designs against and no more.
+Recorded 2026-12-01 by the sixtieth slice's reconciliation.
 
 ## 4. Generation inputs and their precedence
 
@@ -353,16 +388,40 @@ Inputs, in the order a publisher meets them.
   under the current protocol revision, or the initialize handshake
   the earlier revisions use, plus tools/list, resources/list and
   prompts/list where offered. For a REST API, the OpenAPI document
-  the deployment actually serves.
+  the deployment actually serves. A publisher credential supplied
+  through the environment lets the probe walk a protected surface
+  live, the credential presented only to the MCP endpoint; a
+  credential the server still refuses leaves the surface to the
+  card path below. A run that names no target generates REST
+  only, from the site's documents, agent cards and skills,
+  whatever MCP surface the site may hold. Recorded 2026-12-01
+  by the fifty-third slice's reconciliation; the credentialed
+  walk is the credential-aware probe enhancement's, the REST
+  only form the generation roadmap's sixth slice's.
 - An MCP server card, repo local or hosted at the locations the
   SEP-2127 extension defines, the endpoint's /server-card path
   first and the well known path behind it.
-- An OpenAPI specification file in the repo.
-- Skills directories. Each SKILL.md frontmatter block is read for name
-  and description, and the file is hashed.
+- An OpenAPI specification file in the repo, in JSON or YAML
+  form, as with the served document above. The YAML form is the
+  generation roadmap's seventh slice's, recorded 2026-12-01 by
+  the fifty-third slice's reconciliation.
+- A skill file named to the run. Its SKILL.md frontmatter is
+  read for name and description, and the file is hashed; the
+  run writes it into the site's skills directory, whose walk
+  belongs to check. Corrected 2026-12-01 by the fifty-third
+  slice's reconciliation; the directories form this bullet
+  first carried describes the checker's read, not the
+  generator's input.
 - A2A agent cards where a project ships them.
-- agents.json and agents.txt blocks, read as corroboration only.
-- Repo metadata such as README opening lines and package descriptions.
+- agents.json and agents.txt blocks, corroboration only under
+  Rule 6. Generation reads neither file; the cross check they
+  feed is the check command's, in section 7. Recorded
+  2026-12-01 by the fifty-third slice's reconciliation.
+- Repo metadata from the package manifests the site and its
+  parent carry (package.json, Cargo.toml, pyproject.toml),
+  name and description only. Corrected 2026-12-01 by the
+  fifty-third slice's reconciliation; no code reads README
+  opening lines.
 - A publisher config file, almanac.toml, holding editorial choices.
 
 Precedence rules. The brief asks which artifact wins when the MCP card
@@ -379,8 +438,12 @@ Rule 2. For capability facts, live beats declared, and declared beats
 inferred. The live probe wins on tool names, tool existence, endpoint
 URLs and served version. Where no live probe is possible, for example
 an authenticated server that answers 401 to an unauthenticated
-handshake, the MCP server card wins for MCP facts and the OpenAPI
-file wins for API facts. Repo metadata never wins a capability fact.
+handshake and no publisher credential is supplied through the
+environment to walk it, the MCP server card wins for MCP facts
+and the OpenAPI file wins for API facts. Repo metadata never
+wins a capability fact. The credential qualification is the
+credential-aware probe enhancement's, recorded 2026-12-01 by
+the fifty-third slice's reconciliation.
 
 Rule 3. MCP card against OpenAPI, field by field. The two artifacts
 describe different artifact kinds, so most fields never compete. Where
@@ -390,22 +453,38 @@ endpoint and the tool surface. For an API entry, the OpenAPI document
 owns paths, operations and the servers URL. Shared fields are
 publisher identity, display name and base domain. For shared fields
 the order is live probe, then server card, then the OpenAPI info
-block, then config. Every disagreement between the card and the spec
-on a shared field is emitted as a generation warning naming both
-values. Disagreements are surfaced, never silently resolved, because
-a card and a spec that disagree are themselves a drift signal.
+block, then config. The warning the code emits on this family's
+behalf compares the publisher's existing repo-local card against
+the live surface on name, version, protocol version and tools,
+naming both values. The card-versus-spec disagreement this rule
+first described cannot arise: the shared fields are resolved
+once, through the host chain at Rule 4, before either artifact
+is read for entries, so the two artifacts never independently
+supply them. Corrected 2026-12-01 by the fifty-third slice's
+reconciliation, which found the promised warning was never
+built in the pairing the rule named.
 
 Rule 4. Editorial fields belong to the publisher. Display name
 overrides, descriptions, tags and representative queries come from
 config when present. Otherwise they derive in this order. Server card
 description, OpenAPI info description, SKILL.md description for skill
 entries, and only then repo metadata, with any entry built from repo
-metadata flagged low confidence in the generation report.
+metadata flagged low confidence in the generation report. The host's
+own display name resolves in its own order: a --name flag first,
+then the config's host block, then repo metadata, then the domain
+itself. The host order is recorded 2026-12-01 by the fifty-third
+slice's reconciliation; it stood in the code and the README while
+this section did not state it.
 
 Rule 5. Skills are file truth. A skill has no live surface. Its
 SKILL.md frontmatter is authoritative for its entry and its content
 hash is its baseline. If a skills directory and a server card both
 claim the same skill, the file wins and the card claim is warned on.
+In the shapes the code consumes that collision does not arise: the
+card reductions carry no skill claims, and the one judgment of card
+skill claims against another list is migrate's, against the migrated
+entry's announcements. Noted 2026-12-01 by the fifty-third slice's
+reconciliation.
 
 Rule 6. agents.txt and agents.json never create entries. They can
 corroborate an endpoint that another input already produced, and a
@@ -427,10 +506,18 @@ One internal model, two files, written in a single run.
   the media type to be set.
 - The legacy path is /.well-known/ai-catalog.json, carrying the same
   entries array and the same host block, byte identical in content.
-- The two files are generated atomically from the same model. There
-  is no mode that writes one without the other. A check run fails on
-  path divergence, defined as any difference between the two entries
-  arrays, so the pair cannot quietly split after generation.
+- The two files are written in one run from the same model, two
+  sequential writes, not an atomic swap. There is no mode that
+  writes one without the other. A check run fails on path
+  divergence, defined as any difference between the two entries
+  arrays at critical, and at major when the ard.json path stands
+  present with no ai-catalog.json beside it, so the pair cannot
+  quietly
+  split after generation. The mechanism and the missing-file
+  case are corrected and recorded 2026-12-01 by the fifty-fifth
+  slice's reconciliation; an earlier wording of this bullet
+  claimed atomicity the writes never had, the divergence check
+  being the actual backstop.
 - The server card, when the project has an MCP server, lives at two
   locations with identical content. The normative location is the
   one SEP-2127 Final defines, the endpoint's own path with
@@ -442,8 +529,8 @@ One internal model, two files, written in a single run.
   endpoint lives on the site's own origin. A stdio server has no
   endpoint to append to, and an endpoint hosted on another origin
   keeps its normative copy with the server's operator, so those
-  sites carry the well known copy alone and say so in the run's
-  output.
+  sites carry the well known copy alone, saying so in the run's
+  output in the cross-origin case.
   The catalog entry references the card by url at the well known
   path, because that path exists for every transport, including
   stdio servers that have no endpoint URL to append to. The
@@ -458,7 +545,20 @@ One internal model, two files, written in a single run.
   copies carry the same bytes, the entry's one digest binds both,
   and the baseline records both as artifacts of the entry, so a
   copy that diverges or disappears is drift like any other
-  announced artifact.
+  announced artifact. For a protected surface the probe cannot
+  walk, generation adopts the publisher's served card as it
+  stands rather than authoring one, with exactly one gated
+  append: where the card names no endpoint, the run's endpoint
+  is appended to its remotes, a list appended to, the field
+  created when absent, and a present non-list remotes value
+  refusing the completion outright, since completing it would
+  mean replacing a publisher's statement. That three-way
+  completion is the Final-shaped card's; an earlier-shaped card
+  is completed at its endpoint field instead. The adoption
+  posture
+  is the forty-sixth slice's, ratified there, and the refusal
+  the forty-eighth slice's, both recorded 2026-12-01 by the
+  fifty-fifth slice's reconciliation.
 - Canonical form. Keys sorted, two space indent, LF line endings, one
   trailing newline. Same inputs produce the same bytes. This is what
   makes a catalog reviewable in a pull request diff.
@@ -473,8 +573,8 @@ One internal model, two files, written in a single run.
 - Sunset rule. The legacy file is dropped only when both reader
   populations have moved, meaning the ARD spec no longer names the
   predecessor path and the MCP card extension names ard.json. Until
-  then the pair ships. The tool warns about the legacy path's status
-  and never removes it on its own.
+  then the pair ships. The tool notes the legacy path's status in
+  every generation report and never removes it on its own.
 
 Why both paths, in evidence. 52 percent of 527 measured publishers
 still serve only the legacy path, a conformant ARD registry is not
@@ -533,6 +633,38 @@ Critical, always fails.
 - An entry carrying both url and data, or neither.
 - A referenced artifact whose served bytes no longer match the
   digest recorded in its entry.
+- An A2A skill the live agent card serves that the catalog never
+  announced. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the A2A input slice's, the
+  mirror of the announced-tool rule for the agent surface.
+- A trust envelope whose subject, identity, attester or
+  cross-origin binding fails, or whose signature does not
+  verify in a run holding the keys. The attester judgments run
+  in a run that pins its attestations; with no pins the layer
+  is skipped whole. Recorded 2026-12-01 by the fifty-first
+  slice's reconciliation; the family itself is the fourteenth
+  through eighteenth slices', carried into check by the
+  fifteenth, and stands described as a family below.
+- The published catalog diverging from its own baseline, in
+  either direction: an entry, operation, card or tool the
+  catalog announces that the baseline never recorded, or the
+  reverse, or the same entry differing between the two.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the rule itself is as old as the baseline,
+  the phantom half of the three-sided comparison.
+- A baseline-recorded OpenAPI document or A2A agent card that
+  can no longer be read as one. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the classes themselves
+  ride the OpenAPI and A2A input slices.
+- A server card, read as declared evidence, whose tool set
+  differs from the baseline's or from the tools the catalog
+  announces. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself rides the declared
+  evidence path the card reconciliation closed.
+- A probe of an announced server failing past the entry step,
+  against a server that did answer. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the class itself
+  is the entry step's sibling, beside the dead URL above.
 
 Major, fails by default and can be lowered by config.
 
@@ -594,6 +726,36 @@ Major, fails by default and can be lowered by config.
   finding names the entry-level differences. Added 2026-11-25 by
   the twentieth slice, recorded here because section 6 presents
   its list as fixed.
+- A tool whose output schema changed since baseline, where the
+  baseline recorded one and the live tool still serves one.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the thirty-second
+  slice's, the output half of the tool contract channels.
+- The A2A agent surface's contract changes: a skill removed or
+  its contract changed, and the card's capabilities,
+  interfaces, default modes, extensions and required
+  extensions changed since baseline. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the classes
+  themselves are the A2A input slice's and the twenty-second
+  slice's.
+- An OpenAPI document's servers or shared components changed
+  since baseline. Recorded 2026-12-01 by the fifty-first
+  slice's reconciliation; the classes themselves are the
+  OpenAPI input slice's, beside the operation channels
+  recorded above.
+- An OpenAPI operation whose contract changed since baseline,
+  apart from its description and its parameters. Recorded
+  2026-12-01 by the fifty-first slice's reconciliation; the
+  class itself is the OpenAPI input slice's.
+- A server card, read as declared evidence, whose identity
+  differs from the baseline's. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the major half of the
+  card divergence whose critical half stands above.
+- The ard.json path present with no ai-catalog.json beside
+  it. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the missing-file case of the dual path
+  divergence whose entries-differ case stands at critical
+  above, and the mirror of the legacy-only class.
 
 Minor, warns by default.
 
@@ -615,6 +777,52 @@ Minor, warns by default.
   starts as a warning with a plan to promote it once the registry
   data shows the ecosystem moving.
 - A trust manifest approaching its expiry date.
+- An A2A skill's description changed since baseline, and the
+  agent card's own description changed. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the classes
+  themselves are the A2A input slice's.
+- An MCP endpoint a site's agents.json names that the catalog
+  does not announce, or the reverse. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the class itself is
+  Amendment C's cross check.
+- An OpenAPI operation's description changed since baseline.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the OpenAPI input
+  slice's.
+- A plural-slot trust envelope whose identity binds to the
+  publisher, in a run holding no keys to test it against, and
+  a signed envelope whose signature a keyless run cannot
+  attempt. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the classes themselves are the thirty-sixth
+  and thirty-eighth slices', closing the keyless silences
+  those slices named.
+- An OpenAPI operation whose required parameter recorded at
+  baseline is required no longer. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the class itself is
+  the OpenAPI input slice's, the minor mirror of the added
+  required parameter at major above.
+- A site's agents.json that cannot be read as one. Recorded
+  2026-12-01 by the fifty-first slice's reconciliation; the
+  class itself is Amendment C's, the mismatch kind's sibling.
+
+The trust envelope family stands slightly apart from the
+three-sided comparison. Most of its findings come from the
+validate module's layers, which check runs as the same code;
+two of its kinds are the drift pass's own constructions, the
+envelope's removal since baseline and the cross-origin
+binding. The judgments are identical for identical key
+inputs: validate always runs the pass keyed, while a check
+run holding no keys draws the keyless judgments instead. The
+binding failures, an unverifiable signature and the removal
+stand at critical in the lists above; the envelope's shape
+and its expiry stand at major, with one shape sub-case at
+minor, an envelope carrying no expiry this build can read;
+the approaching expiry, the keyless judgments and the
+keyed runs' unverified signature and attestation judgments
+stand at minor. Recorded 2026-12-01 by the fifty-first
+slice's reconciliation; the family itself is the fourteenth
+through eighteenth slices', carried into check by the
+fifteenth.
 
 Not drift. Latency, response size, cache headers, and any change
 inside a tool's behaviour that leaves its name, schema and
@@ -630,9 +838,12 @@ CI failure semantics.
   unparseable catalog or a missing baseline. An announced server that
   is unreachable is not exit 2. It is a critical finding and exit 1,
   because unreachable is exactly what the catalog must not promise.
-- The report is deterministic. Findings are sorted by severity, class
-  and entry, and the same three sides produce the same report bytes
-  apart from one isolated checked-at timestamp field.
+- The report is deterministic. Findings are sorted by severity,
+  then kind, then entry, then detail, and the same three sides
+  produce the same report bytes; the report carries no
+  timestamp. Corrected 2026-12-01 by the fifty-first slice's
+  reconciliation, which read the sort and the report shape in
+  the code.
 - Suppressions live in almanac.toml, each with a reason and an
   expiry date. An expired suppression fails the check. Borrowed from
   the OKF stale_after discipline, a suppression that never expires is
@@ -679,24 +890,35 @@ Where the two formats differ, in the ways that matter.
 
 What almanac does about agents.txt in version 1.
 
-- It reads agents.json blocks as corroborating input under Rule 6.
+- It reads agents.json blocks as corroboration under Rule 6, on
+  the check side: generation reads neither agents file, and the
+  corroboration is the check command's cross check below.
 - It cross checks. If agents.json names an MCP endpoint that the ARD
   catalog does not announce, or the reverse, that is a minor finding
-  in repo mode, because two public claims about one surface should
-  not disagree.
-- It can emit a short pointer snippet for a publisher to add to
-  agents.json referencing their ard.json, which the agents.txt spec
-  explicitly invites when it says to publish extra discovery files
-  and reference them. almanac does not write or own the
-  agents.txt files themselves. herald's seat is generation of that
-  format, and this product does not duplicate a neighbour's working
-  tool.
+  in every mode the check runs, because two public claims about one
+  surface should not disagree.
+- A short pointer snippet for a publisher to add to agents.json
+  referencing their ard.json was part of this section's version 1
+  intent, which the agents.txt spec explicitly invites when it
+  says to publish extra discovery files and reference them. The
+  emission was never built: no command prints such a snippet,
+  and the shipped tool's whole agents.txt surface is the cross
+  check above and the minor finding that stands when the file
+  cannot be read. The intent stands unkept and is recorded as
+  such
+  2026-12-01 by the fifty-seventh slice's reconciliation, on
+  the same footing as the fifty-third slice's Rule 3 record.
+  almanac does not write or own the agents.txt files
+  themselves. herald's seat is generation of that format, and
+  this product does not duplicate a neighbour's working tool.
 - If a later version generates agents.txt, that decision gets its
   own gate. It is not smuggled into version 1.
 
 ## 8. Stack proposal
 
-Rust, the fleet default, with no exception requested.
+Rust, the fleet default, with no exception requested. The
+stack this section proposed stands as built, and its bullets
+now record the built state.
 
 - One workspace with two crates. A core library holding the catalog
   model, the generation rules, the baseline format and the drift
@@ -706,8 +928,18 @@ Rust, the fleet default, with no exception requested.
 - The probe client is blocking HTTP and stdio JSON-RPC, with no async
   runtime. A checker that runs in CI should be small, start fast and
   behave identically everywhere. Dependencies stay at the fleet norm,
-  serde and serde_json for data, a small HTTP client for probes, and
-  nothing else without a written reason in the repo.
+  and the set as built is: serde and serde_json for data in both
+  crates, the JSON crate carrying the float_roundtrip feature
+  the trust work required; sha2 in the core for the digests the
+  whole contract binds by; ring and ryu in the core for trust
+  manifest verification, each carrying its written reason in
+  the manifest itself; serde_yaml and toml in the CLI for the
+  documents it reads, beside its own core crate; and ureq with
+  rustls as the small HTTP client for probes. Nothing else
+  stands in either manifest. The set is
+  recorded whole 2026-12-01 by the fifty-sixth slice's
+  reconciliation; the earlier wording named only the data pair
+  and the client.
 - Determinism is a design constraint, not a hope. Canonical JSON
   output, sorted collections everywhere, no wall clock inside the
   core, and hashes over canonical bytes for schemas, cards and skill
@@ -720,7 +952,8 @@ Rust, the fleet default, with no exception requested.
   same envelopes inside its drift report, the signature layer when
   the run holds keys and the removal of a recorded envelope always,
   as the check integration section of DECISIONS.md records.
-  Attestation pins are verified in the runs that fetch, the
+  Attestation pins are verified in the fetching runs of either
+  command, the
   digest an envelope seals against the document its uri
   serves, and the statement's own subject claim is
   judged against the entry it attests in the same
@@ -733,11 +966,24 @@ Rust, the fleet default, with no exception requested.
   cross-origin section of DECISIONS.md records.
 - Distribution. The binary is named almanac and the crates are
   almanac-core and almanac-cli, the bare crate name belonging to a
-  dormant calendar tool, as section 1 records. The crates publish to
-  crates.io, with GitHub releases carrying prebuilt binaries and a
-  composite GitHub Action that installs the released binary and runs
-  check. No npm or PyPI package in version 1, which is why the npm
-  tombstone in section 1 does not block.
+  dormant calendar tool, as section 1 records. Publication and
+  release carry it, and the Action consumes the first; their
+  states differ. The composite GitHub Action stands built: it
+  installs the CLI from crates.io at a pinned version and runs
+  check, so it resolves the moment the crates publish. The
+  release workflow stands built and unrun: on a version tag,
+  behind a gate job that holds the tag to the CLI manifest's
+  version, it builds the prebuilt binaries the GitHub release
+  carries, and its first run waits on the first tag.
+  Publication itself
+  is the owner-side act the forty-seventh slice recorded as a
+  five-step sequence, core first, then the CLI, then the tag.
+  No npm or PyPI package in version 1, which is why the npm
+  tombstone in section 1 does not block. The routes and their
+  states are recorded 2026-12-01 by the fifty-sixth slice's
+  reconciliation; the earlier wording ran them together in the
+  present tense and had the Action installing a release binary
+  it never touches.
 - The Python prototype in this phase is throwaway test scaffolding.
   It is not shipped, not ported and not a second implementation.
 
@@ -772,7 +1018,13 @@ was not run, because the test site is local.
 
 These were proposals when written. Main ruled on 2026-11-20, and all
 five are APPROVED. The rulings are recorded at the end of this
-section and bind the build.
+section and bind the build. Two of the rulings have since been
+qualified by the build's own record, and the fifty-ninth
+slice's reconciliation of 2026-12-01 notes them at the rulings
+paragraph below: Amendment B's generation of the card stands
+beside the protected surface's adoption posture, and
+Amendment D's narrowing now runs in both commands that judge
+envelopes.
 
 - Amendment A. Invert the headline. Present the product as a drift
   gate first and a generator second, in the README and the repo
@@ -811,28 +1063,50 @@ now also verifies the signatures publishers place on their trust
 manifests, subject binding, identity binding, and the ES256
 signature itself, under the IETF draft's rules. Signing and key
 management remain deferred in full. The design and the build are
-recorded in DECISIONS.md under trust manifest verification. E is approved, representative queries are
+recorded in DECISIONS.md under trust manifest verification, and
+check judges the same envelopes inside its drift report since
+the fifteenth slice. On Amendment B, the card is generated
+where the probe walks the surface; for a protected surface it
+cannot walk, generation adopts the publisher's served card
+under the posture the forty-sixth slice ratified, so generated
+where missing holds only where a walk supplies the evidence. E is approved, representative queries are
 templated or configured and never model generated, and determinism
 binds in full. Main also accepted the test's stated limits as stated.
-The source level rename with a rebuild is owed as the stronger
-version of the planted break, and the Streamable HTTP transport with
-the authenticated degradation path stands as the first build
-milestone after creation.
+The source level rename with a rebuild, owed then as the stronger
+version of the planted break, was run against the stdio twin
+and stands recorded at the first milestone in DECISIONS.md;
+only its HTTP form remains a fixture toggle, owed
+conditionally. The Streamable HTTP transport with the
+authenticated degradation path, named here as the first build
+milestone after creation, landed as milestone one. The
+qualifications in this paragraph are the fifty-ninth slice's,
+dated 2026-12-01.
 
 ## 11. Risks and open questions
 
 - ARD is still a proposal at v0.91. The spec may move fields before
-  it settles. Mitigation, the catalog model is one module with the
-  spec version pinned in one place, and the baseline records the
-  spec version it was generated against.
+  it settles. Its path since this record was written runs through
+  the IETF, three Internet-Drafts submitted 2026-10-30, which is
+  where movement would arrive from. Mitigation, the catalog model
+  is one module with the spec version pinned in one place, and
+  the baseline records the spec version it was generated
+  against.
 - Authenticated surfaces limit the live probe. A server behind OAuth
   may expose nothing to an unauthenticated handshake beyond the fact
   of the 401. The check then degrades to card against catalog, and
   the report must say so rather than claim a live pass. This is the
   known weak leg and dusk.fm, an authenticated service, will hit it
-  first. A credential aware probe, using a publisher supplied token
-  from the CI secret store, is the planned answer and is flagged as
-  the first post launch enhancement.
+  first. The planned answer has landed: the credential aware
+  probe, a publisher supplied token read from the environment
+  and presented only to the MCP endpoint, walking the surface
+  live where the credential opens it, its retry extended to the
+  read step by the twenty-ninth slice. The risk's residual form
+  is narrower than the one written here: a surface no supplied
+  credential opens still degrades to declared evidence only,
+  and the report still says so in those words, a refused
+  credential named in the run's notes on the way. Both bullets
+  are restated
+  2026-12-01 by the fifty-eighth slice's reconciliation.
 - Skill entry media typing is not settled in the ecosystem. This
   record uses text/markdown for a SKILL.md artifact and flags it as
   an open question to confirm against the ARD registry's practice
@@ -869,3 +1143,13 @@ Outcome, 2026-11-21. The sequence ran as this section predicted.
 The repo was created, the keypair generated, the scaffold prepared,
 and registration returned 403. The hold stands until the scope act
 lands, and the first push waits behind it.
+
+Resolution, recorded 2026-12-01 by the fifty-ninth slice. The
+hold did not survive the following day: the deploy key stands
+registered (key id 170768091, write access, verified), and the
+dedicated flagships credential covering the six new repos
+superseded the wrinkle above for API work, its route recorded
+in the seat's connector doc. Git transport runs over the
+deploy key, and the seat's staged branches travel the Git
+Data API under that credential; between the two, the fleet
+pattern this section predicted is the one the repo runs on.

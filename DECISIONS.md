@@ -7485,3 +7485,1170 @@ stale two-names comment is corrected in the
 build, and the read's URI echo is dropped as
 a requirement (the contents hash never reads
 item URIs, so the echo was never load-bearing).
+
+### As built (2026-12-01)
+
+Built as designed, on Main's approval, and
+staged on landed main 2450bba2. One file
+changed: the milestone test fixture.
+read_request now also returns the raw header
+text; the fixture carries its own copy of the
+transport's header-value rule and base64
+encoder; the current-revision enforcement
+computes the expected Mcp-Name by that rule
+and compares it case-preservingly against
+the raw headers, where the lowercased block
+still serves every other comparison; the
+family gains the explicitly named
+open-2026-nonascii mode (its comment now
+counts the four names truly), whose list and
+read serve the one non-ASCII resource; and
+the new test asserts the baseline's contract
+record for that URI carries a contents hash.
+A build CLAIM was filed in the coordination
+log before the fixture changed.
+
+The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity PASS
+(0 critical, 0 major, 1 minor), standards
+PASS (0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+review verified the fixture's replica
+byte-identical to the transport's rule modulo
+names, the sentinel guard included, and that
+the case-preserving comparison is
+load-bearing for this URI, whose base64 is
+mixed-case. The spec minor (the family
+comment should state the count, not drop it)
+is applied. The remaining minors are
+observations that stand: the comparison's
+form changed from a substring scan to parsed
+exact equality, stricter and
+outcome-preserving; the replica's sentinel
+branch has exactly this one pin, by design;
+and the mode's read arm answers regardless
+of the requested URI, unreachable with a
+one-resource list. Local evidence: the new
+test passes, and the HTTP family around the
+changed enforcement passes whole (6 of 6).
+The forty-second slice's recorded bound is
+closed: the sentinel form now stands proven
+end to end.
+
+## Fiftieth slice: the README, proven claim by claim (2026-12-01)
+
+Publication makes the README the crates.io
+page for both crates, so this slice proves
+every claim it makes against the code and
+the record, and corrects what does not hold.
+A CLAIM notice naming the README surface was
+filed in the fleet-records coordination log
+before the audit ran.
+
+Verified as written, each against its
+source: the dual-path generation from one
+model and the baseline the generation run
+records; the three-sided check and its named,
+severitied findings; protected generation
+from the card with the authentication
+metadata recorded, and the live walk when a
+credential is available through the
+environment; OpenAPI documents and A2A agent
+cards announced as entries with their
+operations and skills baselined; the
+generation report's contents; REST-only
+generation; validate's recorded coverage
+(URN anchoring, exactly one of url or data,
+representative query counts, dual-path
+coherence, trust manifest shape and expiry);
+the refused credential named rather than
+silently fallen back from; remote fetching
+under --fetch-remote; the card display
+warning; the served media type warning; the
+agents.json cross check; migrate's verify
+and report discipline; the Action's inputs
+and defaults read from action.yml itself
+(site ".", fail-at major, version 0.1.0, the
+target's resolution and fallback); the exit
+codes; the source install line; the 2026-11-20
+design gate account against its test report;
+and the closing claim, re-verified for this
+audit (no tags on the remote, both crates
+absent from the registry). The copy scans
+clean under the public bar by codepoint
+count (no em dashes, no semicolons, no prose
+colons).
+
+Two claims did not hold. The State section
+was a first-week account standing in a
+finished product's README: it described
+OpenAPI and A2A inputs as a roadmap under
+way that the Commands section of the same
+page describes as working, and it said
+nothing of trust verification or the
+distribution work. It is rewritten to the
+current fact, in finished-state language.
+And the precedence sentence said the
+publisher's config speaks first for the host
+name, where the --name flag outranks every
+file source; the sentence now names the flag
+and scopes the config's first place to
+files. Both corrections ride this slice.
+
+### As built (2026-12-01)
+
+Staged on landed main da503285, two files:
+the README corrections and this record. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 3 minors). The
+spec axis independently re-proved its sample
+against the code (the Action defaults, the
+exit codes, the generation report's fields,
+validate's coverage, the refused credential's
+naming, and the precedence chain in the
+source), and the red team read the README
+end to end hunting for claims the audit had
+missed; it found none false and neither
+correction introducing a falsehood. Its
+completeness minors are answered here by
+naming the verified claims the entry's list
+carried only generically: the catalog paths
+themselves, the server card written during
+generation, the repo metadata editorial
+claim with its low-confidence flag, the
+Action's composite form and install step,
+the five worked drift examples in the What
+it does section, the two check modes, and
+the license line, each verified in the audit
+and confirmed on the red team's own read.
+One claim is recorded as true by the
+platform's semantics rather than by this
+repo's record: the pinned reference resolves
+once the tag is cut, which is how a GitHub
+ref behaves, consistent with the verified
+fact that no tag exists today.
+
+## Fifty-first slice: the drift model, reconciled with the code (2026-12-01)
+
+DESIGN section 6 presents the drift model's
+list as fixed, and slices have recorded
+their classes there on that footing ever
+since the milestone one checkpoint. This
+slice tests whether the section still
+covers what the code does: every finding
+kind the drift and validate sources emit
+was enumerated from the code and mapped
+against the section. A CLAIM notice naming
+the section was filed in the fleet-records
+coordination log before the work began.
+
+The section already carried the core model
+whole (the entry, tool, skill, OpenAPI
+operation, server, authentication, resource,
+prompt, template, capabilities, contents,
+legacy-path and served-catalog classes, each
+with its slice's footing note). Five
+families the code has carried, some since
+the first week, stood unrecorded there, and
+they are now added in the section's own
+footing: the A2A skill and card classes
+(unannounced at critical; removal, contract,
+capabilities, interfaces, modes, extensions
+and required extensions at major; the two
+descriptions at minor), the OpenAPI servers
+and components changes at major and the
+operation description at minor, the tool
+output schema change at major, the
+agents.json cross check at minor, and the
+trust envelope family, which the section
+now describes as a family with its severity
+split (bindings and an unverifiable
+signature at critical, shape, expiry and
+removal at major, the approaching expiry and
+the two keyless judgments at minor), the
+keyless pair being the thirty-sixth and
+thirty-eighth slices' kinds. The severities
+in the additions are stated from the
+slices' own records; the slice's reviews
+verify each one against the code before
+this lands.
+
+Two lines in the section's CI semantics had
+also drifted from the code and are
+corrected: the findings sort reads severity,
+then kind, then entry, then detail (the
+section said class where the code's field is
+kind, and omitted the detail key), and the
+report carries no timestamp field at all
+(the section's isolated checked-at field
+does not exist in the report the code
+emits).
+
+### As built (2026-12-01)
+
+Staged on landed main 21e765df after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 8 major, 2
+minors), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). The additions as first written
+were accurate everywhere they spoke, and
+every severity the entry stated from the
+slices' records verified exact in the code;
+the failure was completeness, and it was
+this seat's own enumeration that stopped
+early. The fix pass, all of it in section 6,
+records what the review's full extraction
+found: the catalog-versus-baseline
+divergence at critical (the phantom rule);
+the server card divergence at critical for
+its tool set and major for its identity; the
+OpenAPI operation contract change at major
+and the dropped required parameter at minor;
+the two unreadable kinds at critical; the
+probe failure at critical and the unreadable
+agents.json at minor; and the dual path
+kind's major case, a missing ai-catalog.json
+beside ard.json. Two corrections of this
+entry's own text ride here: the trust
+removal stands at critical, not major as the
+entry's severity split first wrote it, and
+the family's minor side carries the keyed
+runs' unverified signature and attestation
+judgments beside the keyless pair. The
+family paragraph is rewritten to the code's
+actual shape: the removal and cross-origin
+kinds are the drift pass's own constructions,
+not the validate layers', and the judgments
+are identical for identical key inputs,
+validate always running keyed where an
+unkeyed check draws the keyless judgments
+instead. The keyless identity bullet is
+narrowed to its plural-slot trigger, the
+critical trust bullet gains the attestation
+pins qualification, and the paragraph notes
+the one minor shape sub-case. The entry's
+method sentence is also scoped here as it
+should have been written: the enumeration
+covered the kinds check emits, and
+validate's four structural kinds
+(entry-incomplete, representative-queries,
+digest-format, digest-missing) are validate
+command findings recorded in DESIGN section
+3's prose, outside section 6's scope by the
+section's own subject. The standards axis
+confirmed by diff against the landed blobs
+that DESIGN changed only inside section 6.
+
+## Fifty-second slice: the validate sentence, reconciled (2026-12-01)
+
+The fifty-first slice's reviews scoped four
+validate kinds out of DESIGN section 6 on
+the ground that DESIGN section 3 records
+the validate command's coverage in its own
+prose. This slice tests that ground, as the
+completion of the fifty-first's scoping
+note: section 3's validate sentence mapped
+against every kind the validate source
+emits. A CLAIM notice naming the section
+was filed in the fleet-records coordination
+log before the work began.
+
+The ground held for one kind and failed for
+three. The sentence named URN anchoring,
+the url-or-data shape, representative query
+counts, trust manifest shape and dual path
+coherence, and those stand as written. It
+did not name entry completeness (an empty
+display name and an empty type at major, an
+empty description at minor), nor the digest
+judgments (a url entry carrying no digest
+at minor, a digest that is not a sha256
+lowercase hex form at major), nor the
+expiry half of the trust layers the command
+runs, the same layers section 6 now
+describes for check. Section 3's sentence
+is amended to the code's actual coverage,
+in its own compressed form, with the
+amendment dated and attributed there. The
+severities above are read from the validate
+source itself; the slice's reviews verify
+the amended sentence clause by clause
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 0a03841b after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). The spec axis enumerated all
+twenty production kinds in the validate
+source and found every one accounted for,
+the seven structural kinds named at
+severities matching the code exactly and the
+thirteen trust kinds fairly covered by the
+family phrase read with section 6. The red
+team's major was this seat repeating in
+section 3 the fault the fifty-first slice
+had just charged in section 6: the clause
+"judged by the same code the check command
+runs" inverted the ownership (the envelope
+pass is validate's own; check borrows it)
+and dropped the identical-key-inputs
+qualification. The clause now reads as the
+code stands. Its two minors are answered in
+the same bullet: dual path coherence is
+qualified to when both paths stand
+published, since the single-file form can
+never draw it, and the lead no longer calls
+the command a check of a file on its own,
+since the keyed pass fetches the keys and
+attestations the operator names. The
+remaining minors stand as observations: the
+sentence names completeness by field and
+severity while the entry here carries its
+emptiness trigger, and the bullet runs long
+against its siblings, five of its lines
+being the amendment's own apparatus.
+
+## Fifty-third slice: the generation inputs, reconciled (2026-12-01)
+
+DESIGN section 4 inventories the generation
+inputs and their precedence, and the
+inventory predates four landed input
+slices. This slice maps the section against
+the generation code and records what grew,
+in the section's own dated footing. A CLAIM
+notice naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+Recorded now, each with its slice: the
+credentialed probe walk (the sixth slice),
+which also qualifies Rule 2's 401 example,
+since a server that answers 401 is
+unwalkable only when no credential is
+supplied through the environment; REST only
+generation for a site with no MCP surface
+(the eighth slice); OpenAPI documents in
+YAML form, served and in the repo (the
+ninth slice); and the fetching input (the
+tenth slice), the announced artifacts,
+documents and cards fetched where they live
+with literal non-public addresses refused.
+One rule stood in the code and, since the
+fiftieth slice, in the README, while this
+section never stated it: the host display
+name's own order, a --name flag first, then
+the config's host block, then repo
+metadata, then the domain. It is recorded
+at Rule 4. The precedence rules themselves
+are unchanged; nothing in the mapping found
+a rule the code contradicts, and the
+slice's reviews test that claim before
+this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 82d38445 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 3 majors, 3
+minors), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). What verified exact stands: the
+credentialed walk's terms in the probe code,
+the YAML forms, Rule 2's qualification, the
+host order at Rule 4, Rules 1 and 4 and the
+provenance paragraph. The fix pass answers
+the rest, and three of its items correct
+this seat's own text. First, the slice
+attributions used the PR numbers where the
+record numbers its slices otherwise; the
+footings now name the slices as the record
+does (the credential-aware probe
+enhancement, the generation roadmap's sixth
+and seventh slices). Second, the fetching
+bullet is removed from section 4: that
+fetching is the check command's alone,
+behind a target or --fetch-remote, and
+generation never fetches artifacts the
+catalog announces; the entry above claimed
+it as a generation input and that claim is
+withdrawn here. Third, the entry's closing
+claim failed on Rule 3: the card-versus-spec
+warning the rule promised was never built,
+because the shared fields are resolved once
+through the host chain before either
+artifact is read, and the warning the code
+does emit compares the existing repo-local
+card against the live surface. Rule 3's
+text is corrected to that mechanism, and
+the gap stands recorded here as a design
+promise the build never kept, for Main's
+disposition. The minors are answered in the
+section: the REST only sentence now names
+its true trigger, a run that names no
+target; the agents bullet scopes the files
+to check-side corroboration; the metadata
+bullet names the three manifests the code
+actually reads; the skills bullet describes
+the generator's single named file; Rule 5
+notes its collision case does not arise in
+the consumed shapes; and Rule 2's sentence
+is rewrapped to the section's measure.
+
+## Fifty-fourth slice: the transport note, completed (2026-12-01)
+
+The transport note in docs/HTTP-TRANSPORT.md
+has been maintained alongside the transport
+slices and states most of what the probes
+do. This slice maps it against the probe
+code for the three points the code pins and
+the note did not state, and records them in
+the note's own voice. A CLAIM notice naming
+the note was filed in the fleet-records
+coordination log before the work began.
+
+The three points. The Mcp-Name header's
+value rule: the note named the header among
+the stateless set but never said what value
+a read carries when the resource's URI is
+not plain-ASCII safe; it now states the
+plain-or-sentinel encoding whole (plain when
+non-empty, printable ASCII or space or tab,
+no leading or trailing space or tab, not
+already in the encoded form; otherwise the
+sentinel form, base64 in the standard
+alphabet with padding between the markers),
+the form the forty-ninth slice proved end
+to end. The response cap's counting rule:
+the note stated the per-line stdio
+application but not that the cap counts
+payload bytes only, the terminating newline
+being framing, so an exactly-cap payload
+reads clean terminated or at end of stream;
+that is the thirtieth slice's rule, now
+stated beside the cap. And the
+input_required refusal: the note stated it
+at the discover result, and it now names
+every seam the code enforces it at (a stdio
+answer, the discover result, a list page, a
+read, and the ladder's initialize result).
+The slice's reviews verify each statement
+against the probe sources before this
+lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 418e2dde. The three
+reviews ran on the file-based route and were
+read firsthand from the written report.
+Verdicts: spec fidelity PASS (0 critical, 0
+major, 1 minor), standards PASS (0 critical,
+0 major, 0 minors), red team PASS (0
+critical, 0 major, 0 minors). The spec axis
+verified the encoding rule condition for
+condition against the probe source, counted
+exactly the five input_required seams the
+note now names, and confirmed the cap's
+payload-only counting at the boundary. Its
+one minor is answered in the note: at the
+read seam the refusal takes its quieter
+form, the read's contents skipped rather
+than the step failing, and the seams
+sentence now says so. The red team
+re-verified the note's remaining transport
+claims against the code (the ladder
+triggers, the redirect posture, the metadata
+ladder, the declared-evidence labelling, the
+credential terms) and found nothing else
+stale.
+
+## Fifty-fifth slice: the dual path contract, reconciled (2026-12-01)
+
+DESIGN section 5 states the output contract,
+and two of its sentences had drifted from
+the code while a third subject stood
+recorded only in this file. This slice maps
+the section against the write and check
+code and corrects it. A CLAIM notice naming
+the section was filed in the fleet-records
+coordination log before the work began.
+
+The corrections. The bullet that said the
+pair is generated atomically now states the
+mechanism as it stands: two sequential
+writes from one model in one run, the
+divergence check being the backstop, a
+precision the forty-sixth slice's reviews
+established in this record while the design
+text kept the stronger word. The path
+divergence definition gains its second
+case, the ard.json path present with no
+ai-catalog.json beside it at major, beside
+the entries-differ case at critical. And
+the card paragraph gains the protected
+surface's posture, which the section never
+stated: generation adopts the publisher's
+served card as it stands, with exactly one
+gated append for a card naming no endpoint,
+and a present non-list remotes value
+refusing the completion outright. The
+canonical form, the digest binding and the
+sunset rule read as written against the
+code. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 726c6ff6 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards FAIL (0 critical, 1 major,
+0 minors), red team PASS (0 critical, 0
+major, 2 minors). The spec axis verified the
+whole amendment in code: the two sequential
+writes from one byte string in generate and
+migrate alike, path divergence's two cases
+and their commands, the adoption posture,
+the three-way remotes match and the refusal
+guarding completion rather than publication.
+The standards major is a correction of this
+entry's own attribution, made here as the
+record requires: the two-sequential-writes
+precision was established by the
+forty-third slice's reviews (its red team's
+first minor) and banked in that slice's
+as-built, not by the forty-sixth slice's
+reviews as the entry above states; the
+forty-sixth slice's contribution was the
+ratified adoption posture, which the entry
+names correctly. The minors are answered in
+the section: the adoption sentence now
+scopes its three-way completion to
+Final-shaped cards, with the earlier shape
+completed at its endpoint field; the
+divergence bullet states the differ case's
+critical beside the new case's major; the
+well-known-only sites say so in the run's
+output in the cross-origin case, a stdio run
+saying nothing; and the sunset rule's
+warning is stated as what the code emits,
+an informational note in every generation
+report.
+
+## Fifty-sixth slice: the stack, reconciled (2026-12-01)
+
+DESIGN section 8 describes the stack, and
+two of its bullets had fallen behind the
+manifests and the distribution work. This
+slice maps the section against the two
+Cargo manifests and the built routes and
+corrects it. A CLAIM notice naming the
+section was filed in the fleet-records
+coordination log before the work began.
+
+The corrections. The dependency bullet
+named serde and serde_json and a small HTTP
+client and nothing else; it now states the
+set whole as the manifests carry it (sha2
+in the core for the digests, ring and ryu
+for trust verification with their reasons
+written in the manifest itself, serde_yaml
+and toml in the CLI, ureq with rustls as
+the client). And the distribution bullet
+ran three routes together in the present
+tense and had the composite Action
+installing a released binary; it now states
+the routes separately with their states
+(the Action built, installing the CLI from
+crates.io at a pinned version; the release
+workflow built and unrun, its first run
+waiting on the first tag; publication the
+owner-side act whose sequence the
+forty-seventh slice recorded). The
+workspace shape, the blocking probe client
+and the determinism constraint read as
+written against the code. The slice's
+reviews verify each statement before this
+lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 034fc02e after a fix
+pass answering the reviews' minors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 4 minors), standards
+PASS (0 critical, 0 major, 1 minor), red
+team PASS (0 critical, 0 major, 3 minors).
+The spec axis accounted for every
+dependency in the manifests against the
+bullet and read the Action's install step
+and the release workflow's trigger and
+matrix firsthand. The minors are answered
+in the section: the dependency list now
+names the CLI's own core crate and the
+float_roundtrip feature the trust work
+required; the distribution bullet counts
+publication and release as the two carrying
+routes with the Action consuming the first,
+and names the release workflow's gate job;
+the section's opening line records that the
+proposed stack stands as built; and the
+determinism bullet's attestation sentence
+now scopes pin verification to the fetching
+runs of either command. One correction of
+the entry above stands here: the manifests
+mapped are three, the workspace manifest
+carrying the shared entries beside the two
+crate manifests the entry counted.
+
+## Fifty-seventh slice: the agents.txt relationship, reconciled (2026-12-01)
+
+DESIGN section 7 states what almanac does
+about agents.txt in version 1, and two of
+its three bullets had drifted from the
+code. This slice maps the section against
+the check code and corrects it. A CLAIM
+notice naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+The corrections. The first bullet said the
+tool reads agents.json as corroborating
+input without saying whose reading it is;
+it now scopes the corroboration to the
+check command, generation reading neither
+agents file, the same scoping the
+fifty-third slice recorded in section 4.
+The third bullet said the tool can emit a
+pointer snippet for a publisher's
+agents.json; no command emits one, the word
+appearing nowhere in the crates, so the
+bullet now records the emission as an
+unkept version 1 intent on the same footing
+as the fifty-third slice's Rule 3 record,
+the shipped agents.txt surface being the
+cross check alone. Whether the snippet is
+ever built is a direction call above this
+slice; the record no longer promises it.
+The cross check bullet and the section's
+comparison of the two formats read as
+written. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 5119e059 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 1 major, 2
+minors), standards PASS (0 critical, 0
+major, 2 minors), red team PASS (0 critical,
+0 major, 2 minors). The spec major charged
+the cross check bullet the entry above had
+certified as standing: the code runs the
+cross check in every mode the check runs,
+the read standing before the mode is even
+computed, where the bullet confined the
+finding to repo mode; the bullet now says
+every mode, and the entry's closing
+assurance over it stands corrected here.
+The minors are answered in the section and
+here: the shipped agents.txt surface is
+stated as the cross check and its
+unreadable-file companion finding, the
+first bullet's wording is plain
+corroboration, and the entry's count is
+corrected, the version 1 list holding four
+bullets, not three, the fourth being the
+later-version gate the slice never touched.
+The snippet's absence was proven by
+exhaustive search, and no other version 1
+surface promises it.
+
+## Fifty-eighth slice: the risks, reconciled (2026-12-01)
+
+DESIGN section 11 records the risks and
+open questions as they stood at the design's
+writing, and the programme has since landed
+the answer to its sharpest one. This slice
+maps the section against the landed state
+and restates what moved. A CLAIM notice
+naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+The restatements. The authenticated surface
+risk named the credential aware probe as
+the planned answer and the first post
+launch enhancement; the probe landed as
+the programme's sixth pull request and its
+retry was extended to the read step by the
+twenty-ninth slice, so the bullet now
+records the answer as landed and states
+the risk's residual form, a surface no
+supplied credential opens still degrading
+to declared evidence under its label. The
+ARD risk gains the proposal's path since
+the writing, the three IETF Internet-Drafts
+of 2026-10-30. The media typing question
+and the registry presence question were
+read against the code and stand as written:
+skill entries still carry text/markdown,
+and no registry presence check stands in
+version 1. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main ea52db7e after a fix
+pass answering the reviews' minors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 0 minors), red team
+PASS (0 critical, 0 major, 3 minors). The
+spec axis verified the probe's terms in
+code and the read-step attribution against
+the twenty-ninth and thirty-first slices'
+records. Its minor is answered in the
+bullet: the degradation label is quoted
+whole, declared evidence only, the words
+the report carries. The red team's minors
+are answered in the bullet and here: a
+refused credential is now named in the
+residual sentence, its refusal standing in
+the run's notes; dusk.fm's first-hit
+phrasing stands as the expectation it was
+written as, its reference work parked; and
+section 12's dated outcome sentence keeps a
+stale present tense about a long-passed
+hold, outside this slice's surface and
+noted for a future records pass.
+
+## Fifty-ninth slice: the amendments and the access record, reconciled (2026-12-01)
+
+DESIGN sections 10 and 12 are the design's
+ruling and access records, and both carried
+statements the programme has since
+qualified or discharged. This slice maps
+them against the record and completes
+them. A CLAIM notice naming the sections
+was filed in the fleet-records coordination
+log before the work began.
+
+The completions. Section 10 gains a head
+note and a closing qualification in its
+rulings paragraph: Amendment B's generated
+where missing now stands beside the
+protected surface's adoption posture, and
+Amendment D's narrowing is completed with
+check's judging of the same envelopes since
+the fifteenth slice, where the paragraph
+named validate alone. The rulings tail is
+discharged honestly: the Streamable HTTP
+milestone landed as milestone one, and the
+source level rename with a rebuild, owed
+in 2026-11, was never run as a test
+exercise, its substance covered by the
+shipped suite's rename classes. Section 12
+gains its resolution: the deploy key
+registered the day after the recorded hold,
+the dedicated flagships credential
+superseding the token wrinkle for API work,
+so the section no longer ends on a hold
+that has not stood since 2026-11-22. The
+slice's reviews verify each statement
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 024403b0 after a fix
+pass the reviews charged on two majors, one
+of them this seat's own false premise. The
+three reviews ran on the file-based route
+(the first seating died at bootstrap on a
+database timeout and was reseated) and were
+read firsthand from the written report.
+Verdicts: spec fidelity FAIL (0 critical, 1
+major, 1 minor), standards PASS (0 critical,
+0 major, 1 minor), red team FAIL (0
+critical, 1 major, 1 minor). The spec major:
+the entry above and the section's first
+draft stated the source level rename was
+never run; the suite runs it (the stdio
+clean-then-source-level-rename test) and
+this file records it at the first milestone
+as owed and discharged, only the HTTP form
+remaining a conditional fixture toggle. The
+section now says so, and the entry's
+contrary sentence stands corrected here.
+The red team major: section 12's every push
+overstated the deploy key's share, the
+staged branches travelling the Git Data API
+under the flagships credential; the
+resolution paragraph now divides the two
+routes as they run. The standards minor is
+answered here: the rulings paragraph's
+qualifications sit mid-paragraph, not
+closing it, the entry's word standing
+corrected.
+
+## Sixtieth slice: the product definition, completed (2026-12-01)
+
+DESIGN section 3 defines the product, and
+its validate sentence was reconciled by the
+fifty-second slice while the check bullet
+and the section's closing record kept
+their first forms. This slice completes
+the section. A CLAIM notice naming the
+section was filed in the fleet-records
+coordination log before the work began.
+
+The completions. The check bullet's two
+modes were the milestone one model; it now
+states the run shapes the record has
+grown: repo mode, a live run by a named
+target or by the target the catalog itself
+announces, and a fetching run comparing
+the deployed catalog. And the closing
+paragraph's milestone sentence, which
+named the HTTP probe and the dusk.fm
+catalog together as the first build
+milestone after creation, is discharged in
+its two halves: the probe landed, and the
+catalog stands unbuilt and parked for
+David, as the programme has held it since
+the launch. The generate and migrate
+bullets and the first customer record read
+as written against the code and the survey
+facts. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main af03268e after a fix
+pass the reviews charged on two majors. The
+three reviews ran on the file-based route
+and were read firsthand from the written
+report. Verdicts: spec fidelity FAIL (0
+critical, 1 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+FAIL (0 critical, 1 major, 1 minor). The
+spec major: the check bullet's first
+restated taxonomy was this seat's, not the
+code's; fetching is a derived modifier over
+the run, engaged by an HTTP target or by
+flag, and the report's mode vocabulary is
+repo, live and declared evidence only. The
+bullet now names the vocabulary as the code
+carries it, fetching in its modifier place.
+The red team major charged the migrate
+bullet the entry above had certified: its
+every entry against the live surface
+overstates the generic arm, which verifies
+at existence and digest level under the
+recorded accepted limit; the bullet now
+divides the arms. The entry's closing
+certification of the generate and migrate
+bullets stands corrected by that amendment
+itself. Target resolution, the probe's
+landing and the dusk.fm catalog's unbuilt
+state all verified exact.
+
+## Sixty-first slice: the preamble, completed (2026-12-01)
+
+The design record's preamble is a gate-time
+narrative, and three of its statements
+stand in the present tense of 2026-11-21:
+the key registration held at its 403, no
+code shipped, and the repo under the name
+it was created with. Each has since
+discharged, and the fifty-ninth slice's
+section 12 resolution covers the second
+half of the ground while the preamble
+itself kept the holds. This slice
+completes it in the record's own form, a
+dated closing note under the narrative
+rather than a rewrite of it. A CLAIM
+notice naming the preamble was filed in
+the fleet-records coordination log before
+the work began.
+
+The note discharges the three holds: the
+repo renamed on David's ruling of
+2026-11-29 to david-engelmann/almanac-ai
+with the crate names unchanged, the key
+registered on 2026-11-22 under its recorded
+id with the flagships credential
+superseding the scope route for API work,
+and code shipped from milestone one on
+through the programme this file records.
+The slice's reviews verify each statement
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main b01a17e7. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+spec axis verified all three discharges
+firsthand, the rename against the live API
+(the same repo id under the new name, the
+old path redirecting to it), the key
+against the inventory row and the
+preamble's own fingerprint, and milestone
+one's date in this record. The minors are
+answered here: the key's registration date
+rests on section 12's following-day chain
+rather than the dateless inventory row;
+the note's three statements discharge the
+preamble's own two gate-time holds (the
+name ruling and the credential act) plus
+the later rename, which is an event the
+note records rather than a third hold; and
+the preamble's residue (the scaffold
+standing prepared, the name question's
+posture) is narrative of its day, covered
+by the note's closing sentence as the red
+team found.
+
+## Sixty-second slice: the third-party posture, stated as built (design, 2026-12-01)
+
+Opened on Main's charge of 2026-12-01 to
+name the programme's remaining items now
+that the reconciliation is complete. With
+the design record reconciled end to end,
+the remaining open item that is this seat's
+to design is the trust posture the
+fifteenth slice left standing:
+an envelope in the plural attestations
+array is judged as a third-party
+attestation, the identity binding does not
+reach it, and in an unkeyed run it was
+recorded as drawing no judgment beyond
+shape. That statement predates two
+closures, and this design slice maps the
+judgments as the code now makes them,
+states the one asymmetry that survives,
+and banks a recommendation for Main's
+ruling. It builds nothing. A CLAIM notice
+naming this entry was filed in the
+fleet-records coordination log before the
+work began.
+
+The judgments as built, read from the
+envelope pass itself. The statement subject
+binding reaches every envelope, singular
+and plural alike, in every run. The shape
+and expiry layers likewise. The signature
+layer runs where the run holds keys, for
+plural envelopes as for the singular. Two
+judgments the fifteenth record did not
+have now stand in the keyless run: a plural
+envelope claiming the publisher's own
+identity draws the identity-unverified
+minor (the thirty-sixth slice), and every
+signed envelope reaching the keyless exit
+draws the signature-unattempted minor (the
+thirty-eighth). What does not reach a
+plural envelope in any run is the identity
+binding's critical: the gate stands in the
+code exactly where the draft's model put
+it, third-party envelopes exempt.
+
+The residual asymmetry is therefore one
+sentence long. A publisher envelope
+standing in the singular slot with an
+identity that does not bind to the
+publisher domain draws a critical; the same
+envelope relocated to the plural array
+draws none, its subject and signature
+judged, its identity passed. The
+thirty-sixth slice's first design proposed
+closing the relocation by identity and its
+approval was withdrawn with its premise;
+the reporting closure that replaced it
+covers the keyless run. The keyed run's
+relocated envelope is the case that
+remains.
+
+The recommendation is to close the posture
+as designed behaviour, on the grounds that
+survive scrutiny. The plural slot's
+semantics are the draft's own: it holds
+other parties' attestations of the entry,
+and holding a stranger's envelope to the
+publisher's identity binding would
+misjudge the genuine case the slot exists
+for. And a relocated envelope does not
+escape judgment: its statement subject is
+bound in every run and its signature is
+verified in any keyed run, so what the
+relocation sheds is one critical whose
+premise, that this envelope speaks for the
+publisher, the plural slot itself denies.
+An earlier draft of this design rested
+also on check's removal critical as the
+singular slot's guard; the slice's reviews
+showed that judgment chains both slots and
+fires only when an entry carries no
+envelope at all, and the ground is
+withdrawn rather than restated. If Main
+rules for a build instead, the coherent
+shapes are two, and the record names them
+exactly: dropping the gate entirely, so a
+plural envelope's non-binding identity
+draws the same critical as the singular,
+at the cost of the genuine case above; or
+the reporting closure this programme has
+used twice, a minor in every run naming a
+plural envelope whose declared identity
+does not bind, which holds no stranger to
+the publisher's binding and passes no
+non-binding identity in silence either.
+The identity test is a string comparison
+the keyless exit already computes, so
+neither shape needs keys, an earlier
+draft's claim to the contrary also
+withdrawn on the reviews. Either ruling
+closes the programme's last open posture;
+the record asks for the ruling, not for
+more time.
+
+### As built (2026-12-01)
+
+Staged on landed main 3e4423aa as a design
+banking, records only, after a fix pass the
+reviews charged on three majors. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity FAIL (0
+critical, 1 major, 3 minors), standards
+PASS (0 critical, 0 major, 2 minors), red
+team FAIL (0 critical, 2 majors, 2 minors).
+The majors were this design's own grounds:
+the removal critical does not guard the
+singular slot, as the entry now states in
+its withdrawal, and the alternative build
+first named was incoherent against the key
+type and the identity test's keyless
+computation, replaced in the entry by the
+two coherent shapes. The judgment map
+itself verified exact against the envelope
+pass, attestation pinning's reach over
+plural envelopes included. The design
+stands banked for Main's ruling: close the
+posture as designed behaviour, or charge
+one of the two named builds.
+
+## Sixty-third slice: the ruling recorded, the queue stated (2026-12-01)
+
+Main ruled on the sixty-second slice's
+banked design on 2026-12-01, and this entry
+records the ruling and states what remains.
+The third-party posture is CLOSED as
+designed behaviour, on the banked
+recommendation and its surviving grounds:
+the plural envelopes' judgments as built
+are coherent, the residual asymmetry
+stands stated in the record in one
+sentence, and neither named build earns
+its cost, the gate's removal spending a
+real protection against a hypothetical
+case and the reporting closure duplicating
+a pattern the keyless minors already
+carry. If a genuine third-party envelope
+case ever arrives with evidence, the
+design entry's two build shapes stand
+named for that day. A CLAIM notice naming
+this entry was filed in the fleet-records
+coordination log before the work began.
+
+With the posture closed, the seat's own
+design and build queue stands empty, and
+what remains sits in named hands.
+Publication is the owner's: the
+forty-seventh slice's five-step sequence
+stands recorded and ready, the fortieth
+protocol armed behind it including its
+closing consumer run, and the Action's
+install step unexercised until that day
+exercises it. The dusk.fm reference
+catalog is David's, parked unbuilt as the
+sixtieth slice's record states. The watch
+items stand evidence-gated, none ripe:
+the A2A card shapes past the current
+1.0.1, taken up when A2A card generation
+opens; the next MCP revision, targeted
+for 2027-03-30 in the transport
+re-baseline record; schema.org 30.x as
+the vocabulary baseline for any future
+catalog enrichment; the DAWN drafts,
+whose adoption or divergence reopens the
+catalog model. Two ruled postures stand
+closed above the seat and are named for
+the map's completeness: Amendment D's
+deferral of trust-manifest signing, and
+the agents.txt pointer snippet, recorded
+an unkept v1 intent whose building Main
+ruled not charged. One build debt stands
+conditionally owed: the HTTP form of the
+source-level rename exercise, owed if the
+HTTP fixture ever becomes a shipped
+binary rather than test harness code, the
+condition the first milestone's record
+set and the fifty-ninth slice confirmed
+unmet. The seat holds at readiness on
+this statement; new evidence, a ruling,
+or the owner's word reopens work, and
+nothing on this list is manufactured into
+a slice before its condition arrives.
+
+### As built (2026-12-01)
+
+Staged on landed main b52f26bf. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 2 minors), standards
+PASS (0 critical, 0 major, 1 minor), red
+team PASS (0 critical, 0 major, 1 minor).
+The ruling's record verified faithful to
+the banked design, the withdrawn ground
+not revived, and the red team's full
+sweep of the record found no live item
+the inventory omits. The minors are
+answered in the entry: the A2A shapes and
+the revision date now carry their exact
+attributions, the two ruled postures stand
+named for the map's completeness, and the
+publication sentence's holder compression
+stands as written, the closing run's
+execution being this seat's standing
+charge under the fortieth design, which
+the sentence's protocol reference carries.

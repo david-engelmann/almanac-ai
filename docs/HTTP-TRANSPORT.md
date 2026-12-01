@@ -41,12 +41,28 @@ request and Mcp-Name on a read; the probe sends all three on the
 stateless path (the forty-second slice proved the baseline
 against the Final text and closed the gap an earlier draft
 understanding had left, under which the version header was not
-sent). The discover result is read for the same fields the
-initialize result carried, serverInfo and protocolVersion, and a
-result that omits the version is recorded under the revision the
-probe offered. A result carrying resultType input_required is an
-interim answer asking for input the probe cannot give, and the
-request fails rather than being reduced as final.
+sent). The name a read carries is the resource's URI, and its
+header value follows the encoding rule the revision's text
+gives: the value travels plain when it is non-empty, every
+character printable ASCII or a space or tab, with no leading or
+trailing space or tab, and not already in the encoded form;
+otherwise it travels in the sentinel form, the marker, base64 of
+the value's bytes in the standard alphabet with padding, and
+the closing marker. A URI carrying a non-ASCII character always
+takes the sentinel form. The discover result is read for the
+same fields the initialize result carried, serverInfo and
+protocolVersion, and a result that omits the version is
+recorded under the revision the probe offered. A result
+carrying resultType input_required is an interim answer asking
+for input the probe cannot give, and the request fails rather
+than being reduced as final; the same refusal stands at every
+seam a result arrives, a stdio answer, the discover result, a
+list page, a read, and the ladder's initialize result, taking
+at the read seam its quieter form, the read's contents skipped
+rather than the step failing. The
+encoding rule and the seams are recorded 2026-12-01 by the
+fifty-fourth slice; the encoding form itself was proven end to
+end by the forty-ninth slice.
 
 Deployed servers still run the earlier revisions, so the probe
 keeps the stateful ladder as its fallback. A server that does not
@@ -144,7 +160,11 @@ probe stops reading and reports the surface as unprobeable at that
 step rather than swallowing an unbounded stream. The stdio walk
 applies the same sixteen-megabyte cap to each response line, a
 line past it failing its request in the ordinary form, so the two
-transports judge the same surface.
+transports judge the same surface. The cap counts payload bytes
+only: the line's terminating newline is framing, not payload,
+so a payload of exactly the cap reads clean, terminated or at
+end of stream. The counting rule is the thirtieth slice's,
+recorded 2026-12-01 by the fifty-fourth slice.
 
 Failure at any step is data, not an exception. The snapshot
 records which step failed and how, an HTTP status, a JSON-RPC

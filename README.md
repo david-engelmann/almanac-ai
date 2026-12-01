@@ -106,11 +106,12 @@ Generation is the on-ramp. The gate is the product.
   live and the baseline records what the walk actually served. OpenAPI documents the site serves are
   announced as API entries, and A2A agent cards as agent
   entries, and the baseline records their operations and
-  skills so check can compare them fact by fact. The
-  publisher's own almanac.toml speaks first for the host
-  name and for an entry's description, tags, and queries,
-  and can suppress an entry from the catalog outright with
-  a recorded reason. Where no stronger source names the
+  skills so check can compare them fact by fact. A --name
+  flag outranks every file source for the host name. The
+  publisher's own almanac.toml speaks first among files
+  for the host name and for an entry's description, tags,
+  and queries, and can suppress an entry from the catalog
+  outright with a recorded reason. Where no stronger source names the
   host or describes an entry, the repo's own manifests
   supply the words as the lowest confidence editorial
   source, flagged in the run's notes. The run ends by
@@ -190,18 +191,13 @@ almanac check --site . --fail-at major
 The design gate was confirmed on 2026-11-20 after a cheapest failure
 test against a real shipping MCP server, where the clean check
 passed with zero findings and six planted breaks were caught at
-their expected severities. The first two build
-milestones are built, the stdio and Streamable HTTP probes, the
-authenticated surface path, the drift engine behind them,
-generation from the server card for protected surfaces, and the
-validate command, and the first milestone has passed through three
-independent checkpoint reviews whose findings are fixed or recorded
-as named work in DECISIONS.md. All four commands are now built,
-migrate included, and the agents.json cross check completes the
-five design amendments. The generation roadmap is under way,
-with OpenAPI documents and A2A agent cards as its first
-inputs beyond the probe and skill files. The design record
-lives in docs/DESIGN.md. No release exists yet.
+their expected severities. All four commands are built, with the
+stdio and Streamable HTTP probes, the authenticated surface path,
+generation from the server card for protected surfaces, trust
+manifest verification, and the agents.json cross check. The
+composite Action and the release workflow are in this repository.
+The design record lives in docs/DESIGN.md and the decision record
+in DECISIONS.md. No release exists yet.
 
 ## License
 
