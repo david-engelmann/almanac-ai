@@ -8119,3 +8119,68 @@ the entry above stands here: the manifests
 mapped are three, the workspace manifest
 carrying the shared entries beside the two
 crate manifests the entry counted.
+
+## Fifty-seventh slice: the agents.txt relationship, reconciled (2026-12-01)
+
+DESIGN section 7 states what almanac does
+about agents.txt in version 1, and two of
+its three bullets had drifted from the
+code. This slice maps the section against
+the check code and corrects it. A CLAIM
+notice naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+The corrections. The first bullet said the
+tool reads agents.json as corroborating
+input without saying whose reading it is;
+it now scopes the corroboration to the
+check command, generation reading neither
+agents file, the same scoping the
+fifty-third slice recorded in section 4.
+The third bullet said the tool can emit a
+pointer snippet for a publisher's
+agents.json; no command emits one, the word
+appearing nowhere in the crates, so the
+bullet now records the emission as an
+unkept version 1 intent on the same footing
+as the fifty-third slice's Rule 3 record,
+the shipped agents.txt surface being the
+cross check alone. Whether the snippet is
+ever built is a direction call above this
+slice; the record no longer promises it.
+The cross check bullet and the section's
+comparison of the two formats read as
+written. The slice's reviews verify each
+statement before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 5119e059 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 1 major, 2
+minors), standards PASS (0 critical, 0
+major, 2 minors), red team PASS (0 critical,
+0 major, 2 minors). The spec major charged
+the cross check bullet the entry above had
+certified as standing: the code runs the
+cross check in every mode the check runs,
+the read standing before the mode is even
+computed, where the bullet confined the
+finding to repo mode; the bullet now says
+every mode, and the entry's closing
+assurance over it stands corrected here.
+The minors are answered in the section and
+here: the shipped agents.txt surface is
+stated as the cross check and its
+unreadable-file companion finding, the
+first bullet's wording is plain
+corroboration, and the entry's count is
+corrected, the version 1 list holding four
+bullets, not three, the fourth being the
+later-version gate the slice never touched.
+The snippet's absence was proven by
+exhaustive search, and no other version 1
+surface promises it.
