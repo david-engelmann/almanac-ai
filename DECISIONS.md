@@ -6956,3 +6956,148 @@ full recorded form rather than narrowed to
 the download. No axis found a product defect,
 and the run's observed evidence verified
 firsthand on every axis.
+
+## Forty-sixth slice: the generated card, reconciled on current evidence (design, 2026-11-30)
+
+The applicability record of 2026-11-23 left a
+named follow-up on the roadmap: the Final
+SEP-2127 card schema differs from the card
+shape generate writes, which then carried the
+probed tool surface and an endpoint field, and
+reconciling the two was charged to a later
+slice. This design re-verifies that premise
+against the current code before proposing
+anything, and finds the premise has moved.
+
+What generate writes today, read firsthand.
+For a probed surface, the card writer already
+produces the Final shape: the Final schema
+identifier, a reverse-DNS name carrying one
+slash by construction, the version, a
+description held to
+the Final 100 characters, a remotes list for
+an HTTP target carrying the protocol version
+the probe negotiated, and no tool list. For a
+protected surface the probe cannot walk, the
+card-only path, generate authors nothing: it
+adopts the publisher's served card, with
+exactly one append when the card names no
+endpoint, a remotes entry for a Final-shaped
+card (the shape test being the schema field's
+presence) or the endpoint field for an
+earlier-shaped one, so a later check has a
+target to resolve; the appended form is
+re-serialized canonically, a remotes value
+that is not a list is replaced rather than
+appended to, and the digest binds the bytes
+as written. Where a credential lets the probe
+walk a protected surface live, the card comes
+from the walk, authored in the Final shape
+like any probed surface. The
+reader still accepts earlier shapes, because
+pre-Final cards exist in the wild and the
+baseline records what publishers serve, with
+the enumerated distinction carried on the
+snapshot, the card view, and the baseline.
+
+So the reconciliation the roadmap item names
+is in substance already the code's behaviour,
+landed piecemeal by the card reconciliation
+and the slices around it, and the item's
+original form (rewrite the authored card to
+the Final shape) has no object left to act
+on. One judgment remains genuinely open, and
+it is the design question this entry puts:
+the endpoint append into an earlier-shaped
+card writes a field the Final schema does not
+define into a published copy of a card that
+predates the Final shape. Three postures are
+available. Preservation, the current
+behaviour: the published copy is the
+publisher's card plus the one fact it was
+missing, and the digest binds exactly what
+generation read and completed. Migration:
+rewrite an earlier-shaped card into the Final
+shape at generation, which puts almanac's
+authorship over the publisher's declared
+evidence, the failure mode the protected path
+exists to avoid. Baseline-only: record the
+endpoint in the baseline and publish the card
+untouched, which breaks the property that the
+published card is the card generation read.
+
+The recommendation is preservation, ratified
+and the item closed: the append is minimal,
+commented in the code with its reasoning, and
+confined to cards that are not Final-shaped;
+a Final-shaped card never receives the field.
+If that posture is approved, this slice is
+records-only and the roadmap item closes. If
+migration or baseline-only is preferred
+instead, the build is small and this entry is
+its design.
+
+### As built (2026-11-30)
+
+The posture is preservation, ratified by Main
+on the reasoning the design laid out, with
+one addition worth keeping: migration would
+put almanac's authorship over a publisher's
+declared evidence, which cuts against the
+tool's nature as a drift kit, since it detects
+and binds drift and does not silently rewrite
+other publishers' cards. The item closes
+records-only; no code changes, because the
+behaviour ratified is the behaviour the code
+already has.
+
+The item's premise deserves its own line in
+the record. The follow-up was charged against
+a card shape that later work had already
+replaced: its object landed piecemeal in the
+card reconciliation and the slices around it,
+and the design pass found nothing left to
+build. That is the correct way for a roadmap
+item to die, dissolved by the work that
+overtook it rather than carried forward as a
+standing obligation against a state that no
+longer exists.
+
+The owner-side pair's state, re-checked this
+turn against fresh evidence: no tags exist on
+the repository's remote, and both crates
+return not found from the crates.io API. The
+first tag and the publication stand uncalled,
+in the order the audit fixed (the core crate,
+then the CLI), with the first-release
+protocol armed and its closing step behind
+publication.
+
+The three reviews then ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity FAIL
+(0 critical, 1 major, 1 minor), standards
+PASS (0 critical, 0 major, 4 minors), red
+team FAIL (0 critical, 1 major, 3 minors).
+The major, reached by both failing axes, was
+in the staging file itself: the design entry
+stood in the record twice, the first copy
+truncated mid-word where an interrupted write
+had left it and a retry had appended the
+whole entry again. The fix pass removed the
+truncated copy entire, verified by count, and
+tightened the entry where the standards and
+red-team minors showed its account of the
+protected path was less precise than the
+code: the credentialed walked-live branch is
+now named, the append branch's canonical
+re-serialization and its replacement of a
+non-list remotes value are stated, the
+Final-shape test is named as the schema
+field's presence, and the name's slash is
+stated as construction rather than guarantee.
+The closure itself the red team confirmed is
+not premature: every other reading of the
+2026-11-23 follow-up it attacked, the catalog
+entry and migrate's card handling among them,
+held against the code.
