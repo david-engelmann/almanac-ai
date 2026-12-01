@@ -7385,3 +7385,103 @@ into the local target directory; the batch
 failures seen before that build were the
 missing example, diagnosed from the probe's
 own spawn error, not the change.
+
+## Forty-ninth slice: the sentinel name, proven end to end (design, 2026-12-01)
+
+The forty-second slice's closure recorded a
+bound on its own proof: the sentinel-encoded
+Mcp-Name form, sent when a resource's URI is
+not plain-ASCII safe, rests on a unit test of
+the header encoder and has never been
+exercised end to end, because the fixture's
+only resource URI is ASCII. This slice
+closes that bound. It is fixture and test
+work; no product change is expected, and if
+the end-to-end run exposes a product defect
+the slice stops and reports it rather than
+bending the fixture to pass.
+
+The fixture work has three parts. First, a
+new current-revision mode, named explicitly
+into the speaks-2026 family as that family's
+discipline requires (and the family's
+comment, which still counts two names,
+corrected to the true count), whose
+resources list carries a resource with a
+non-ASCII URI and whose read answers with
+that resource's contents. Second, the
+fixture's header enforcement learns the rule
+it enforces, in two respects. The expected
+Mcp-Name value is computed by the transport's
+full plain-or-sentinel rule, replicated in
+the fixture rather than imported from the
+code under test: plain only when the value
+is printable ASCII without leading or
+trailing space, the base64 sentinel
+otherwise, not merely an ASCII test. And the
+comparison reads the header case-preservingly:
+the fixture lowercases its whole header
+block for its other comparisons, and base64
+is case-sensitive, so a comparison against
+the lowercased block would refuse the
+correct probe, while lowercasing the
+expected value to match would blunt the pin
+(a wrong-case sentinel would pass). The
+Mcp-Name value is therefore taken from the
+raw header text for this one comparison.
+Third, an end-to-end test: a generation run
+against the new mode succeeds and its
+baseline records the non-ASCII resource's
+contents, which can only happen if the read
+carried the sentinel header the fixture now
+requires.
+
+The teeth are the point, and they bite
+through the baseline, not the exit code: a
+refused read is swallowed by the probe (the
+resource records no contents and the run
+still succeeds), so with the encoder's
+sentinel branch broken or removed, the
+fixture refuses the read and the baseline
+assertion fails on the missing contents;
+with the fixture's expected-value rule
+missing the sentinel case, the correct probe
+is refused the same way. Both directions are
+pinned by the one assertion. The ASCII
+modes' enforcement is unchanged in outcome
+(their expected value computes to the raw
+string, as today), and no existing fixture
+surface changes shape.
+
+### Design banked (2026-12-01)
+
+Banked records-only ahead of the build, which
+waits on Main's approval under the design
+gate. A CLAIM notice naming the design
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards PASS (0 critical, 0 major,
+2 minors), red team FAIL (0 critical, 1
+major, 2 minors). The major found a seam the
+design had not seen: the fixture lowercases
+its entire header block, and the sentinel's
+base64 is case-sensitive, so the comparison
+as designed would have refused the correct
+probe, and the tempting repair (lowercasing
+the expected value) would have silently
+blunted the pin. The design now prescribes
+a case-preserving comparison for the one
+header. The minors are folded in: the teeth
+bite through the baseline contents assertion
+rather than the exit code (a refused read is
+swallowed by the probe), the expected-value
+rule replicates the transport's full plain
+form rather than an ASCII test, the family's
+stale two-names comment is corrected in the
+build, and the read's URI echo is dropped as
+a requirement (the contents hash never reads
+item URIs, so the echo was never load-bearing).
