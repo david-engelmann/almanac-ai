@@ -7101,3 +7101,91 @@ not premature: every other reading of the
 2026-11-23 follow-up it attacked, the catalog
 entry and migrate's card handling among them,
 held against the code.
+
+## Forty-seventh slice: the publication sequence, ready to execute (2026-11-30)
+
+The forty-fourth slice audited the release
+preflight at its main, and the slices since
+have been records-only. This slice proves
+the audit still stands at current main
+f4175c9a and writes the publication sequence
+down as the exact steps the day will run, so
+the owner-side acts execute in one pass when
+they are called.
+
+The proof is a tree comparison: between the
+audit's main and current main, exactly one
+file differs, this record itself. Every
+manifest, workflow, Action file, and source
+the audit read is byte-identical to the tree
+it verified, and the packaging and dry-run
+proofs it ran in the Codespace were proofs
+about that tree. They stand.
+
+The sequence, in order. One: publish the
+core crate at 0.1.0, by the owner's token
+through secure entry, a token able to create
+new crates; its dry run already reached the
+upload step against this tree. Two: confirm
+the core crate resolves from the registry
+index, waiting for the index if resolution
+lags rather than retrying the publish.
+Three: publish the CLI crate at 0.1.0; its
+dry run fails today only because the core
+crate is absent, and step two removes
+exactly that. Four: confirm both crates'
+registry pages carry the recorded metadata
+(the descriptions, the canonical repository,
+the readme, the keywords, the license).
+Five: cut the tag v0.1.0 on the then-current
+main, after re-checking the tree the tag
+names against the tree this record proves,
+and execute the fortieth slice's protocol
+against the release run, including its
+closing step, one scratch-repo run of the
+Action against the published CLI. The
+sequence publishes before it tags, the order
+the closing step forces; the protocol also
+sanctions the tag first, and a tag-first day
+would simply report the Action unresolved
+until publication, where this order reports
+everything resolved in one pass. No step
+waits on a decision that has not already
+been taken; the only inputs the day needs
+are the owner's token and the word.
+
+### As built (2026-11-30)
+
+Staged on landed main f4175c9a, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the
+runbook surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+2 minors), red team PASS (0 critical, 0
+major, 3 minors). The minors were one-clause
+completions and all are applied in the entry
+as staged: the publish-first ordering is now
+named as the closing step's forcing, with
+the tag-first alternative stated rather than
+silently dropped; step four names the full
+recorded metadata set; the count of slices
+since the audit is stated as their character
+(records-only) rather than a number; step
+two carries the wait posture for a lagging
+index; step five carries the tag-time tree
+re-check; and step one names the token's
+needed scope, the ability to create new
+crates. The red team's remaining attacks
+(partial failure after step one, the release
+gate disagreeing with the runbook) held
+against the recorded postures and the
+protocol's own first step, and are not
+re-litigated here.
