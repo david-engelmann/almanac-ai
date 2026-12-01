@@ -364,6 +364,32 @@ fn fixture_card_final(endpoint: &str) -> serde_json::Value {
     })
 }
 
+/// A Final card whose remotes field carries the given value,
+/// for the card-completion modes: a list with no url in it, a
+/// non-list value, or (through the absent variant below) no
+/// remotes field at all. None of them names an endpoint, so
+/// generation must complete the card, or refuse it.
+fn fixture_card_final_remotes(remotes: serde_json::Value) -> serde_json::Value {
+    serde_json::json!({
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "com.example/telorama",
+        "title": "telorama",
+        "version": "0.1.0",
+        "description": "The telorama MCP server, from its card.",
+        "remotes": remotes
+    })
+}
+
+fn fixture_card_final_no_remotes() -> serde_json::Value {
+    serde_json::json!({
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": "com.example/telorama",
+        "title": "telorama",
+        "version": "0.1.0",
+        "description": "The telorama MCP server, from its card."
+    })
+}
+
 fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u16) {
     let (method, path, headers, body) = read_request(stream);
     let mode = mode.lock().expect("mode lock").clone();
@@ -401,7 +427,12 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
             respond(stream, 200, "application/json", "", &doc.to_string());
         }
         ("GET", "/.well-known/mcp/server-card.json") => {
-            if mode == "auth-card-normative" || mode == "auth-card-final" {
+            if mode == "auth-card-normative"
+                || mode == "auth-card-final"
+                || mode == "auth-card-final-remotes-list"
+                || mode == "auth-card-final-no-remotes"
+                || mode == "auth-card-final-remotes-bad"
+            {
                 respond(stream, 404, "text/plain", "", "not found");
             } else if mode == "auth-card-both" {
                 // Both locations serve, with different cards, so
@@ -427,6 +458,30 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                     "application/json",
                     "",
                     &fixture_card_final(&format!("{origin}/mcp")).to_string(),
+                );
+            } else if mode == "auth-card-final-remotes-list" {
+                respond(
+                    stream,
+                    200,
+                    "application/json",
+                    "",
+                    &fixture_card_final_remotes(serde_json::json!([{"type": "sse"}])).to_string(),
+                );
+            } else if mode == "auth-card-final-no-remotes" {
+                respond(
+                    stream,
+                    200,
+                    "application/json",
+                    "",
+                    &fixture_card_final_no_remotes().to_string(),
+                );
+            } else if mode == "auth-card-final-remotes-bad" {
+                respond(
+                    stream,
+                    200,
+                    "application/json",
+                    "",
+                    &fixture_card_final_remotes(serde_json::json!("not-a-list")).to_string(),
                 );
             } else if mode == "auth-card-normative" || mode == "auth-card-both" {
                 respond(
@@ -1927,6 +1982,110 @@ fn migrate_protected_surface_from_the_card() {
     );
     let (code, stdout, _) = check_http(&site, &url);
     assert_eq!(code, 0, "declared check after migrate failed with {stdout}");
+}
+
+#[test]
+fn protected_generation_appends_to_a_remotes_list() {
+    let (url, mode) = start_http_fixture();
+    let site = temp_site("protgenappend");
+    *mode.lock().expect("mode") = "auth-card-final-remotes-list".to_string();
+
+    // The card's remotes list names no endpoint (its one entry
+    // carries no url), so the completion appends the fetched
+    // target alongside the publisher's own entry, which stands
+    // exactly as served.
+    let (code, _, stderr) = generate_http(&site, &url);
+    assert_eq!(code, 0, "generate failed with {stderr}");
+    let card: serde_json::Value = serde_json::from_slice(
+        &std::fs::read(site.join(".well-known/mcp/server-card.json")).expect("card"),
+    )
+    .expect("card parses");
+    let remotes = card["remotes"].as_array().expect("remotes list");
+    assert_eq!(remotes.len(), 2, "card was {card}");
+    assert_eq!(
+        remotes[0],
+        serde_json::json!({"type": "sse"}),
+        "card was {card}"
+    );
+    assert_eq!(
+        remotes[1]["type"].as_str(),
+        Some("streamable-http"),
+        "card was {card}"
+    );
+    assert_eq!(
+        remotes[1]["url"].as_str(),
+        Some(url.as_str()),
+        "card was {card}"
+    );
+}
+
+#[test]
+fn protected_generation_creates_remotes_when_absent() {
+    let (url, mode) = start_http_fixture();
+    let site = temp_site("protgencreate");
+    *mode.lock().expect("mode") = "auth-card-final-no-remotes".to_string();
+
+    // No remotes field at all: the completion creates it with
+    // the one entry the card was missing.
+    let (code, _, stderr) = generate_http(&site, &url);
+    assert_eq!(code, 0, "generate failed with {stderr}");
+    let card: serde_json::Value = serde_json::from_slice(
+        &std::fs::read(site.join(".well-known/mcp/server-card.json")).expect("card"),
+    )
+    .expect("card parses");
+    let remotes = card["remotes"].as_array().expect("remotes list");
+    assert_eq!(remotes.len(), 1, "card was {card}");
+    assert_eq!(
+        remotes[0]["url"].as_str(),
+        Some(url.as_str()),
+        "card was {card}"
+    );
+}
+
+#[test]
+fn protected_generation_refuses_a_non_list_remotes() {
+    let (url, mode) = start_http_fixture();
+    let site = temp_site("protgenrefuse");
+    *mode.lock().expect("mode") = "auth-card-final-remotes-bad".to_string();
+
+    // A remotes field carrying a string cannot be appended to
+    // or carried honestly, so generation refuses with the
+    // field named, instead of replacing the publisher's value.
+    let (code, _, stderr) = generate_http(&site, &url);
+    assert_eq!(code, 2, "generate must refuse, stderr was {stderr}");
+    assert!(
+        stderr.contains("remotes field is not a list"),
+        "stderr was {stderr}"
+    );
+}
+
+#[test]
+fn migrate_draws_the_remotes_refusal_as_an_entry_failure() {
+    let (url, mode) = start_http_fixture();
+    *mode.lock().expect("mode") = "auth-card-final-remotes-bad".to_string();
+    let site = legacy_site(
+        "mig-remotes-bad",
+        serde_json::json!([legacy_mcp_entry(SEVEN_TOOLS.to_vec())]),
+    );
+    let ci = site.join("ci/almanac.yml");
+    let (code, stdout, stderr) = run(&[
+        "migrate",
+        "--site",
+        &site_arg(&site),
+        "--ci",
+        &ci.to_string_lossy(),
+        "--url",
+        &url,
+    ]);
+    // The refusal reaches migrate as the server entry's
+    // failure, reported with the field named, and migrate's
+    // standing rule applies: any failed entry exits 1 (the
+    // mig-ghost pin's case).
+    assert_eq!(code, 1, "migrate failed with {stdout} {stderr}");
+    assert!(
+        stdout.contains("remotes field is not a list"),
+        "report was {stdout}"
+    );
 }
 
 // ----------------------------------------------------------------

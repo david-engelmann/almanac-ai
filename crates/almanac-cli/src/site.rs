@@ -222,7 +222,10 @@ fn snapshot_from_card(
     // the endpoint field for an earlier one. Appending, never
     // replacing, because a Final card's existing remotes are
     // the publisher's own statements and the injection adds
-    // the one fact the card was missing.
+    // the one fact the card was missing. A remotes field
+    // carrying a value that is not a list cannot be appended
+    // to or carried honestly, so it refuses: the card cannot
+    // be completed truthfully over the publisher's statement.
     let bytes = if fields.endpoint.is_none()
         && let ProbeTarget::Http(url) = target
     {
@@ -233,7 +236,14 @@ fn snapshot_from_card(
             });
             match card.get_mut("remotes") {
                 Some(serde_json::Value::Array(items)) => items.push(remote),
-                _ => card["remotes"] = serde_json::json!([remote]),
+                Some(_) => {
+                    return Err(
+                        "the server card's remotes field is not a list, so the card \
+                         cannot be completed truthfully"
+                            .into(),
+                    );
+                }
+                None => card["remotes"] = serde_json::json!([remote]),
             }
         } else {
             card["endpoint"] = serde_json::json!(url);

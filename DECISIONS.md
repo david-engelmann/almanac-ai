@@ -6740,3 +6740,748 @@ sentence states the mechanism. With this
 entry, every census charge naming this repo
 (ranks 2, 4, 13, and 14) stands discharged on
 record.
+
+## Forty-fourth slice: the release-readiness audit (2026-11-30)
+
+The fortieth slice armed a protocol for the
+first tag, and its preflight was last verified
+against an older main. This audit re-verifies
+every fact the tag and the crates.io
+publication will rely on, against landed main
+cdccc776, and proves the one part that reading
+alone cannot: that both crates package.
+
+The tag gate, read in the release workflow
+itself: the gate job extracts the version from
+the first version line of the CLI crate's
+manifest and requires the tag to read v plus
+that version exactly. The manifest reads
+0.1.0, so the first tag is v0.1.0, and a tag
+naming anything else fails the gate before
+anything builds.
+
+The publication metadata, read in both
+manifests at this main: each crate carries its
+own description, the canonical repository, the
+readme at the workspace root, five keywords,
+and the workspace license (MIT OR Apache-2.0,
+with both license files present at the root);
+the CLI adds its category and its binary name.
+The workspace dependency on the core crate
+carries a version beside its path, which is
+what lets the CLI publish at all.
+
+The packaging proof, run in a per-repo
+Codespace on this exact main so the small
+local box carried none of it: cargo package
+packaged and verified both crates, exit 0,
+each packaged crate building standalone from
+its packaged form. A publish dry run of the
+core crate then reached the upload step and
+stopped only because the run was a dry run.
+The same dry run for the CLI fails today for
+exactly one reason, that the core crate is
+not on crates.io yet, which fixes the
+publication order mechanically: core first,
+then the CLI, and the Action's install step
+(which installs the CLI from crates.io at the
+pinned version) can only resolve after both.
+That ordering is the state the fortieth
+protocol already records as reportable, not
+a failure.
+
+The build job the protocol's second and
+third steps rest on, also read at this main:
+a three-target matrix (Linux, Windows,
+macOS), a locked release build of the CLI,
+both smoke steps the thirty-seventh slice
+added, and packages named for the tag and
+the target beside a checksums file, which is
+the asset set the protocol promises to
+verify.
+
+The remaining pins agree at this main: the
+Action's version input defaults to 0.1.0 and
+the README's pinned Action reference names
+the canonical repo at v0.1.0. No defect was
+found, so this slice changes no code and no
+workflow; what it retires is the staleness of
+the preflight, which now stands verified at
+the main the first tag will actually be cut
+from.
+
+### As built (2026-11-30)
+
+Staged on landed main cdccc776, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the audit
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote (its first filing
+hit the notices race the fleet knows and was
+re-filed by the contents route). The
+Codespace built for the packaging proof was
+stopped the moment its runs finished, under
+the rotation discipline. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+0 minor, every claim verified line by line
+against the workflow, the manifests, the
+license files, the Action, and the README),
+red team PASS (0 critical, 0 major, 2
+minors). The minors stand as follows: the
+entry's first draft claimed every preflight
+fact without enumerating the build-job facts
+the protocol's second and third steps rest
+on; those facts were verified in the
+workflow (by the review, and again firsthand
+before this record was written) and the
+entry now names them. The audit never named
+the lockfile, although two release-path
+commands run locked; the review verified the
+committed lock coherent with both manifests,
+so the substance stands and the omission is
+recorded here. And neither the audit nor the
+protocol ever runs the Action end to end as
+a consumer: that seam can only close after
+publication, and it is recorded here as a
+closing step of the fortieth protocol's
+execution, one scratch-repo run against the
+published CLI before the first release is
+reported done.
+
+## Forty-fifth slice: the consumer run, in pre-publication form (2026-11-30)
+
+The forty-fourth slice's as-built recorded
+one seam nothing had exercised: the composite
+Action has never run as a consumer runs it.
+Publication is the first moment the Action's
+own install step can run as shipped, and the
+protocol's closing step holds that run. This
+slice runs everything around that one step
+now, in the open, so the post-publication run
+holds no surprises the pre-publication form
+could have found.
+
+The journey, run with a binary built from
+landed main d0b6309f under the committed lock:
+a fixture publisher site holding one skill;
+generate from the installed binary's own
+command line, naming the domain and the
+skill, which wrote the dual-path pair and the
+baseline and exited 0; then the check in the
+Action's exact argument shape (check, the
+site, fail at major), which exited 0 with no
+findings; then the site's copy of the skill
+changed by one appended line, and the same
+check exited 1, reporting the digest mismatch
+as critical on both paths and the skill
+content change at major. That is the gate a
+consumer's CI would feel: silent when the
+catalog tells the truth, red the moment an
+announced artifact moves without
+regeneration.
+
+The substitutions, stated plainly. The
+install step itself did not run: from this
+machine, cargo's registry access is refused
+under both proxy configurations, and the
+account's Codespace slots were held by two
+other seats' live work, so the binary was
+built offline from the landed tree instead of
+installed from a remote source. The build is
+the same compilation the forty-fourth slice
+proved from the packaged form, but nothing
+more than the compilation: cargo install has
+never run in this project's automation in any
+form (the release workflow builds under the
+lock; the only install texts are the Action's
+own step and the wiring text the generator
+emits for publishers, neither executed here),
+so the unexercised remainder is the whole
+install step, its version resolution against
+the registry, its isolated build, and its
+placement of the binary, and not merely the
+download. That remainder is what the
+protocol's closing step holds, in its full
+recorded form: one scratch-repo run of the
+Action against the published CLI, after
+publication. The check also ran in its
+no-target form only, the fixture resolving
+no live target and falling back to repo mode;
+the target form stands exercised by the
+suite, not by this run. Nothing in the run
+touched the product: no defect was found,
+and the Action's argument shape needed no
+correction.
+
+### As built (2026-11-30)
+
+Staged on landed main d0b6309f, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the
+records surface was filed in the fleet-records
+coordination log before the run and verified
+on the remote. The run's artifacts (the
+fixture, the generated site, and the three
+command outputs) stand outside the repo in
+the seat's workspace, where the reviews read
+them. The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity PASS
+(0 critical, 0 major, 2 minors), standards
+FAIL (0 critical, 1 major, 3 minors), red
+team FAIL (0 critical, 1 major, 3 minors),
+the two majors being one sentence reached
+independently from both briefs: the entry's
+first draft claimed the offline build
+replaced a locked install the release path
+already exercises, and no such install exists
+in this project's automation. The fix pass
+corrected the sentence to the verified facts
+and restated the unexercised remainder in
+full, and the remaining minors stand
+dispositioned in the entry itself: the check
+ran in its no-target form only, and the
+protocol's closing step is restated in its
+full recorded form rather than narrowed to
+the download. No axis found a product defect,
+and the run's observed evidence verified
+firsthand on every axis.
+
+## Forty-sixth slice: the generated card, reconciled on current evidence (design, 2026-11-30)
+
+The applicability record of 2026-11-23 left a
+named follow-up on the roadmap: the Final
+SEP-2127 card schema differs from the card
+shape generate writes, which then carried the
+probed tool surface and an endpoint field, and
+reconciling the two was charged to a later
+slice. This design re-verifies that premise
+against the current code before proposing
+anything, and finds the premise has moved.
+
+What generate writes today, read firsthand.
+For a probed surface, the card writer already
+produces the Final shape: the Final schema
+identifier, a reverse-DNS name carrying one
+slash by construction, the version, a
+description held to
+the Final 100 characters, a remotes list for
+an HTTP target carrying the protocol version
+the probe negotiated, and no tool list. For a
+protected surface the probe cannot walk, the
+card-only path, generate authors nothing: it
+adopts the publisher's served card, with
+exactly one append when the card names no
+endpoint, a remotes entry for a Final-shaped
+card (the shape test being the schema field's
+presence) or the endpoint field for an
+earlier-shaped one, so a later check has a
+target to resolve; the appended form is
+re-serialized canonically, a remotes value
+that is not a list is replaced rather than
+appended to, and the digest binds the bytes
+as written. Where a credential lets the probe
+walk a protected surface live, the card comes
+from the walk, authored in the Final shape
+like any probed surface. The
+reader still accepts earlier shapes, because
+pre-Final cards exist in the wild and the
+baseline records what publishers serve, with
+the enumerated distinction carried on the
+snapshot, the card view, and the baseline.
+
+So the reconciliation the roadmap item names
+is in substance already the code's behaviour,
+landed piecemeal by the card reconciliation
+and the slices around it, and the item's
+original form (rewrite the authored card to
+the Final shape) has no object left to act
+on. One judgment remains genuinely open, and
+it is the design question this entry puts:
+the endpoint append into an earlier-shaped
+card writes a field the Final schema does not
+define into a published copy of a card that
+predates the Final shape. Three postures are
+available. Preservation, the current
+behaviour: the published copy is the
+publisher's card plus the one fact it was
+missing, and the digest binds exactly what
+generation read and completed. Migration:
+rewrite an earlier-shaped card into the Final
+shape at generation, which puts almanac's
+authorship over the publisher's declared
+evidence, the failure mode the protected path
+exists to avoid. Baseline-only: record the
+endpoint in the baseline and publish the card
+untouched, which breaks the property that the
+published card is the card generation read.
+
+The recommendation is preservation, ratified
+and the item closed: the append is minimal,
+commented in the code with its reasoning, and
+confined to cards that are not Final-shaped;
+a Final-shaped card never receives the field.
+If that posture is approved, this slice is
+records-only and the roadmap item closes. If
+migration or baseline-only is preferred
+instead, the build is small and this entry is
+its design.
+
+### As built (2026-11-30)
+
+The posture is preservation, ratified by Main
+on the reasoning the design laid out, with
+one addition worth keeping: migration would
+put almanac's authorship over a publisher's
+declared evidence, which cuts against the
+tool's nature as a drift kit, since it detects
+and binds drift and does not silently rewrite
+other publishers' cards. The item closes
+records-only; no code changes, because the
+behaviour ratified is the behaviour the code
+already has.
+
+The item's premise deserves its own line in
+the record. The follow-up was charged against
+a card shape that later work had already
+replaced: its object landed piecemeal in the
+card reconciliation and the slices around it,
+and the design pass found nothing left to
+build. That is the correct way for a roadmap
+item to die, dissolved by the work that
+overtook it rather than carried forward as a
+standing obligation against a state that no
+longer exists.
+
+The owner-side pair's state, re-checked this
+turn against fresh evidence: no tags exist on
+the repository's remote, and both crates
+return not found from the crates.io API. The
+first tag and the publication stand uncalled,
+in the order the audit fixed (the core crate,
+then the CLI), with the first-release
+protocol armed and its closing step behind
+publication.
+
+The three reviews then ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity FAIL
+(0 critical, 1 major, 1 minor), standards
+PASS (0 critical, 0 major, 4 minors), red
+team FAIL (0 critical, 1 major, 3 minors).
+The major, reached by both failing axes, was
+in the staging file itself: the design entry
+stood in the record twice, the first copy
+truncated mid-word where an interrupted write
+had left it and a retry had appended the
+whole entry again. The fix pass removed the
+truncated copy entire, verified by count, and
+tightened the entry where the standards and
+red-team minors showed its account of the
+protected path was less precise than the
+code: the credentialed walked-live branch is
+now named, the append branch's canonical
+re-serialization and its replacement of a
+non-list remotes value are stated, the
+Final-shape test is named as the schema
+field's presence, and the name's slash is
+stated as construction rather than guarantee.
+The closure itself the red team confirmed is
+not premature: every other reading of the
+2026-11-23 follow-up it attacked, the catalog
+entry and migrate's card handling among them,
+held against the code.
+
+## Forty-seventh slice: the publication sequence, ready to execute (2026-11-30)
+
+The forty-fourth slice audited the release
+preflight at its main, and the slices since
+have been records-only. This slice proves
+the audit still stands at current main
+f4175c9a and writes the publication sequence
+down as the exact steps the day will run, so
+the owner-side acts execute in one pass when
+they are called.
+
+The proof is a tree comparison: between the
+audit's main and current main, exactly one
+file differs, this record itself. Every
+manifest, workflow, Action file, and source
+the audit read is byte-identical to the tree
+it verified, and the packaging and dry-run
+proofs it ran in the Codespace were proofs
+about that tree. They stand.
+
+The sequence, in order. One: publish the
+core crate at 0.1.0, by the owner's token
+through secure entry, a token able to create
+new crates; its dry run already reached the
+upload step against this tree. Two: confirm
+the core crate resolves from the registry
+index, waiting for the index if resolution
+lags rather than retrying the publish.
+Three: publish the CLI crate at 0.1.0; its
+dry run fails today only because the core
+crate is absent, and step two removes
+exactly that. Four: confirm both crates'
+registry pages carry the recorded metadata
+(the descriptions, the canonical repository,
+the readme, the keywords, the license).
+Five: cut the tag v0.1.0 on the then-current
+main, after re-checking the tree the tag
+names against the tree this record proves,
+and execute the fortieth slice's protocol
+against the release run, including its
+closing step, one scratch-repo run of the
+Action against the published CLI. The
+sequence publishes before it tags, the order
+the closing step forces; the protocol also
+sanctions the tag first, and a tag-first day
+would simply report the Action unresolved
+until publication, where this order reports
+everything resolved in one pass. No step
+waits on a decision that has not already
+been taken; the only inputs the day needs
+are the owner's token and the word.
+
+### As built (2026-11-30)
+
+Staged on landed main f4175c9a, the base
+re-verified before the reviews: the working
+record differs from the landed DECISIONS by
+exactly this slice's own entry appended, and
+every other file is blob-identical to the
+landed tree. A CLAIM notice naming the
+runbook surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 1
+minor), standards PASS (0 critical, 0 major,
+2 minors), red team PASS (0 critical, 0
+major, 3 minors). The minors were one-clause
+completions and all are applied in the entry
+as staged: the publish-first ordering is now
+named as the closing step's forcing, with
+the tag-first alternative stated rather than
+silently dropped; step four names the full
+recorded metadata set; the count of slices
+since the audit is stated as their character
+(records-only) rather than a number; step
+two carries the wait posture for a lagging
+index; step five carries the tag-time tree
+re-check; and step one names the token's
+needed scope, the ability to create new
+crates. The red team's remaining attacks
+(partial failure after step one, the release
+gate disagreeing with the runbook) held
+against the recorded postures and the
+protocol's own first step, and are not
+re-litigated here.
+
+## Forty-eighth slice: the remotes append, made honest (design, 2026-12-01)
+
+The forty-sixth slice's reviews recorded a
+branch the ratified preservation posture does
+not cover. When generate completes a
+Final-shaped card that names no endpoint, it
+appends a remotes entry; but the append's
+match falls through to replacement for any
+remotes value that is not a list, so a card
+carrying a malformed remotes value (a string,
+an object) has that value silently discarded
+and replaced with the single appended remote.
+The code's own comment states the principle
+the branch breaks: appending, never
+replacing, because a card's existing remotes
+are the publisher's own statements.
+
+Three postures are available. Replacement,
+the current behaviour, is the one posture
+the preservation ruling forecloses: it puts
+almanac's authorship over declared evidence
+by deletion, the exact move slice 46's
+ratification reasoned against. Appending
+alongside, publishing a remotes list whose
+first member is not a remote at all, makes
+the published card worse than malformed, it
+makes it false. Refusal: generation fails
+with a named error, that the card's remotes
+field is not a list and so the card cannot
+be completed truthfully. Refusal is this
+codebase's standing answer to declared
+evidence it cannot carry honestly (an
+unparseable card refuses, conflicting
+duplicate extension flags refuse), and it
+leaves the fix where the fact lives, with
+the publisher's card.
+
+The design is refusal, scoped tightly. The
+branch splits three ways instead of two: a
+list appends as today; an absent field is
+created as today; a present value that is
+not a list refuses, naming the field and the
+surface (a null is a present value, not an
+absent field, and refuses with the rest).
+The refusal's blast radius differs by
+caller, and the design names both: in
+generate it fails the run, and in migrate,
+the completion's second caller, it lands as
+that entry's failure, which migrate already
+reports per entry without failing the rest.
+The legacy endpoint append is untouched (it
+writes a field the earlier shape defines,
+into a card carrying no such field; a legacy
+card already naming an endpoint never
+reaches the append at all), and the branch
+is reached only through the schema-field
+test, so a card whose only Final marker is a
+remotes field takes the legacy path, where
+remotes is never touched. One
+counter-precedent stands in the same
+reduction family and is answered rather than
+ignored: a tools field the model cannot
+carry is reduced, not refused. The
+difference is that the reduced field leaves
+a surface that still records truthfully,
+where a non-list remotes carried forward in
+any form falsifies the published card
+itself. The trade is acknowledged plainly: a
+generation run that succeeds today against a
+malformed card will fail under this design,
+and that failure, naming the field, is the
+honesty the posture requires.
+
+Tests: the build must add the pins, not
+merely keep them, because the suite's only
+Final fixture card carries its endpoint
+inside remotes and the append gate therefore
+never fires for a Final card today. A Final
+card with a remotes list and no endpoint
+(the append fires), a Final card with no
+remotes field (creation), a Final card with
+a non-list remotes value (the named
+refusal), and the migrate caller drawing the
+refusal as a per-entry failure. The change
+is one match arm and its error in the card
+completion, plus the tests.
+
+### Design banked (2026-12-01)
+
+Banked records-only ahead of the build, which
+waits on Main's approval under the design
+gate. A CLAIM notice naming the design
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The whole-tree
+proof behind the publication sequence was
+also re-run at the current main in this pass:
+against the audit's main, exactly one file
+still differs, this record. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards FAIL (0 critical, 1 major,
+1 minor), red team PASS (0 critical, 0 major,
+4 minors). The major was the design's claim
+that the two append behaviours stand pinned:
+they do not, for a Final card, the suite's
+only Final fixture carrying its endpoint
+inside remotes so the gate never fires. The
+fix pass rewrote the test plan to add the
+pins, and folded the minors in: migrate is
+named as the completion's second caller with
+its per-entry blast radius, the null
+disposition is stated, the tools-field
+counter-precedent is answered in the open,
+the schema-test routing bound is stated, and
+the proportionality trade (a run that
+succeeds today will fail) is acknowledged as
+the posture's price rather than passed over.
+The red team also confirmed the silence
+premise is worse than the design stated: no
+warning channel names the replacement today,
+and the baseline records only the completed
+bytes, so the discarded value leaves no
+trace anywhere.
+
+### As built (2026-12-01)
+
+Built as designed, on Main's approval, and
+staged on landed main b26c0c47. The card
+completion's remotes match is three-way: a
+list appends, an absent field is created, a
+present value that is not a list returns the
+named refusal ("the server card's remotes
+field is not a list, so the card cannot be
+completed truthfully"), and the comment above
+the branch states the refusal beside the
+appending principle. The fixture gained three
+protected modes serving Final cards at the
+normative location (a remotes list naming no
+endpoint, no remotes field, a non-list
+remotes value), and four pins: the list
+append preserving the publisher's own entry,
+the absent creation, the generate refusal at
+exit 2 with the field named, and the migrate
+caller drawing the refusal as the server
+entry's failure. A build CLAIM was filed in
+the coordination log before the code changed.
+
+Two corrections of record came out of the
+checkpoint reviews and the local gate. First,
+the design's routing bound was misstated:
+the shape test treats a remotes field's
+presence, in any shape, as a Final marker
+alongside the schema field, so the refusal's
+reach is one card wider than the design
+prose promised (a card with no schema field
+but a malformed remotes value routes to the
+Final branch and refuses, rather than taking
+a legacy path where remotes is untouched).
+The behaviour is the honest one (the field
+is a Final marker, and its malformed value
+cannot be carried), and the record is
+corrected here rather than the code bent to
+the prose. Second, the refusal guards
+completion, not publication: a card that
+names its endpoint beside a malformed
+remotes value is never completed, and
+publishes exactly as served, which is the
+preservation posture working as intended.
+
+The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity FAIL
+(0 critical, 1 major, 1 minor), standards
+PASS (0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+major was the migrate pin's exit expectation:
+migrate exits 1 when any entry fails, as the
+existing ghost pin already establishes, so
+the pin asserted the wrong code against a
+correct product; the pin now expects 1, and
+the local run confirms it for exactly that
+reason (the refusal text in the failed
+entry). The standards minor (exact mode
+names in the well-known refusal condition,
+not a prefix) is applied. Local evidence:
+all four new pins pass, the protected
+generation family passes whole (7 of 7), and
+the migrate family passes whole (11 of 11)
+once the fixture example binary is built
+into the local target directory; the batch
+failures seen before that build were the
+missing example, diagnosed from the probe's
+own spawn error, not the change.
+
+## Forty-ninth slice: the sentinel name, proven end to end (design, 2026-12-01)
+
+The forty-second slice's closure recorded a
+bound on its own proof: the sentinel-encoded
+Mcp-Name form, sent when a resource's URI is
+not plain-ASCII safe, rests on a unit test of
+the header encoder and has never been
+exercised end to end, because the fixture's
+only resource URI is ASCII. This slice
+closes that bound. It is fixture and test
+work; no product change is expected, and if
+the end-to-end run exposes a product defect
+the slice stops and reports it rather than
+bending the fixture to pass.
+
+The fixture work has three parts. First, a
+new current-revision mode, named explicitly
+into the speaks-2026 family as that family's
+discipline requires (and the family's
+comment, which still counts two names,
+corrected to the true count), whose
+resources list carries a resource with a
+non-ASCII URI and whose read answers with
+that resource's contents. Second, the
+fixture's header enforcement learns the rule
+it enforces, in two respects. The expected
+Mcp-Name value is computed by the transport's
+full plain-or-sentinel rule, replicated in
+the fixture rather than imported from the
+code under test: plain only when the value
+is printable ASCII without leading or
+trailing space, the base64 sentinel
+otherwise, not merely an ASCII test. And the
+comparison reads the header case-preservingly:
+the fixture lowercases its whole header
+block for its other comparisons, and base64
+is case-sensitive, so a comparison against
+the lowercased block would refuse the
+correct probe, while lowercasing the
+expected value to match would blunt the pin
+(a wrong-case sentinel would pass). The
+Mcp-Name value is therefore taken from the
+raw header text for this one comparison.
+Third, an end-to-end test: a generation run
+against the new mode succeeds and its
+baseline records the non-ASCII resource's
+contents, which can only happen if the read
+carried the sentinel header the fixture now
+requires.
+
+The teeth are the point, and they bite
+through the baseline, not the exit code: a
+refused read is swallowed by the probe (the
+resource records no contents and the run
+still succeeds), so with the encoder's
+sentinel branch broken or removed, the
+fixture refuses the read and the baseline
+assertion fails on the missing contents;
+with the fixture's expected-value rule
+missing the sentinel case, the correct probe
+is refused the same way. Both directions are
+pinned by the one assertion. The ASCII
+modes' enforcement is unchanged in outcome
+(their expected value computes to the raw
+string, as today), and no existing fixture
+surface changes shape.
+
+### Design banked (2026-12-01)
+
+Banked records-only ahead of the build, which
+waits on Main's approval under the design
+gate. A CLAIM notice naming the design
+surface was filed in the fleet-records
+coordination log before the entry was written
+and verified on the remote. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity PASS (0 critical, 0 major, 2
+minors), standards PASS (0 critical, 0 major,
+2 minors), red team FAIL (0 critical, 1
+major, 2 minors). The major found a seam the
+design had not seen: the fixture lowercases
+its entire header block, and the sentinel's
+base64 is case-sensitive, so the comparison
+as designed would have refused the correct
+probe, and the tempting repair (lowercasing
+the expected value) would have silently
+blunted the pin. The design now prescribes
+a case-preserving comparison for the one
+header. The minors are folded in: the teeth
+bite through the baseline contents assertion
+rather than the exit code (a refused read is
+swallowed by the probe), the expected-value
+rule replicates the transport's full plain
+form rather than an ASCII test, the family's
+stale two-names comment is corrected in the
+build, and the read's URI echo is dropped as
+a requirement (the contents hash never reads
+item URIs, so the echo was never load-bearing).
