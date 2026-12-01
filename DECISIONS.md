@@ -7485,3 +7485,53 @@ stale two-names comment is corrected in the
 build, and the read's URI echo is dropped as
 a requirement (the contents hash never reads
 item URIs, so the echo was never load-bearing).
+
+### As built (2026-12-01)
+
+Built as designed, on Main's approval, and
+staged on landed main 2450bba2. One file
+changed: the milestone test fixture.
+read_request now also returns the raw header
+text; the fixture carries its own copy of the
+transport's header-value rule and base64
+encoder; the current-revision enforcement
+computes the expected Mcp-Name by that rule
+and compares it case-preservingly against
+the raw headers, where the lowercased block
+still serves every other comparison; the
+family gains the explicitly named
+open-2026-nonascii mode (its comment now
+counts the four names truly), whose list and
+read serve the one non-ASCII resource; and
+the new test asserts the baseline's contract
+record for that URI carries a contents hash.
+A build CLAIM was filed in the coordination
+log before the fixture changed.
+
+The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity PASS
+(0 critical, 0 major, 1 minor), standards
+PASS (0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+review verified the fixture's replica
+byte-identical to the transport's rule modulo
+names, the sentinel guard included, and that
+the case-preserving comparison is
+load-bearing for this URI, whose base64 is
+mixed-case. The spec minor (the family
+comment should state the count, not drop it)
+is applied. The remaining minors are
+observations that stand: the comparison's
+form changed from a substring scan to parsed
+exact equality, stricter and
+outcome-preserving; the replica's sentinel
+branch has exactly this one pin, by design;
+and the mode's read arm answers regardless
+of the requested URI, unreachable with a
+one-resource list. Local evidence: the new
+test passes, and the HTTP family around the
+changed enforcement passes whole (6 of 6).
+The forty-second slice's recorded bound is
+closed: the sentinel form now stands proven
+end to end.

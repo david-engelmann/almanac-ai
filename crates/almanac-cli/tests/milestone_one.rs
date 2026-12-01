@@ -271,14 +271,20 @@ fn start_http_fixture_logged() -> (String, Mode, Log) {
     (format!("http://127.0.0.1:{port}/mcp"), mode, log)
 }
 
-fn read_request(stream: &mut std::net::TcpStream) -> (String, String, String, String) {
+fn read_request(stream: &mut std::net::TcpStream) -> (String, String, String, String, String) {
     let mut buffer = Vec::new();
     let mut chunk = [0u8; 4096];
     let header_end;
     loop {
         let n = stream.read(&mut chunk).unwrap_or(0);
         if n == 0 {
-            return (String::new(), String::new(), String::new(), String::new());
+            return (
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+                String::new(),
+            );
         }
         buffer.extend_from_slice(&chunk[..n]);
         if let Some(pos) = buffer.windows(4).position(|w| w == b"\r\n\r\n") {
@@ -314,6 +320,7 @@ fn read_request(stream: &mut std::net::TcpStream) -> (String, String, String, St
         method,
         path,
         headers.to_lowercase(),
+        headers,
         String::from_utf8_lossy(&body).to_string(),
     )
 }
@@ -390,8 +397,56 @@ fn fixture_card_final_no_remotes() -> serde_json::Value {
     })
 }
 
+/// The transport's header-value rule, replicated in the
+/// fixture (the forty-ninth slice): plain only when the value
+/// is printable ASCII without leading or trailing space and
+/// does not already wear the sentinel's shape, the base64
+/// sentinel otherwise. The fixture computes the Mcp-Name it
+/// expects with this rule rather than importing the code
+/// under test.
+fn fixture_header_value(value: &str) -> String {
+    let plain = !value.is_empty()
+        && value
+            .chars()
+            .all(|c| ('!'..='~').contains(&c) || c == ' ' || c == '\t')
+        && !value.starts_with([' ', '\t'])
+        && !value.ends_with([' ', '\t'])
+        && !(value.starts_with("=?base64?") && value.ends_with("?="));
+    if plain {
+        value.to_string()
+    } else {
+        format!("=?base64?{}?=", fixture_base64_encode(value.as_bytes()))
+    }
+}
+
+fn fixture_base64_encode(bytes: &[u8]) -> String {
+    const ALPHABET: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for chunk in bytes.chunks(3) {
+        let b = [
+            chunk[0],
+            *chunk.get(1).unwrap_or(&0),
+            *chunk.get(2).unwrap_or(&0),
+        ];
+        let n = u32::from_be_bytes([0, b[0], b[1], b[2]]);
+        out.push(ALPHABET[(n >> 18) as usize & 63] as char);
+        out.push(ALPHABET[(n >> 12) as usize & 63] as char);
+        out.push(if chunk.len() > 1 {
+            ALPHABET[(n >> 6) as usize & 63] as char
+        } else {
+            '='
+        });
+        out.push(if chunk.len() > 2 {
+            ALPHABET[n as usize & 63] as char
+        } else {
+            '='
+        });
+    }
+    out
+}
+
 fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u16) {
-    let (method, path, headers, body) = read_request(stream);
+    let (method, path, headers, raw_headers, body) = read_request(stream);
     let mode = mode.lock().expect("mode lock").clone();
     let origin = format!("http://127.0.0.1:{port}");
     match (method.as_str(), path.as_str()) {
@@ -498,12 +553,13 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
         ("POST", "/mcp") => {
             // The current-revision family, named explicitly:
             // a fixture mode is a premise other tests reason
-            // from, so the family is these two names and no
+            // from, so the family is these four names and no
             // prefix test widens it silently (the
             // thirty-first slice's ruling).
             let speaks_2026 = mode == "open-2026"
                 || mode == "open-2026-reads-protected"
-                || mode == "open-2026-input-required";
+                || mode == "open-2026-input-required"
+                || mode == "open-2026-nonascii";
             // The credential mode serves the walk only to the
             // request carrying the fixture's token, and
             // challenges everything else.
@@ -551,19 +607,34 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                     .and_then(|p| p.get("_meta"))
                     .and_then(|m| m.get("io.modelcontextprotocol/protocolVersion"))
                     .and_then(|v| v.as_str());
+                // The Mcp-Name comparison is case-preserving
+                // and rule-computed (the forty-ninth slice):
+                // the header block the other comparisons use
+                // is lowercased, and the sentinel's base64 is
+                // case-sensitive, so the value is read from
+                // the raw header text and compared against
+                // the value the transport's rule produces.
+                let read_name_ok = method_name != "resources/read" || {
+                    let uri = request
+                        .get("params")
+                        .and_then(|p| p.get("uri"))
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    let expected = fixture_header_value(uri);
+                    raw_headers
+                        .lines()
+                        .find_map(|line| {
+                            let (name, value) = line.split_once(':')?;
+                            name.eq_ignore_ascii_case("mcp-name")
+                                .then(|| value.trim().to_string())
+                        })
+                        .is_some_and(|got| got == expected)
+                };
                 let header_mismatch = headers.contains("mcp-session-id:")
                     || header_version.is_none()
                     || header_version != meta_version
                     || !headers.contains(&format!("mcp-method: {method_name}"))
-                    || (method_name == "resources/read"
-                        && !headers.contains(&format!(
-                            "mcp-name: {}",
-                            request
-                                .get("params")
-                                .and_then(|p| p.get("uri"))
-                                .and_then(|v| v.as_str())
-                                .unwrap_or("")
-                        )));
+                    || !read_name_ok;
                 if header_mismatch {
                     respond(
                         stream,
@@ -722,6 +793,16 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                     "jsonrpc": "2.0", "id": id,
                     "result": {"tools": fixture_tools(&mode)}
                 }),
+                "resources/read" if mode == "open-2026-nonascii" => {
+                    serde_json::json!({
+                        "jsonrpc": "2.0", "id": id,
+                        "result": {"contents": [{
+                            "uri": "ui://telorama/scène",
+                            "mimeType": "text/plain",
+                            "text": "scene contents v1"
+                        }]}
+                    })
+                }
                 "resources/read" => {
                     let text = if mode == "open-contents" {
                         "scene contents v2"
@@ -737,6 +818,10 @@ fn handle_http(stream: &mut std::net::TcpStream, mode: &Mode, log: &Log, port: u
                         }]}
                     })
                 }
+                "resources/list" if mode == "open-2026-nonascii" => serde_json::json!({
+                    "jsonrpc": "2.0", "id": id,
+                    "result": {"resources": [{"uri": "ui://telorama/scène", "name": "Scène"}]}
+                }),
                 "resources/list" if mode == "open-resources" => serde_json::json!({
                     "jsonrpc": "2.0", "id": id,
                     "result": {"resources": []}
@@ -852,6 +937,31 @@ fn http_input_required_discover_fails_the_probe() {
     assert!(
         format!("{stdout}{stderr}").contains("input request the probe cannot answer"),
         "report was {stdout} {stderr}"
+    );
+}
+
+#[test]
+fn http_nonascii_resource_reads_through_the_sentinel_name() {
+    // The forty-ninth slice: the sentinel-encoded Mcp-Name
+    // form, proven end to end. The mode's one resource has a
+    // non-ASCII URI, so the read's name header must ride in
+    // the base64 sentinel form the fixture now computes and
+    // requires, case-preservingly. A refused read is
+    // swallowed by the probe, so the teeth bite through the
+    // baseline: the resource's contents are recorded only if
+    // the read carried the sentinel the fixture requires.
+    let (url, mode) = start_http_fixture();
+    let site = temp_site("http-nonascii");
+    *mode.lock().expect("mode") = "open-2026-nonascii".to_string();
+    let (code, _, stderr) = generate_http(&site, &url);
+    assert_eq!(code, 0, "generate failed with {stderr}");
+    let baseline: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(site.join("baseline.json")).expect("baseline"))
+            .expect("baseline parses");
+    let contents = &baseline["mcp"]["resource_contracts"]["ui://telorama/scène"];
+    assert!(
+        contents.get("contents_sha256").is_some(),
+        "the non-ASCII resource's contents must be recorded, baseline was {baseline}"
     );
 }
 
