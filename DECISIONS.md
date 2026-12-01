@@ -8436,3 +8436,132 @@ standing prepared, the name question's
 posture) is narrative of its day, covered
 by the note's closing sentence as the red
 team found.
+
+## Sixty-second slice: the third-party posture, stated as built (design, 2026-12-01)
+
+Opened on Main's charge of 2026-12-01 to
+name the programme's remaining items now
+that the reconciliation is complete. With
+the design record reconciled end to end,
+the remaining open item that is this seat's
+to design is the trust posture the
+fifteenth slice left standing:
+an envelope in the plural attestations
+array is judged as a third-party
+attestation, the identity binding does not
+reach it, and in an unkeyed run it was
+recorded as drawing no judgment beyond
+shape. That statement predates two
+closures, and this design slice maps the
+judgments as the code now makes them,
+states the one asymmetry that survives,
+and banks a recommendation for Main's
+ruling. It builds nothing. A CLAIM notice
+naming this entry was filed in the
+fleet-records coordination log before the
+work began.
+
+The judgments as built, read from the
+envelope pass itself. The statement subject
+binding reaches every envelope, singular
+and plural alike, in every run. The shape
+and expiry layers likewise. The signature
+layer runs where the run holds keys, for
+plural envelopes as for the singular. Two
+judgments the fifteenth record did not
+have now stand in the keyless run: a plural
+envelope claiming the publisher's own
+identity draws the identity-unverified
+minor (the thirty-sixth slice), and every
+signed envelope reaching the keyless exit
+draws the signature-unattempted minor (the
+thirty-eighth). What does not reach a
+plural envelope in any run is the identity
+binding's critical: the gate stands in the
+code exactly where the draft's model put
+it, third-party envelopes exempt.
+
+The residual asymmetry is therefore one
+sentence long. A publisher envelope
+standing in the singular slot with an
+identity that does not bind to the
+publisher domain draws a critical; the same
+envelope relocated to the plural array
+draws none, its subject and signature
+judged, its identity passed. The
+thirty-sixth slice's first design proposed
+closing the relocation by identity and its
+approval was withdrawn with its premise;
+the reporting closure that replaced it
+covers the keyless run. The keyed run's
+relocated envelope is the case that
+remains.
+
+The recommendation is to close the posture
+as designed behaviour, on the grounds that
+survive scrutiny. The plural slot's
+semantics are the draft's own: it holds
+other parties' attestations of the entry,
+and holding a stranger's envelope to the
+publisher's identity binding would
+misjudge the genuine case the slot exists
+for. And a relocated envelope does not
+escape judgment: its statement subject is
+bound in every run and its signature is
+verified in any keyed run, so what the
+relocation sheds is one critical whose
+premise, that this envelope speaks for the
+publisher, the plural slot itself denies.
+An earlier draft of this design rested
+also on check's removal critical as the
+singular slot's guard; the slice's reviews
+showed that judgment chains both slots and
+fires only when an entry carries no
+envelope at all, and the ground is
+withdrawn rather than restated. If Main
+rules for a build instead, the coherent
+shapes are two, and the record names them
+exactly: dropping the gate entirely, so a
+plural envelope's non-binding identity
+draws the same critical as the singular,
+at the cost of the genuine case above; or
+the reporting closure this programme has
+used twice, a minor in every run naming a
+plural envelope whose declared identity
+does not bind, which holds no stranger to
+the publisher's binding and passes no
+non-binding identity in silence either.
+The identity test is a string comparison
+the keyless exit already computes, so
+neither shape needs keys, an earlier
+draft's claim to the contrary also
+withdrawn on the reviews. Either ruling
+closes the programme's last open posture;
+the record asks for the ruling, not for
+more time.
+
+### As built (2026-12-01)
+
+Staged on landed main 3e4423aa as a design
+banking, records only, after a fix pass the
+reviews charged on three majors. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity FAIL (0
+critical, 1 major, 3 minors), standards
+PASS (0 critical, 0 major, 2 minors), red
+team FAIL (0 critical, 2 majors, 2 minors).
+The majors were this design's own grounds:
+the removal critical does not guard the
+singular slot, as the entry now states in
+its withdrawal, and the alternative build
+first named was incoherent against the key
+type and the identity test's keyless
+computation, replaced in the entry by the
+two coherent shapes. The judgment map
+itself verified exact against the envelope
+pass, attestation pinning's reach over
+plural envelopes included. The design
+stands banked for Main's ruling: close the
+posture as designed behaviour, or charge
+one of the two named builds.
