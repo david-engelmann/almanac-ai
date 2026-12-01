@@ -7821,3 +7821,91 @@ severity while the entry here carries its
 emptiness trigger, and the bullet runs long
 against its siblings, five of its lines
 being the amendment's own apparatus.
+
+## Fifty-third slice: the generation inputs, reconciled (2026-12-01)
+
+DESIGN section 4 inventories the generation
+inputs and their precedence, and the
+inventory predates four landed input
+slices. This slice maps the section against
+the generation code and records what grew,
+in the section's own dated footing. A CLAIM
+notice naming the section was filed in the
+fleet-records coordination log before the
+work began.
+
+Recorded now, each with its slice: the
+credentialed probe walk (the sixth slice),
+which also qualifies Rule 2's 401 example,
+since a server that answers 401 is
+unwalkable only when no credential is
+supplied through the environment; REST only
+generation for a site with no MCP surface
+(the eighth slice); OpenAPI documents in
+YAML form, served and in the repo (the
+ninth slice); and the fetching input (the
+tenth slice), the announced artifacts,
+documents and cards fetched where they live
+with literal non-public addresses refused.
+One rule stood in the code and, since the
+fiftieth slice, in the README, while this
+section never stated it: the host display
+name's own order, a --name flag first, then
+the config's host block, then repo
+metadata, then the domain. It is recorded
+at Rule 4. The precedence rules themselves
+are unchanged; nothing in the mapping found
+a rule the code contradicts, and the
+slice's reviews test that claim before
+this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main 82d38445 after a fix
+pass the reviews charged. The three reviews
+ran on the file-based route and were read
+firsthand from the written report. Verdicts:
+spec fidelity FAIL (0 critical, 3 majors, 3
+minors), standards PASS (0 critical, 0 major,
+1 minor), red team FAIL (0 critical, 1 major,
+2 minors). What verified exact stands: the
+credentialed walk's terms in the probe code,
+the YAML forms, Rule 2's qualification, the
+host order at Rule 4, Rules 1 and 4 and the
+provenance paragraph. The fix pass answers
+the rest, and three of its items correct
+this seat's own text. First, the slice
+attributions used the PR numbers where the
+record numbers its slices otherwise; the
+footings now name the slices as the record
+does (the credential-aware probe
+enhancement, the generation roadmap's sixth
+and seventh slices). Second, the fetching
+bullet is removed from section 4: that
+fetching is the check command's alone,
+behind a target or --fetch-remote, and
+generation never fetches artifacts the
+catalog announces; the entry above claimed
+it as a generation input and that claim is
+withdrawn here. Third, the entry's closing
+claim failed on Rule 3: the card-versus-spec
+warning the rule promised was never built,
+because the shared fields are resolved once
+through the host chain before either
+artifact is read, and the warning the code
+does emit compares the existing repo-local
+card against the live surface. Rule 3's
+text is corrected to that mechanism, and
+the gap stands recorded here as a design
+promise the build never kept, for Main's
+disposition. The minors are answered in the
+section: the REST only sentence now names
+its true trigger, a run that names no
+target; the agents bullet scopes the files
+to check-side corroboration; the metadata
+bullet names the three manifests the code
+actually reads; the skills bullet describes
+the generator's single named file; Rule 5
+notes its collision case does not arise in
+the consumed shapes; and Rule 2's sentence
+is rewrapped to the section's measure.
