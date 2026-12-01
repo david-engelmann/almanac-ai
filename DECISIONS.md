@@ -7315,3 +7315,73 @@ warning channel names the replacement today,
 and the baseline records only the completed
 bytes, so the discarded value leaves no
 trace anywhere.
+
+### As built (2026-12-01)
+
+Built as designed, on Main's approval, and
+staged on landed main b26c0c47. The card
+completion's remotes match is three-way: a
+list appends, an absent field is created, a
+present value that is not a list returns the
+named refusal ("the server card's remotes
+field is not a list, so the card cannot be
+completed truthfully"), and the comment above
+the branch states the refusal beside the
+appending principle. The fixture gained three
+protected modes serving Final cards at the
+normative location (a remotes list naming no
+endpoint, no remotes field, a non-list
+remotes value), and four pins: the list
+append preserving the publisher's own entry,
+the absent creation, the generate refusal at
+exit 2 with the field named, and the migrate
+caller drawing the refusal as the server
+entry's failure. A build CLAIM was filed in
+the coordination log before the code changed.
+
+Two corrections of record came out of the
+checkpoint reviews and the local gate. First,
+the design's routing bound was misstated:
+the shape test treats a remotes field's
+presence, in any shape, as a Final marker
+alongside the schema field, so the refusal's
+reach is one card wider than the design
+prose promised (a card with no schema field
+but a malformed remotes value routes to the
+Final branch and refuses, rather than taking
+a legacy path where remotes is untouched).
+The behaviour is the honest one (the field
+is a Final marker, and its malformed value
+cannot be carried), and the record is
+corrected here rather than the code bent to
+the prose. Second, the refusal guards
+completion, not publication: a card that
+names its endpoint beside a malformed
+remotes value is never completed, and
+publishes exactly as served, which is the
+preservation posture working as intended.
+
+The three reviews ran on the file-based
+route and were read firsthand from the
+written report. Verdicts: spec fidelity FAIL
+(0 critical, 1 major, 1 minor), standards
+PASS (0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+major was the migrate pin's exit expectation:
+migrate exits 1 when any entry fails, as the
+existing ghost pin already establishes, so
+the pin asserted the wrong code against a
+correct product; the pin now expects 1, and
+the local run confirms it for exactly that
+reason (the refusal text in the failed
+entry). The standards minor (exact mode
+names in the well-known refusal condition,
+not a prefix) is applied. Local evidence:
+all four new pins pass, the protected
+generation family passes whole (7 of 7), and
+the migrate family passes whole (11 of 11)
+once the fixture example binary is built
+into the local target directory; the batch
+failures seen before that build were the
+missing example, diagnosed from the probe's
+own spawn error, not the change.
