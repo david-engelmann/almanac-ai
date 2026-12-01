@@ -533,6 +533,38 @@ Critical, always fails.
 - An entry carrying both url and data, or neither.
 - A referenced artifact whose served bytes no longer match the
   digest recorded in its entry.
+- An A2A skill the live agent card serves that the catalog never
+  announced. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the A2A input slice's, the
+  mirror of the announced-tool rule for the agent surface.
+- A trust envelope whose subject, identity, attester or
+  cross-origin binding fails, or whose signature does not
+  verify in a run holding the keys. The attester judgments run
+  in a run that pins its attestations; with no pins the layer
+  is skipped whole. Recorded 2026-12-01 by the fifty-first
+  slice's reconciliation; the family itself is the fourteenth
+  through eighteenth slices', carried into check by the
+  fifteenth, and stands described as a family below.
+- The published catalog diverging from its own baseline, in
+  either direction: an entry, operation, card or tool the
+  catalog announces that the baseline never recorded, or the
+  reverse, or the same entry differing between the two.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the rule itself is as old as the baseline,
+  the phantom half of the three-sided comparison.
+- A baseline-recorded OpenAPI document or A2A agent card that
+  can no longer be read as one. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the classes themselves
+  ride the OpenAPI and A2A input slices.
+- A server card, read as declared evidence, whose tool set
+  differs from the baseline's or from the tools the catalog
+  announces. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself rides the declared
+  evidence path the card reconciliation closed.
+- A probe of an announced server failing past the entry step,
+  against a server that did answer. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the class itself
+  is the entry step's sibling, beside the dead URL above.
 
 Major, fails by default and can be lowered by config.
 
@@ -594,6 +626,36 @@ Major, fails by default and can be lowered by config.
   finding names the entry-level differences. Added 2026-11-25 by
   the twentieth slice, recorded here because section 6 presents
   its list as fixed.
+- A tool whose output schema changed since baseline, where the
+  baseline recorded one and the live tool still serves one.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the thirty-second
+  slice's, the output half of the tool contract channels.
+- The A2A agent surface's contract changes: a skill removed or
+  its contract changed, and the card's capabilities,
+  interfaces, default modes, extensions and required
+  extensions changed since baseline. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the classes
+  themselves are the A2A input slice's and the twenty-second
+  slice's.
+- An OpenAPI document's servers or shared components changed
+  since baseline. Recorded 2026-12-01 by the fifty-first
+  slice's reconciliation; the classes themselves are the
+  OpenAPI input slice's, beside the operation channels
+  recorded above.
+- An OpenAPI operation whose contract changed since baseline,
+  apart from its description and its parameters. Recorded
+  2026-12-01 by the fifty-first slice's reconciliation; the
+  class itself is the OpenAPI input slice's.
+- A server card, read as declared evidence, whose identity
+  differs from the baseline's. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the major half of the
+  card divergence whose critical half stands above.
+- The ard.json path present with no ai-catalog.json beside
+  it. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the missing-file case of the dual path
+  divergence whose entries-differ case stands at critical
+  above, and the mirror of the legacy-only class.
 
 Minor, warns by default.
 
@@ -615,6 +677,52 @@ Minor, warns by default.
   starts as a warning with a plan to promote it once the registry
   data shows the ecosystem moving.
 - A trust manifest approaching its expiry date.
+- An A2A skill's description changed since baseline, and the
+  agent card's own description changed. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the classes
+  themselves are the A2A input slice's.
+- An MCP endpoint a site's agents.json names that the catalog
+  does not announce, or the reverse. Recorded 2026-12-01 by
+  the fifty-first slice's reconciliation; the class itself is
+  Amendment C's cross check.
+- An OpenAPI operation's description changed since baseline.
+  Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the class itself is the OpenAPI input
+  slice's.
+- A plural-slot trust envelope whose identity binds to the
+  publisher, in a run holding no keys to test it against, and
+  a signed envelope whose signature a keyless run cannot
+  attempt. Recorded 2026-12-01 by the fifty-first slice's
+  reconciliation; the classes themselves are the thirty-sixth
+  and thirty-eighth slices', closing the keyless silences
+  those slices named.
+- An OpenAPI operation whose required parameter recorded at
+  baseline is required no longer. Recorded 2026-12-01 by the
+  fifty-first slice's reconciliation; the class itself is
+  the OpenAPI input slice's, the minor mirror of the added
+  required parameter at major above.
+- A site's agents.json that cannot be read as one. Recorded
+  2026-12-01 by the fifty-first slice's reconciliation; the
+  class itself is Amendment C's, the mismatch kind's sibling.
+
+The trust envelope family stands slightly apart from the
+three-sided comparison. Most of its findings come from the
+validate module's layers, which check runs as the same code;
+two of its kinds are the drift pass's own constructions, the
+envelope's removal since baseline and the cross-origin
+binding. The judgments are identical for identical key
+inputs: validate always runs the pass keyed, while a check
+run holding no keys draws the keyless judgments instead. The
+binding failures, an unverifiable signature and the removal
+stand at critical in the lists above; the envelope's shape
+and its expiry stand at major, with one shape sub-case at
+minor, an envelope carrying no expiry this build can read;
+the approaching expiry, the keyless judgments and the
+keyed runs' unverified signature and attestation judgments
+stand at minor. Recorded 2026-12-01 by the fifty-first
+slice's reconciliation; the family itself is the fourteenth
+through eighteenth slices', carried into check by the
+fifteenth.
 
 Not drift. Latency, response size, cache headers, and any change
 inside a tool's behaviour that leaves its name, schema and
@@ -630,9 +738,12 @@ CI failure semantics.
   unparseable catalog or a missing baseline. An announced server that
   is unreachable is not exit 2. It is a critical finding and exit 1,
   because unreachable is exactly what the catalog must not promise.
-- The report is deterministic. Findings are sorted by severity, class
-  and entry, and the same three sides produce the same report bytes
-  apart from one isolated checked-at timestamp field.
+- The report is deterministic. Findings are sorted by severity,
+  then kind, then entry, then detail, and the same three sides
+  produce the same report bytes; the report carries no
+  timestamp. Corrected 2026-12-01 by the fifty-first slice's
+  reconciliation, which read the sort and the report shape in
+  the code.
 - Suppressions live in almanac.toml, each with a reason and an
   expiry date. An expired suppression fails the check. Borrowed from
   the OKF stale_after discipline, a suppression that never expires is
