@@ -362,16 +362,40 @@ Inputs, in the order a publisher meets them.
   under the current protocol revision, or the initialize handshake
   the earlier revisions use, plus tools/list, resources/list and
   prompts/list where offered. For a REST API, the OpenAPI document
-  the deployment actually serves.
+  the deployment actually serves. A publisher credential supplied
+  through the environment lets the probe walk a protected surface
+  live, the credential presented only to the MCP endpoint; a
+  credential the server still refuses leaves the surface to the
+  card path below. A run that names no target generates REST
+  only, from the site's documents, agent cards and skills,
+  whatever MCP surface the site may hold. Recorded 2026-12-01
+  by the fifty-third slice's reconciliation; the credentialed
+  walk is the credential-aware probe enhancement's, the REST
+  only form the generation roadmap's sixth slice's.
 - An MCP server card, repo local or hosted at the locations the
   SEP-2127 extension defines, the endpoint's /server-card path
   first and the well known path behind it.
-- An OpenAPI specification file in the repo.
-- Skills directories. Each SKILL.md frontmatter block is read for name
-  and description, and the file is hashed.
+- An OpenAPI specification file in the repo, in JSON or YAML
+  form, as with the served document above. The YAML form is the
+  generation roadmap's seventh slice's, recorded 2026-12-01 by
+  the fifty-third slice's reconciliation.
+- A skill file named to the run. Its SKILL.md frontmatter is
+  read for name and description, and the file is hashed; the
+  run writes it into the site's skills directory, whose walk
+  belongs to check. Corrected 2026-12-01 by the fifty-third
+  slice's reconciliation; the directories form this bullet
+  first carried describes the checker's read, not the
+  generator's input.
 - A2A agent cards where a project ships them.
-- agents.json and agents.txt blocks, read as corroboration only.
-- Repo metadata such as README opening lines and package descriptions.
+- agents.json and agents.txt blocks, corroboration only under
+  Rule 6. Generation reads neither file; the cross check they
+  feed is the check command's, in section 7. Recorded
+  2026-12-01 by the fifty-third slice's reconciliation.
+- Repo metadata from the package manifests the site and its
+  parent carry (package.json, Cargo.toml, pyproject.toml),
+  name and description only. Corrected 2026-12-01 by the
+  fifty-third slice's reconciliation; no code reads README
+  opening lines.
 - A publisher config file, almanac.toml, holding editorial choices.
 
 Precedence rules. The brief asks which artifact wins when the MCP card
@@ -388,8 +412,12 @@ Rule 2. For capability facts, live beats declared, and declared beats
 inferred. The live probe wins on tool names, tool existence, endpoint
 URLs and served version. Where no live probe is possible, for example
 an authenticated server that answers 401 to an unauthenticated
-handshake, the MCP server card wins for MCP facts and the OpenAPI
-file wins for API facts. Repo metadata never wins a capability fact.
+handshake and no publisher credential is supplied through the
+environment to walk it, the MCP server card wins for MCP facts
+and the OpenAPI file wins for API facts. Repo metadata never
+wins a capability fact. The credential qualification is the
+credential-aware probe enhancement's, recorded 2026-12-01 by
+the fifty-third slice's reconciliation.
 
 Rule 3. MCP card against OpenAPI, field by field. The two artifacts
 describe different artifact kinds, so most fields never compete. Where
@@ -399,22 +427,38 @@ endpoint and the tool surface. For an API entry, the OpenAPI document
 owns paths, operations and the servers URL. Shared fields are
 publisher identity, display name and base domain. For shared fields
 the order is live probe, then server card, then the OpenAPI info
-block, then config. Every disagreement between the card and the spec
-on a shared field is emitted as a generation warning naming both
-values. Disagreements are surfaced, never silently resolved, because
-a card and a spec that disagree are themselves a drift signal.
+block, then config. The warning the code emits on this family's
+behalf compares the publisher's existing repo-local card against
+the live surface on name, version, protocol version and tools,
+naming both values. The card-versus-spec disagreement this rule
+first described cannot arise: the shared fields are resolved
+once, through the host chain at Rule 4, before either artifact
+is read for entries, so the two artifacts never independently
+supply them. Corrected 2026-12-01 by the fifty-third slice's
+reconciliation, which found the promised warning was never
+built in the pairing the rule named.
 
 Rule 4. Editorial fields belong to the publisher. Display name
 overrides, descriptions, tags and representative queries come from
 config when present. Otherwise they derive in this order. Server card
 description, OpenAPI info description, SKILL.md description for skill
 entries, and only then repo metadata, with any entry built from repo
-metadata flagged low confidence in the generation report.
+metadata flagged low confidence in the generation report. The host's
+own display name resolves in its own order: a --name flag first,
+then the config's host block, then repo metadata, then the domain
+itself. The host order is recorded 2026-12-01 by the fifty-third
+slice's reconciliation; it stood in the code and the README while
+this section did not state it.
 
 Rule 5. Skills are file truth. A skill has no live surface. Its
 SKILL.md frontmatter is authoritative for its entry and its content
 hash is its baseline. If a skills directory and a server card both
 claim the same skill, the file wins and the card claim is warned on.
+In the shapes the code consumes that collision does not arise: the
+card reductions carry no skill claims, and the one judgment of card
+skill claims against another list is migrate's, against the migrated
+entry's announcements. Noted 2026-12-01 by the fifty-third slice's
+reconciliation.
 
 Rule 6. agents.txt and agents.json never create entries. They can
 corroborate an endpoint that another input already produced, and a
