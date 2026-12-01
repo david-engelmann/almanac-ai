@@ -8375,3 +8375,64 @@ bullets stands corrected by that amendment
 itself. Target resolution, the probe's
 landing and the dusk.fm catalog's unbuilt
 state all verified exact.
+
+## Sixty-first slice: the preamble, completed (2026-12-01)
+
+The design record's preamble is a gate-time
+narrative, and three of its statements
+stand in the present tense of 2026-11-21:
+the key registration held at its 403, no
+code shipped, and the repo under the name
+it was created with. Each has since
+discharged, and the fifty-ninth slice's
+section 12 resolution covers the second
+half of the ground while the preamble
+itself kept the holds. This slice
+completes it in the record's own form, a
+dated closing note under the narrative
+rather than a rewrite of it. A CLAIM
+notice naming the preamble was filed in
+the fleet-records coordination log before
+the work began.
+
+The note discharges the three holds: the
+repo renamed on David's ruling of
+2026-11-29 to david-engelmann/almanac-ai
+with the crate names unchanged, the key
+registered on 2026-11-22 under its recorded
+id with the flagships credential
+superseding the scope route for API work,
+and code shipped from milestone one on
+through the programme this file records.
+The slice's reviews verify each statement
+before this lands.
+
+### As built (2026-12-01)
+
+Staged on landed main b01a17e7. The three
+reviews ran on the file-based route and
+were read firsthand from the written
+report. Verdicts: spec fidelity PASS (0
+critical, 0 major, 1 minor), standards PASS
+(0 critical, 0 major, 1 minor), red team
+PASS (0 critical, 0 major, 2 minors). The
+spec axis verified all three discharges
+firsthand, the rename against the live API
+(the same repo id under the new name, the
+old path redirecting to it), the key
+against the inventory row and the
+preamble's own fingerprint, and milestone
+one's date in this record. The minors are
+answered here: the key's registration date
+rests on section 12's following-day chain
+rather than the dateless inventory row;
+the note's three statements discharge the
+preamble's own two gate-time holds (the
+name ruling and the credential act) plus
+the later rename, which is an event the
+note records rather than a third hold; and
+the preamble's residue (the scaffold
+standing prepared, the name question's
+posture) is narrative of its day, covered
+by the note's closing sentence as the red
+team found.

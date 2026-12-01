@@ -27,6 +27,19 @@ pass followed the ruling. This copy carries the almanac name. The
 Phase 1 original in ~/workspace/fingerpost-phase1 keeps the
 fingerpost working name it was written under.
 
+Closing note, 2026-12-01, by the sixty-first slice. The three
+holds this preamble states have all discharged, and the gate
+narrative above stands as written for its day. The name David
+locked stands, and the repo he created under it was renamed
+on his ruling of 2026-11-29 to david-engelmann/almanac-ai, the
+crate names almanac-core and almanac-cli unchanged, the old
+path redirecting. The key registration the preamble holds at
+403 was completed on 2026-11-22 (key id 170768091), and the
+scope route it waited on was superseded for API work by the
+dedicated flagships credential, as section 12's resolution
+records. And code has shipped since 2026-11-21, from milestone
+one on, through the programme DECISIONS.md records.
+
 The product in one sentence. almanac is a drift gate for agent
 discovery metadata. It generates a publisher catalog for the Agentic
 Resource Discovery standard from the artifacts a project actually
