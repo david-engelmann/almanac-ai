@@ -1,0 +1,65 @@
+$ almanac generate --site site --domain example.com --name Example --command fixture_server
+{
+  "mode": "generate",
+  "host": "Example",
+  "domain": "example.com",
+  "entries": [
+    {
+      "entry": "urn:air:example.com:mcp:telorama",
+      "type": "application/mcp-server-card+json",
+      "provenance": "live-probe"
+    }
+  ],
+  "files": [
+    ".well-known/mcp/server-card.json",
+    ".well-known/ard.json",
+    ".well-known/ai-catalog.json",
+    "baseline.json"
+  ],
+  "removed": [],
+  "suppressed": [],
+  "notes": [
+    "ai-catalog.json is written beside ard.json for the readers still on the legacy path, and almanac never removes the legacy path on its own"
+  ],
+  "warnings": []
+}
+exit 0
+$ almanac check --site site --command fixture_server
+{
+  "mode": "live",
+  "counts": {
+    "CRITICAL": 0,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": []
+}
+exit 0
+$ almanac check --site site --command fixture_server_renamed
+{
+  "mode": "live",
+  "counts": {
+    "CRITICAL": 2,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "kind": "announced-tool-missing",
+      "entry": "urn:air:example.com:mcp:telorama",
+      "detail": "catalog announces tool render_scene, live server does not serve it"
+    },
+    {
+      "severity": "CRITICAL",
+      "kind": "unannounced-tool-served",
+      "entry": "urn:air:example.com:mcp:telorama",
+      "detail": "live server serves tool render_scenes, catalog never announced it"
+    }
+  ]
+}
+exit 1

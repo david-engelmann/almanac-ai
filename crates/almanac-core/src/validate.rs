@@ -303,7 +303,7 @@ fn envelope_pass(
 }
 
 /// The publisher segment of a domain anchored URN,
-/// urn:air:<publisher>:..., when the identifier has
+/// `urn:air:<publisher>:...`, when the identifier has
 /// that shape.
 pub fn urn_publisher(identifier: &str) -> Option<&str> {
     let rest = identifier.strip_prefix("urn:air:")?;

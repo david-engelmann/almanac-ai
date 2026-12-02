@@ -28,7 +28,7 @@ pub struct Host {
 /// One announced resource.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Entry {
-    /// Domain anchored URN, urn:air:<domain>:<namespace>:<name>.
+    /// Domain anchored URN, `urn:air:<domain>:<namespace>:<name>`.
     pub identifier: String,
     #[serde(rename = "displayName")]
     pub display_name: String,

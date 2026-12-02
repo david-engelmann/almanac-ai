@@ -1,0 +1,41 @@
+$ almanac generate --site site --domain example.com --name Example --command fixture_server
+exit 0
+$ almanac validate --site site
+{
+  "mode": "validate",
+  "counts": {
+    "CRITICAL": 0,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": []
+}
+exit 0
+$ sed -i.bak 's/urn:air:example.com:/urn:air:other.example:/' site/.well-known/ard.json
+$ almanac validate --site site
+{
+  "mode": "validate",
+  "counts": {
+    "CRITICAL": 2,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "kind": "path-divergence",
+      "detail": "ard.json and ai-catalog.json entries differ"
+    },
+    {
+      "severity": "CRITICAL",
+      "kind": "urn-not-anchored",
+      "entry": "urn:air:other.example:mcp:telorama",
+      "detail": "entry is not anchored to publisher domain example.com"
+    }
+  ]
+}
+exit 1
