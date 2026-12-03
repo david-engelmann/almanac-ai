@@ -23,7 +23,7 @@ sh examples/drift-demo.sh
 ```
 
 The clean check exits 0 with no findings. The renamed twin fails
-the gate. This is the last step of the real output; the whole run
+the gate. This is the last step of the real output. The whole run
 is in [examples/drift-demo.out](examples/drift-demo.out).
 
 ```text
@@ -60,8 +60,8 @@ exit 1
 | almanac does | almanac does not |
 | --- | --- |
 | Generate the ARD catalog at /.well-known/ard.json and the legacy /.well-known/ai-catalog.json from one model | Remove the legacy path on its own |
-| Record a baseline of what the server served at generation | Treat a broken gate as a pass: a check that could not run exits 2 |
-| Compare catalog, baseline and live surface, and exit 1 at or above the chosen severity | Fetch remote documents on an offline check: only a run with an HTTP target or --fetch-remote fetches |
+| Record a baseline of what the server served at generation | Treat a broken gate as a pass. A check that could not run exits 2 |
+| Compare catalog, baseline and live surface, and exit 1 at or above the chosen severity | Fetch remote documents on an offline check. Only a run with an HTTP target or --fetch-remote fetches |
 | Probe a protected surface live with a credential from the environment | Take a credential from an argument or a file |
 | Verify a legacy ai-catalog.json before migrating it | Silently carry or drop an entry that fails verification |
 
