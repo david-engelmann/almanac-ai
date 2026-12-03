@@ -79,8 +79,8 @@ exit 1
 - [DECISIONS.md](DECISIONS.md), decisions and named work.
 - [docs/FINDINGS.md](docs/FINDINGS.md), every finding kind, its
   severity, and the exit codes.
-- [examples/](examples/), the runnable drift and validate demos
-  and their output. [docs/README.md](docs/README.md) indexes both.
+- [examples/](examples/), the runnable drift, validate and migrate
+  demos and their output. [docs/README.md](docs/README.md) indexes them.
 
 ## What it does
 

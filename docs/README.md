@@ -18,6 +18,12 @@
   catalog, validates it clean, then points one entry at another
   domain on the ARD path only and validates again. Output:
   [validate-demo.out](../examples/validate-demo.out).
+- [migrate-demo.sh](../examples/migrate-demo.sh) migrates a
+  legacy-only site whose ai-catalog.json announces one tool the
+  server no longer serves. Migrate exits 1 and names the dead tool,
+  writes ard.json without it, plus the baseline, the server card
+  and CI wiring, and the live check of the migrated site exits 0.
+  Output: [migrate-demo.out](../examples/migrate-demo.out).
 
-Both scripts run from the repository root and write only inside a
+All three scripts run from the repository root and write only inside a
 temporary directory.
