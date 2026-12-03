@@ -54,6 +54,7 @@ pub fn trust_manifest_hashes(entry: &Entry) -> Vec<String> {
 /// JWS header names it by when it names one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrustKey {
+    /// The key identifier, when the JWK carries a kid.
     pub kid: Option<String>,
     /// The uncompressed point, 0x04 || x || y.
     pub point: Vec<u8>,
@@ -215,8 +216,11 @@ pub fn trust_keys_from_did_document(document: &Value) -> Vec<TrustKey> {
 /// design engages.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PinObservation {
+    /// The catalog entry the attestation belongs to.
     pub entry_id: String,
+    /// The attestation uri that was fetched.
     pub uri: String,
+    /// What the fetch established.
     pub outcome: PinOutcome,
 }
 

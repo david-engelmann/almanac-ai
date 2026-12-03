@@ -26,12 +26,17 @@ use crate::snapshot::{AuthSurface, MetadataRecord, SurfaceSnapshot};
 /// One divergence, classified.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 pub struct Finding {
+    /// How serious the divergence is. The run fails when any
+    /// finding is at or above the fail severity.
     pub severity: Severity,
+    /// The finding kind, a stable kebab-case name such as
+    /// announced-tool-missing. docs/FINDINGS.md lists every kind.
     pub kind: String,
     /// The catalog entry the finding belongs to, when it belongs
     /// to one entry rather than to the catalog as a whole.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub entry: Option<String>,
+    /// One sentence naming what diverged.
     pub detail: String,
 }
 
@@ -52,9 +57,13 @@ fn finding(severity: Severity, kind: &str, entry: Option<&str>, detail: String) 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Suppression {
+    /// The finding kind the suppression holds back.
     pub kind: String,
+    /// The catalog entry the suppression is limited to. Absent,
+    /// it holds back the kind for every entry.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub entry: Option<String>,
+    /// Why the publisher suppressed the finding. Required.
     pub reason: String,
     /// ISO date, YYYY-MM-DD. String order is date order.
     pub expires: String,
@@ -65,8 +74,12 @@ pub struct Suppression {
 /// and tools.
 #[derive(Debug, Clone, PartialEq)]
 pub struct CardView {
+    /// The server name the card declares.
     pub server_name: String,
+    /// The server version the card declares.
     pub server_version: String,
+    /// The tool names the card lists. Empty when the card
+    /// carries no tools array, see `tools_enumerated`.
     pub tools: Vec<String>,
     /// False when the card carries no tools array, the
     /// SEP-2127 Final shape. An unenumerated card is compared
@@ -85,6 +98,7 @@ pub struct CheckInputs<'a> {
     pub legacy: Option<&'a Catalog>,
     /// True when the site serves only the legacy path.
     pub legacy_only: bool,
+    /// The baseline the generation run recorded for this site.
     pub baseline: &'a Baseline,
     /// The live probe of the MCP surface, when the run has a live
     /// target. Absent in repo mode.
@@ -142,6 +156,7 @@ pub struct CheckInputs<'a> {
     /// longer read as agent cards, by entry identifier, with
     /// the reason.
     pub a2a_broken: &'a [(String, String)],
+    /// The publisher's suppressions, from its configuration.
     pub suppressions: &'a [Suppression],
     /// Today's date, YYYY-MM-DD, for suppression expiry.
     pub today: &'a str,
@@ -1887,12 +1902,18 @@ pub fn exit_code(findings: &[Finding], fail_at: Severity) -> i32 {
 /// The deterministic report shape the CLI prints.
 #[derive(Debug, Serialize)]
 pub struct Report {
+    /// Findings per severity, keyed CRITICAL, MAJOR, MINOR and
+    /// INFO. Every key is present, at zero when no finding has
+    /// that severity.
     pub counts: BTreeMap<String, usize>,
+    /// The severity at or above which the run fails.
     pub fail_at: Severity,
+    /// Every finding the run reported.
     pub findings: Vec<Finding>,
 }
 
 impl Report {
+    /// Build the report, counting the findings by severity.
     pub fn new(findings: Vec<Finding>, fail_at: Severity) -> Self {
         let mut counts = BTreeMap::new();
         counts.insert("CRITICAL".to_string(), 0);
