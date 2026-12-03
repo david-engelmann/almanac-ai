@@ -73,14 +73,17 @@ exit 1
 
 ## Docs
 
+- [docs/WHY-ALMANAC.md](docs/WHY-ALMANAC.md), the problem, the
+  mechanism and measured results with the commands that reproduce
+  them.
 - [docs/DESIGN.md](docs/DESIGN.md), the design record.
 - [docs/HTTP-TRANSPORT.md](docs/HTTP-TRANSPORT.md), the Streamable
   HTTP probe and the authenticated path.
 - [DECISIONS.md](DECISIONS.md), decisions and named work.
 - [docs/FINDINGS.md](docs/FINDINGS.md), every finding kind, its
   severity, and the exit codes.
-- [examples/](examples/), the runnable drift, validate and migrate
-  demos and their output. [docs/README.md](docs/README.md) indexes them.
+- [examples/README.md](examples/README.md), the runnable drift,
+  skill edit, validate and migrate demos and their output. [docs/README.md](docs/README.md) indexes them.
 
 ## What it does
 

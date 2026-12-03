@@ -230,7 +230,12 @@ pub enum PinOutcome {
     /// The fetch succeeded: the served bytes' sha256,
     /// lowercase hex, for the pin layer, and the bytes
     /// themselves as text, for the statement layer.
-    Fetched { sha256: String, text: String },
+    Fetched {
+        /// The sha256 of the served bytes, lowercase hex.
+        sha256: String,
+        /// The served bytes decoded as text.
+        text: String,
+    },
     /// The fetch could not be made, with the reason.
     Failed(String),
 }
