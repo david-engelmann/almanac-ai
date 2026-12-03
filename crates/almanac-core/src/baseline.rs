@@ -72,6 +72,7 @@ pub struct TrustManifestBaseline {
 /// what it says.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct EntryProvenance {
+    /// The catalog entry the provenance belongs to.
     pub entry_id: String,
     /// The producing input, for example "live-probe" or
     /// "skill-file".
@@ -90,9 +91,13 @@ pub struct EntryProvenance {
 /// only in display.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct CardDisplay {
+    /// The card's title as a reader sees it, when it carries one.
     pub title: Option<String>,
+    /// The card's description, when it carries one.
     pub description: Option<String>,
+    /// The card's icons, compared as display.
     pub icons: Vec<String>,
+    /// The card's websiteUrl, when it carries one.
     pub website_url: Option<String>,
     /// The card's remote URLs, in the order it lists
     /// them. Order is display here only while the
@@ -103,6 +108,8 @@ pub struct CardDisplay {
     /// the card reading resolves. A change here is
     /// substance, never display, however it is reached.
     pub endpoint: Option<String>,
+    /// Hash of the card with the display fields removed and its
+    /// remotes order-normalized, as described above.
     pub remainder_sha256: String,
 }
 
@@ -111,12 +118,17 @@ pub struct CardDisplay {
 pub struct McpBaseline {
     /// The catalog entry that announces this server.
     pub entry_id: String,
+    /// The server name served at generation.
     pub server_name: String,
+    /// The server version served at generation.
     pub server_version: String,
+    /// The MCP protocol version negotiated at generation.
     pub protocol_version: String,
     /// Tool name to its recorded hashes.
     pub tools: BTreeMap<String, ToolBaseline>,
+    /// Resource URIs served at generation, the membership record.
     pub resources: Vec<String>,
+    /// Prompt names served at generation, the membership record.
     pub prompts: Vec<String>,
     /// Prompt name to its recorded hashes, the contract
     /// channels beside the name list's membership.
@@ -188,7 +200,9 @@ fn enumerated_by_default() -> bool {
 /// One tool's recorded hashes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ToolBaseline {
+    /// Hash of the tool's description as served at generation.
     pub description_sha256: String,
+    /// Hash of the tool's input schema as served at generation.
     pub schema_sha256: String,
     /// The output schema's hash, where the tool served
     /// one at generation. Absent is ungated: appearance
@@ -202,7 +216,10 @@ pub struct ToolBaseline {
 /// shape for the prompt's own contract.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PromptBaseline {
+    /// Hash of the prompt's description as served at generation.
     pub description_sha256: String,
+    /// Hash of the prompt's arguments array as served at
+    /// generation.
     pub arguments_sha256: String,
 }
 
@@ -215,7 +232,10 @@ pub struct PromptBaseline {
 /// any of them is the same minor fact.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ResourceBaseline {
+    /// Hash of the resource's name, title and description as
+    /// one record.
     pub metadata_sha256: String,
+    /// Hash of the resource's mimeType.
     pub mime_sha256: String,
     /// Hash of the resource's contents as read at
     /// generation. Absent when generation recorded
@@ -232,7 +252,10 @@ pub struct ResourceBaseline {
 /// ResourceBaseline shape keyed by uriTemplate.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TemplateBaseline {
+    /// Hash of the template's name, title and description as
+    /// one record.
     pub metadata_sha256: String,
+    /// Hash of the template's mimeType.
     pub mime_sha256: String,
 }
 
@@ -240,7 +263,10 @@ pub struct TemplateBaseline {
 /// carries the same metadata payload the snapshot does.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub enum AuthBaseline {
+    /// The handshake completed without a credential.
     Open,
+    /// The handshake was answered 401, with the authorization
+    /// metadata the probe fetched.
     Protected(Box<crate::snapshot::ProtectedMetadata>),
 }
 
@@ -256,14 +282,18 @@ impl From<&AuthSurface> for AuthBaseline {
 /// One skill entry's recorded hash.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct SkillBaseline {
+    /// The catalog entry that announces the skill.
     pub entry_id: String,
+    /// The sha256 hex of the SKILL.md file at generation.
     pub sha256: String,
 }
 
 /// One referenced artifact's recorded digest.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ArtifactBaseline {
+    /// The catalog entry that references the artifact.
     pub entry_id: String,
+    /// Where the artifact lives, the key the check reads it by.
     pub url: String,
     /// The sha256 hex, without the catalog field's prefix.
     pub sha256: String,
@@ -275,7 +305,9 @@ pub struct ArtifactBaseline {
 /// the facts were reduced from.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct OpenApiBaseline {
+    /// The catalog entry that announces the document.
     pub entry_id: String,
+    /// Where the document lives.
     pub url: String,
     /// The sha256 hex of the document at generation.
     pub sha256: String,
@@ -285,7 +317,10 @@ pub struct OpenApiBaseline {
     pub servers: Vec<String>,
     /// Whether the document demanded security at generation.
     pub security_required: bool,
+    /// Hash of the components object at generation, or of JSON
+    /// null when the document carried none.
     pub components_sha256: String,
+    /// The operations at generation, one record each.
     pub operations: Vec<OperationBaseline>,
 }
 
@@ -294,10 +329,14 @@ pub struct OpenApiBaseline {
 /// can never mask a change in another.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct OperationBaseline {
+    /// The operationId, else METHOD path, as the view records it.
     pub id: String,
     /// Required parameters as "in:name", sorted.
     pub required: Vec<String>,
+    /// Hash of the operation's description at generation.
     pub description_sha256: String,
+    /// Hash of the operation with its description, summary and
+    /// parameters removed: the contract channel.
     pub contract_sha256: String,
 }
 
@@ -336,7 +375,9 @@ impl OpenApiBaseline {
 /// change in one can never mask a change in another.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct A2aBaseline {
+    /// The catalog entry that announces the card.
     pub entry_id: String,
+    /// Where the card lives.
     pub url: String,
     /// The sha256 hex of the card at generation.
     pub sha256: String,
@@ -370,14 +411,20 @@ pub struct A2aBaseline {
     /// The card's default output modes at generation,
     /// sorted.
     pub default_output_modes: Vec<String>,
+    /// The skills at generation, one record each.
     pub skills: Vec<A2aSkillBaseline>,
 }
 
 /// One interface's recorded facts.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct InterfaceBaseline {
+    /// The interface endpoint URL at generation.
     pub url: String,
+    /// The protocol binding at generation, empty when the card
+    /// named none.
     pub protocol_binding: String,
+    /// The A2A protocol version at generation, empty when the
+    /// card named none.
     pub protocol_version: String,
     /// Hash of the rest of the interface object.
     pub rest_sha256: String,
@@ -400,8 +447,12 @@ impl InterfaceBaseline {
 /// One skill's recorded facts, in two channels.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct A2aSkillBaseline {
+    /// The skill identifier.
     pub id: String,
+    /// Hash of the skill's description at generation.
     pub description_sha256: String,
+    /// Hash of the skill with its description removed: the
+    /// contract channel.
     pub contract_sha256: String,
 }
 

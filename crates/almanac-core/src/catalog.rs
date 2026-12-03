@@ -13,15 +13,20 @@ use serde::{Deserialize, Serialize};
 /// The catalog file, one host block and one entries array.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Catalog {
+    /// The publisher block.
     pub host: Host,
+    /// Every announced resource, in catalog order.
     pub entries: Vec<Entry>,
 }
 
 /// The publisher block both paths share.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Host {
+    /// The publisher's display name, serialized as displayName.
     #[serde(rename = "displayName")]
     pub display_name: String,
+    /// The publisher's domain. Every entry identifier is checked
+    /// for anchoring to it.
     pub domain: String,
 }
 
@@ -30,6 +35,8 @@ pub struct Host {
 pub struct Entry {
     /// Domain anchored URN, `urn:air:<domain>:<namespace>:<name>`.
     pub identifier: String,
+    /// Human readable name of the resource, serialized as
+    /// displayName.
     #[serde(rename = "displayName")]
     pub display_name: String,
     /// IANA media type of the announced resource.
@@ -41,7 +48,11 @@ pub struct Entry {
     /// The resource inlined. Exactly one of url and data.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub data: Option<serde_json::Value>,
+    /// What the resource is, in the publisher's words.
     pub description: String,
+    /// Names of what the entry offers. For an MCP server entry
+    /// these are its tool names, which check compares with the
+    /// tools the live server serves.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub capabilities: Vec<String>,
     #[serde(
@@ -49,14 +60,20 @@ pub struct Entry {
         default,
         skip_serializing_if = "Vec::is_empty"
     )]
+    /// Example requests the entry answers, serialized as
+    /// representativeQueries.
     pub representative_queries: Vec<String>,
+    /// Free-form labels for the entry.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub tags: Vec<String>,
+    /// The resource's own version, when the entry declares one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub version: Option<String>,
     /// `sha256:` prefixed digest of the referenced artifact.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub digest: Option<String>,
+    /// When the entry last changed, as the catalog states it,
+    /// serialized as updatedAt.
     #[serde(rename = "updatedAt", skip_serializing_if = "Option::is_none")]
     pub updated_at: Option<String>,
     /// The trust manifest, carried as the draft defines it.

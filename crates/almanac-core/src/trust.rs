@@ -54,6 +54,7 @@ pub fn trust_manifest_hashes(entry: &Entry) -> Vec<String> {
 /// JWS header names it by when it names one.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TrustKey {
+    /// The key identifier, when the JWK carries a kid.
     pub kid: Option<String>,
     /// The uncompressed point, 0x04 || x || y.
     pub point: Vec<u8>,
@@ -215,8 +216,11 @@ pub fn trust_keys_from_did_document(document: &Value) -> Vec<TrustKey> {
 /// design engages.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct PinObservation {
+    /// The catalog entry the attestation belongs to.
     pub entry_id: String,
+    /// The attestation uri that was fetched.
     pub uri: String,
+    /// What the fetch established.
     pub outcome: PinOutcome,
 }
 
@@ -226,7 +230,12 @@ pub enum PinOutcome {
     /// The fetch succeeded: the served bytes' sha256,
     /// lowercase hex, for the pin layer, and the bytes
     /// themselves as text, for the statement layer.
-    Fetched { sha256: String, text: String },
+    Fetched {
+        /// The sha256 of the served bytes, lowercase hex.
+        sha256: String,
+        /// The served bytes decoded as text.
+        text: String,
+    },
     /// The fetch could not be made, with the reason.
     Failed(String),
 }

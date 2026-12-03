@@ -64,8 +64,14 @@ pub struct OperationView {
 /// One OpenAPI document, reduced.
 #[derive(Debug, Clone, PartialEq)]
 pub struct OpenApiView {
+    /// The document's info.title. A document without one is
+    /// not reduced.
     pub title: String,
+    /// The document's info.description, when present and
+    /// non-empty.
     pub description: Option<String>,
+    /// The document's info.version, the API's own version. A
+    /// document without one is not reduced.
     pub version: String,
     /// The servers URLs, sorted, deduplicated.
     pub servers: Vec<String>,

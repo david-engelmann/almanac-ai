@@ -1,0 +1,60 @@
+$ ls site/.well-known
+ai-catalog.json
+$ almanac migrate --site site --ci ci/almanac.yml --command fixture_server
+{
+  "mode": "migrate",
+  "carried": [
+    "urn:air:example.com:mcp:telorama"
+  ],
+  "failed": [
+    {
+      "entry": "urn:air:example.com:mcp:telorama",
+      "reason": "the entry announced vanished_tool, which the surface no longer serves"
+    }
+  ],
+  "notes": [
+    "CI wiring written to ci/almanac.yml",
+    "digests on the carried entries were recorded afresh from the artifacts as written"
+  ]
+}
+exit 1
+$ ls site site/.well-known
+site:
+baseline.json
+
+site/.well-known:
+ai-catalog.json
+ard.json
+mcp
+$ grep -c vanished_tool site/.well-known/ard.json
+0
+$ cat ci/almanac.yml
+name: almanac
+
+on:
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install almanac
+        run: cargo install --git https://github.com/david-engelmann/almanac-ai almanac-cli --locked
+      - name: Repo mode check
+        run: almanac check --site site
+$ almanac check --site site --command fixture_server
+{
+  "mode": "live",
+  "counts": {
+    "CRITICAL": 0,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": []
+}
+exit 0

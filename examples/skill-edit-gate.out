@@ -1,0 +1,72 @@
+$ almanac generate --site site --domain example.com --name Example --skill skill/SKILL.md --command fixture_server > /dev/null
+exit 0
+$ find site -type f | sort
+site/.well-known/ai-catalog.json
+site/.well-known/ard.json
+site/.well-known/mcp/server-card.json
+site/baseline.json
+site/skills/render/SKILL.md
+$ almanac check --site site
+{
+  "mode": "repo",
+  "counts": {
+    "CRITICAL": 0,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": []
+}
+exit 0
+$ echo 'Edited after generation.' >> site/skills/render/SKILL.md
+$ almanac check --site site
+{
+  "mode": "repo",
+  "counts": {
+    "CRITICAL": 2,
+    "INFO": 0,
+    "MAJOR": 1,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": [
+    {
+      "severity": "CRITICAL",
+      "kind": "digest-mismatch",
+      "entry": "urn:air:example.com:skill:render",
+      "detail": "artifact at https://example.com/skills/render/SKILL.md no longer matches the digest in its catalog entry"
+    },
+    {
+      "severity": "CRITICAL",
+      "kind": "digest-mismatch",
+      "entry": "urn:air:example.com:skill:render",
+      "detail": "artifact at https://example.com/skills/render/SKILL.md no longer matches the hash recorded in the baseline at generation"
+    },
+    {
+      "severity": "MAJOR",
+      "kind": "skill-content-changed",
+      "entry": "urn:air:example.com:skill:render",
+      "detail": "SKILL.md content changed since the catalog was generated"
+    }
+  ]
+}
+exit 1
+$ almanac check --site site --fail-at critical > /dev/null
+exit 1
+$ cp site/skills/render/SKILL.md skill/SKILL.md
+$ almanac generate --site site --domain example.com --name Example --skill skill/SKILL.md --command fixture_server > /dev/null
+exit 0
+$ almanac check --site site
+{
+  "mode": "repo",
+  "counts": {
+    "CRITICAL": 0,
+    "INFO": 0,
+    "MAJOR": 0,
+    "MINOR": 0
+  },
+  "fail_at": "MAJOR",
+  "findings": []
+}
+exit 0
