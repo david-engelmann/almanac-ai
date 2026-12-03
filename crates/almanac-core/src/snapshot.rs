@@ -20,7 +20,9 @@ use std::collections::BTreeMap;
 pub struct SurfaceSnapshot {
     /// "stdio" or "streamable-http".
     pub transport: String,
+    /// The server name the server reports.
     pub server_name: String,
+    /// The server version the server reports.
     pub server_version: String,
     /// The negotiated MCP protocol version, recorded because a
     /// server that renegotiates its protocol has changed its
@@ -55,6 +57,7 @@ pub struct SurfaceSnapshot {
     /// from an empty one: comparisons that would read
     /// absence as removal must not run on it.
     pub capabilities_enumerated: bool,
+    /// The tools served, one record each.
     pub tools: Vec<ToolSurface>,
     /// Resource URIs, sorted by the probe.
     pub resources: Vec<String>,
@@ -88,6 +91,8 @@ pub struct SurfaceSnapshot {
     /// twenty-fourth slice's addition; the name list
     /// above stays the membership record.
     pub prompt_surfaces: Vec<PromptSurface>,
+    /// Whether the surface answered without a credential or
+    /// asked for one.
     pub auth: AuthSurface,
     /// How a publisher credential figured in this probe. A
     /// surface's auth posture and a run's credential are
@@ -141,8 +146,11 @@ impl SurfaceSnapshot {
 /// One tool as served.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ToolSurface {
+    /// The tool name.
     pub name: String,
+    /// The tool description as served.
     pub description: String,
+    /// The tool's input schema as served.
     pub input_schema: serde_json::Value,
     /// The tool's declared output schema, where it
     /// serves one; the field is optional in the
@@ -157,8 +165,11 @@ pub struct ToolSurface {
 /// it.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PromptSurface {
+    /// The prompt name.
     pub name: String,
+    /// The prompt description as served.
     pub description: String,
+    /// The prompt's arguments array as served.
     pub arguments: serde_json::Value,
 }
 
@@ -168,10 +179,15 @@ pub struct PromptSurface {
 /// the uri is read through.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ResourceSurface {
+    /// The resource URI.
     pub uri: String,
+    /// The resource name.
     pub name: String,
+    /// The resource title.
     pub title: String,
+    /// The resource description.
     pub description: String,
+    /// The mimeType the content is read through.
     pub mime_type: String,
 }
 
@@ -195,10 +211,15 @@ impl ResourceSurface {
 /// through the template produce.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct TemplateSurface {
+    /// The template's uriTemplate.
     pub uri_template: String,
+    /// The template name.
     pub name: String,
+    /// The template title.
     pub title: String,
+    /// The template description.
     pub description: String,
+    /// The mimeType reads through the template produce.
     pub mime_type: String,
 }
 
@@ -268,7 +289,11 @@ pub enum AuthSurface {
 /// surface.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ProtectedMetadata {
+    /// The protected resource metadata document, when the probe
+    /// found one.
     pub resource_metadata: Option<MetadataRecord>,
+    /// The authorization server metadata documents the probe
+    /// fetched.
     pub authorization_servers: Vec<MetadataRecord>,
 }
 
@@ -279,10 +304,15 @@ pub struct ProtectedMetadata {
 pub struct MetadataRecord {
     /// The URL the document was fetched from.
     pub url: String,
+    /// Hash of the document's canonical bytes.
     pub sha256: String,
+    /// The document's issuer, when present.
     pub issuer: Option<String>,
+    /// The document's authorization_endpoint, when present.
     pub authorization_endpoint: Option<String>,
+    /// The document's token_endpoint, when present.
     pub token_endpoint: Option<String>,
+    /// The document's jwks_uri, when present.
     pub jwks_uri: Option<String>,
     /// Sorted. Empty when the document names no scopes.
     pub scopes_supported: Vec<String>,
