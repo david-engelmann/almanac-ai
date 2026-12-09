@@ -47,6 +47,7 @@ use crate::hash;
 /// One interface, reduced to the facts the gate compares.
 #[derive(Debug, Clone, PartialEq)]
 pub struct InterfaceView {
+    /// The interface endpoint URL, as the card declares it.
     pub url: String,
     /// The protocol binding, JSONRPC, GRPC, HTTP+JSON, or a
     /// custom value the card declares. Empty when the card
@@ -64,7 +65,9 @@ pub struct InterfaceView {
 /// One skill, reduced to two independent channels.
 #[derive(Debug, Clone, PartialEq)]
 pub struct A2aSkillView {
+    /// The skill identifier the card declares.
     pub id: String,
+    /// The skill description, compared as its own channel apart from the contract hash.
     pub description: String,
     /// Hash of the skill object with its description
     /// removed: the contract channel.
@@ -74,6 +77,7 @@ pub struct A2aSkillView {
 /// One agent card, reduced.
 #[derive(Debug, Clone, PartialEq)]
 pub struct A2aView {
+    /// The agent name the card declares.
     pub name: String,
     /// The card's description, when it carries one.
     pub description: Option<String>,

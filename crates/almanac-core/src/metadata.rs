@@ -24,9 +24,13 @@ use serde_json::Value;
 /// A repo's editorial words, reduced from its manifests.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct RepoMetadata {
+    /// The project name, from the first manifest that supplies
+    /// one.
     pub name: Option<String>,
     /// The label of the manifest the name came from.
     pub name_source: Option<String>,
+    /// The project description, from the first manifest that
+    /// supplies one.
     pub description: Option<String>,
     /// The label of the manifest the description came from.
     pub description_source: Option<String>,

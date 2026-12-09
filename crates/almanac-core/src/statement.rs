@@ -24,7 +24,9 @@
 /// names it names.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct StatementClaims {
+    /// The subject digests, normalized as described above.
     pub digests: Vec<String>,
+    /// The subject names.
     pub names: Vec<String>,
 }
 
