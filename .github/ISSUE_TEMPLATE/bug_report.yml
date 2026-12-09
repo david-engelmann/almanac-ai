@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a drift gate bug, false positive, false negative, or transport failure.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Almanac version
+      description: Output of `almanac --version`
+      placeholder: "almanac 0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and flags
+      description: Exact command executed (omit any sensitive environment values)
+      placeholder: "almanac check --site . --fail-at major"
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual vs expected behavior
+      description: Paste the deterministic JSON report and exit code, plus what you expected.
+    validations:
+      required: true

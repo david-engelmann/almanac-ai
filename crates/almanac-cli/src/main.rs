@@ -13,6 +13,8 @@
 //! Exit codes. 0 means no drift at or above the fail severity,
 //! 1 means drift, 2 means the command could not run.
 
+mod completions;
+mod format;
 mod probe;
 mod probe_http;
 mod site;
@@ -22,25 +24,33 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 use almanac_core::Severity;
+use format::OutputFormat;
 use site::ProbeTarget;
 
 const USAGE: &str = "almanac, a drift gate for agent discovery catalogs
 
 Commands
-  generate  Write the dual path catalog and the baseline from repo
-            artifacts and the live surface
-  validate  Check a catalog beyond schema, URN anchoring, entry
-            shape, representative query counts, path coherence
-  check     Compare published catalog, baseline and live surface
-            and exit nonzero on drift at or above the fail severity.
-            A run with an HTTP target (named or resolved from
-            the catalog), or with --fetch-remote, also fetches
-            announced artifacts, OpenAPI documents and agent
-            cards whose URLs do not map into the site, and
-            observes the media type the catalog itself is
-            served with; without either, check stays offline
-  migrate   Verify a legacy ai-catalog.json against the live
-            surface and emit the dual path pair and the gate
+  generate     Write the dual path catalog and the baseline from repo
+               artifacts and the live surface
+  validate     Check a catalog beyond schema, URN anchoring, entry
+               shape, representative query counts, path coherence
+  check        Compare published catalog, baseline and live surface
+               and exit nonzero on drift at or above the fail severity.
+               A run with an HTTP target (named or resolved from
+               the catalog), or with --fetch-remote, also fetches
+               announced artifacts, OpenAPI documents and agent
+               cards whose URLs do not map into the site, and
+               observes the media type the catalog itself is
+               served with; without either, check stays offline
+  migrate      Verify a legacy ai-catalog.json against the live
+               surface and emit the dual path pair and the gate
+  completions  Generate shell completion scripts (bash, zsh, fish, powershell)
+
+Options
+  -V, --version  Print version and exit
+  -h, --help     Show this help message and exit
+  --format FMT   Output format for check and validate: json (default),
+                 text, sarif, or github
 
 Target a surface with --url https://host/mcp or with --command and
 the server command last. Sites are directories, --site DIR.
@@ -82,6 +92,7 @@ struct Flags {
     file: Option<String>,
     ci: Option<String>,
     fail_at: Option<String>,
+    format: Option<String>,
     queries: Vec<String>,
     token_env: Option<String>,
     fetch_remote: bool,
@@ -136,6 +147,7 @@ fn parse_flags(args: &[String]) -> Result<Flags, String> {
             "--file" => flags.file = Some(value(i)?),
             "--ci" => flags.ci = Some(value(i)?),
             "--fail-at" => flags.fail_at = Some(value(i)?),
+            "--format" => flags.format = Some(value(i)?),
             "--token-env" => flags.token_env = Some(value(i)?),
             "--trust-keys" => flags.trust_keys = Some(value(i)?),
             "--queries" => {
@@ -195,6 +207,20 @@ fn refuse_trust_flags(flags: &Flags) -> Result<(), String> {
     Ok(())
 }
 
+fn refuse_format_flag(flags: &Flags) -> Result<(), String> {
+    if flags.format.is_some() {
+        return Err("--format applies to validate and check only".into());
+    }
+    Ok(())
+}
+
+fn output_format(flags: &Flags) -> Result<OutputFormat, String> {
+    match flags.format.as_deref() {
+        None => Ok(OutputFormat::Json),
+        Some(value) => OutputFormat::parse(value),
+    }
+}
+
 fn fail_at(flags: &Flags) -> Result<Severity, String> {
     match flags.fail_at.as_deref() {
         None | Some("major") => Ok(Severity::Major),
@@ -215,9 +241,25 @@ fn run() -> Result<i32, String> {
             println!("{USAGE}");
             Ok(0)
         }
+        "--version" | "-V" | "version" => {
+            println!("almanac {}", env!("CARGO_PKG_VERSION"));
+            Ok(0)
+        }
+        "completions" => {
+            let shell = args
+                .get(1)
+                .map(String::as_str)
+                .ok_or("completions needs a shell: bash, zsh, fish, or powershell")?;
+            if args.len() > 2 {
+                return Err(format!("unexpected argument {}", args[2]));
+            }
+            println!("{}", completions::generate_completions(shell)?);
+            Ok(0)
+        }
         "generate" => {
             let flags = parse_flags(&args[1..])?;
             refuse_trust_flags(&flags)?;
+            refuse_format_flag(&flags)?;
             let site = PathBuf::from(flags.site.as_deref().unwrap_or("."));
             let domain = flags
                 .domain
@@ -245,7 +287,8 @@ fn run() -> Result<i32, String> {
             let site = PathBuf::from(flags.site.as_deref().unwrap_or("."));
             let target = target(&flags)?;
             let trust_keys = flags.trust_keys.as_deref().map(PathBuf::from);
-            site::check(
+            let output_format = output_format(&flags)?;
+            site::check_with_format(
                 &site,
                 target.as_ref(),
                 fail_at(&flags)?,
@@ -254,25 +297,29 @@ fn run() -> Result<i32, String> {
                 trust_keys.as_deref(),
                 flags.fetch_keys,
                 flags.fetch_attestations,
+                output_format,
             )
         }
         "validate" => {
             let flags = parse_flags(&args[1..])?;
             let trust_keys = flags.trust_keys.as_deref().map(PathBuf::from);
+            let output_format = output_format(&flags)?;
             match &flags.file {
-                Some(file) => site::validate_file(
+                Some(file) => site::validate_file_with_format(
                     &PathBuf::from(file),
                     trust_keys.as_deref(),
                     flags.fetch_keys,
                     flags.fetch_attestations,
+                    output_format,
                 ),
                 None => {
                     let site = PathBuf::from(flags.site.as_deref().unwrap_or("."));
-                    site::validate_site(
+                    site::validate_site_with_format(
                         &site,
                         trust_keys.as_deref(),
                         flags.fetch_keys,
                         flags.fetch_attestations,
+                        output_format,
                     )
                 }
             }
@@ -280,6 +327,7 @@ fn run() -> Result<i32, String> {
         "migrate" => {
             let flags = parse_flags(&args[1..])?;
             refuse_trust_flags(&flags)?;
+            refuse_format_flag(&flags)?;
             let site = PathBuf::from(flags.site.as_deref().unwrap_or("."));
             let target = target(&flags)?;
             let ci = PathBuf::from(
