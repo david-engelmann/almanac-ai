@@ -1,0 +1,17 @@
+{
+  "name": "almanac",
+  "owner": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "metadata": {
+    "description": "The almanac plugin, listed from the repository that builds it."
+  },
+  "plugins": [
+    {
+      "name": "almanac",
+      "source": "./",
+      "description": "Drift gate for agent discovery catalogs (ARD, MCP server cards, OpenAPI, A2A, and SKILL.md)."
+    }
+  ]
+}

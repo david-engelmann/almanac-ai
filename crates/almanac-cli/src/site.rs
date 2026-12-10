@@ -2006,6 +2006,28 @@ fn announced_bytes(
 /// still runs. An Err is a check that could not run, exit 2 at
 /// the caller.
 /// The check command with explicit output format.
+/// Current UTC date formatted as `YYYY-MM-DD`.
+pub fn today_utc_string() -> String {
+    today_utc()
+}
+
+/// Current UNIX timestamp in seconds.
+pub fn now_unix_seconds() -> i64 {
+    now_unix()
+}
+
+/// Read and parse a catalog file from disk.
+pub fn read_catalog_file(path: &Path) -> Result<Catalog, String> {
+    read_json(path)
+}
+
+/// Run an offline repo-mode drift check without probing or fetching remote surfaces.
+pub fn check_repo_offline(site: &Path, fail_at: Severity) -> Result<Report, String> {
+    let (_, report, _) = check_inner(site, None, fail_at, None, false, None, false, false, false)?;
+    Ok(report)
+}
+
+/// The check command with explicit output format.
 #[allow(clippy::too_many_arguments)]
 pub fn check_with_format(
     site: &Path,
@@ -2018,6 +2040,48 @@ pub fn check_with_format(
     fetch_attestations: bool,
     output_format: OutputFormat,
 ) -> Result<i32, String> {
+    let (mode, report, refused_step) = check_inner(
+        site,
+        target,
+        fail_at,
+        token,
+        fetch_remote,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        true,
+    )?;
+    if output_format == OutputFormat::Github {
+        format::write_github_step_summary(mode, &report);
+    }
+    println!("{}", format::format_report(mode, &report, output_format));
+    if mode == "declared-evidence-only" {
+        match refused_step {
+            Some(step) => eprintln!(
+                "declared evidence only, the presented credential was refused at {step} and the surface was not probed live"
+            ),
+            None => {
+                eprintln!(
+                    "declared evidence only, the surface is protected and was not probed live"
+                )
+            }
+        }
+    }
+    Ok(drift::exit_code(&report.findings, fail_at))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn check_inner(
+    site: &Path,
+    target: Option<&ProbeTarget>,
+    fail_at: Severity,
+    token: Option<&str>,
+    fetch_remote: bool,
+    trust_keys: Option<&Path>,
+    fetch_keys: bool,
+    fetch_attestations: bool,
+    resolve_catalog_target: bool,
+) -> Result<(&'static str, Report, Option<String>), String> {
     let ard_path = site.join(".well-known/ard.json");
     let legacy_path = site.join(".well-known/ai-catalog.json");
     let legacy_catalog: Option<Catalog> = if legacy_path.exists() {
@@ -2046,10 +2110,11 @@ pub fn check_with_format(
     let resolved;
     let target = match target {
         Some(target) => Some(target),
-        None => {
+        None if resolve_catalog_target => {
             resolved = resolve_target(site, &published);
             resolved.as_ref()
         }
+        None => None,
     };
     let snapshot = target.map(|target| run_probe(target, token));
     let card = match &snapshot {
@@ -2345,23 +2410,15 @@ pub fn check_with_format(
         },
     };
     let report = Report::new(findings, fail_at);
-    if output_format == OutputFormat::Github {
-        format::write_github_step_summary(mode, &report);
-    }
-    println!("{}", format::format_report(mode, &report, output_format));
-    if mode == "declared-evidence-only" {
-        match snapshot.as_ref().map(|snapshot| &snapshot.credential) {
-            Some(CredentialOutcome::Refused(step)) => eprintln!(
-                "declared evidence only, the presented credential was refused at {step} and the surface was not probed live"
-            ),
-            _ => {
-                eprintln!(
-                    "declared evidence only, the surface is protected and was not probed live"
-                )
-            }
+    let refused_step = if mode == "declared-evidence-only" {
+        match snapshot.as_ref().map(|s| &s.credential) {
+            Some(CredentialOutcome::Refused(step)) => Some(step.clone()),
+            _ => None,
         }
-    }
-    Ok(drift::exit_code(&report.findings, fail_at))
+    } else {
+        None
+    };
+    Ok((mode, report, refused_step))
 }
 
 /// The check command using the default JSON report format.

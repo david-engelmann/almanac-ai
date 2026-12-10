@@ -15,6 +15,7 @@
 
 mod completions;
 mod format;
+mod mcp;
 mod probe;
 mod probe_http;
 mod site;
@@ -44,6 +45,8 @@ Commands
                served with; without either, check stays offline
   migrate      Verify a legacy ai-catalog.json against the live
                surface and emit the dual path pair and the gate
+  mcp          Start the read-only local stdio MCP server
+  mcp-config   Print client MCP configuration (claude-code, codex, cursor, gemini)
   completions  Generate shell completion scripts (bash, zsh, fish, powershell)
 
 Options
@@ -254,6 +257,26 @@ fn run() -> Result<i32, String> {
                 return Err(format!("unexpected argument {}", args[2]));
             }
             println!("{}", completions::generate_completions(shell)?);
+            Ok(0)
+        }
+        "mcp" => {
+            if args.len() > 1 {
+                return Err(format!("unexpected argument {}", args[1]));
+            }
+            let stdin = std::io::stdin();
+            let stdout = std::io::stdout();
+            mcp::serve(stdin.lock(), stdout.lock())?;
+            Ok(0)
+        }
+        "mcp-config" => {
+            let client = args
+                .get(1)
+                .map(String::as_str)
+                .ok_or("mcp-config needs a client: claude-code, codex, cursor, or gemini")?;
+            if args.len() > 2 {
+                return Err(format!("unexpected argument {}", args[2]));
+            }
+            println!("{}", mcp::mcp_config(client)?);
             Ok(0)
         }
         "generate" => {

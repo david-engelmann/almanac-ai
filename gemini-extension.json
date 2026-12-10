@@ -1,0 +1,12 @@
+{
+  "name": "almanac",
+  "description": "Drift gate for agent discovery catalogs (ARD, MCP server cards, OpenAPI, A2A, and SKILL.md).",
+  "version": "0.1.0",
+  "mcpServers": {
+    "almanac": {
+      "command": "almanac",
+      "args": ["mcp"]
+    }
+  },
+  "contextFileName": "gemini-extension.md"
+}
