@@ -19,16 +19,23 @@ jobs:
         with:
           toolchain: "1.100.0"
           components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Test
+      - name: Test workspace
         run: cargo test --workspace --locked
       - name: Docs check
         env:
           RUSTDOCFLAGS: "-D warnings"
         run: cargo doc --workspace --locked --no-deps
+      - name: Check wasm32 library and playground tests
+        run: |
+          cargo check --locked -p almanac-core --target wasm32-unknown-unknown --lib
+          cargo test --locked --manifest-path playground/Cargo.toml
+      - name: Verify visual assets
+        run: python3 scripts/media/render_assets.py --check
       - name: Verify examples
         run: |
           for s in examples/drift-demo.sh examples/validate-demo.sh examples/migrate-demo.sh examples/skill-edit-gate.sh; do
@@ -45,3 +52,15 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa
         with:
           command: check advisories bans licenses sources
+
+  plugin-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: hashgraph-online/ai-plugin-scanner-action@73376037d699497132dc1587f82e8abcbd426369
+        with:
+          min_score: "100"
+          fail_on_severity: "medium"
+          pr_comment: "off"

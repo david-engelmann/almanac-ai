@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 350" width="1200" height="350" role="img" aria-label="almanac three-way drift gate pipeline">
+  <defs>
+    <linearGradient id="alm-hw-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="55%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <pattern id="alm-hw-grid-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#475569" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="342" rx="18" fill="url(#alm-hw-bg-light)" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="342" rx="18" fill="url(#alm-hw-grid-light)"/>
+  <text x="34" y="44" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="22" font-weight="700" fill="#0f172a">How Almanac Gates Agent Discovery Drift (P x B x L)</text>
+  <text x="34" y="68" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" fill="#475569">One pure core compares published catalog, baseline lockfile, and live or declared surface in 42 us.</text>
+  <rect x="32" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="1.4"/>
+  <rect x="46" y="112" width="182" height="30" rx="8" fill="#f0f9ff"/>
+  <text x="137" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#0369a1">1. PUBLISHED (P)</text>
+  <text x="137" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="600" fill="#1e293b">ard.json + ai-catalog</text>
+  <rect x="54" y="246" width="166" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="137" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="600" fill="#334155">Dual-path bytes</text>
+  <line x1="244" y1="201" x2="260" y2="201" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="262" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+  <rect x="276" y="112" width="182" height="30" rx="8" fill="#f0fdfa"/>
+  <text x="367" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#0f766e">2. BASELINE (B)</text>
+  <text x="367" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="600" fill="#1e293b">baseline.json lockfile</text>
+  <rect x="284" y="246" width="166" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="367" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="600" fill="#334155">Hashes + provenance</text>
+  <line x1="474" y1="201" x2="490" y2="201" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="492" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+  <rect x="506" y="112" width="182" height="30" rx="8" fill="#f5f3ff"/>
+  <text x="597" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#6d28d9">3. SURFACE (L)</text>
+  <text x="597" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="600" fill="#1e293b">Live MCP / Card / Repo</text>
+  <rect x="514" y="246" width="166" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="597" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="600" fill="#334155">HTTP, stdio, or card</text>
+  <line x1="704" y1="201" x2="720" y2="201" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="722" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#b45309" stroke-width="1.4"/>
+  <rect x="736" y="112" width="182" height="30" rx="8" fill="#fffbeb"/>
+  <text x="827" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#b45309">4. DRIFT ENGINE</text>
+  <text x="827" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="600" fill="#1e293b">60+ pure rules in Rust</text>
+  <rect x="744" y="246" width="166" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="827" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="600" fill="#334155">Sorted &amp; deterministic</text>
+  <line x1="934" y1="201" x2="950" y2="201" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+  <rect x="952" y="94" width="210" height="214" rx="14" fill="#ffffff" stroke="#15803d" stroke-width="1.4"/>
+  <rect x="966" y="112" width="182" height="30" rx="8" fill="#f0fdf4"/>
+  <text x="1057" y="131" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="700" fill="#15803d">5. CI GATE</text>
+  <text x="1057" y="178" text-anchor="middle" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="14" font-weight="600" fill="#1e293b">json | text | sarif | gh</text>
+  <rect x="974" y="246" width="166" height="34" rx="17" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1057" y="267" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="12" font-weight="600" fill="#334155">Exit 0 / 1 / 2</text>
+</svg>

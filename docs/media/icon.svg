@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 84" width="512" height="512" role="img" aria-label="almanac icon">
+  <defs>
+    <linearGradient id="alm-icon-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="80" height="80" rx="18" fill="url(#alm-icon-bg)" stroke="#38bdf8" stroke-width="2.4"/>
+  <circle cx="42" cy="42" r="22" fill="none" stroke="#38bdf8" stroke-width="2.6"/><circle cx="42" cy="42" r="11" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="4 3"/><line x1="42" y1="14" x2="42" y2="70" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><line x1="16" y1="42" x2="68" y2="42" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/><circle cx="42" cy="42" r="4" fill="#38bdf8"/>
+</svg>
