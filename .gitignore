@@ -1,3 +1,6 @@
 /target
 /build-retry-log.md
 /milestone-gate-log.md
+/playground/target
+/playground/pkg
+/book/book

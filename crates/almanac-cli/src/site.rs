@@ -29,6 +29,7 @@ use almanac_core::openapi::{OpenApiView, reduce_openapi};
 use almanac_core::snapshot::{AuthSurface, CredentialOutcome, SurfaceSnapshot, ToolSurface};
 use serde::Serialize;
 
+use crate::format::{self, OutputFormat};
 use crate::probe;
 use crate::probe_http;
 
@@ -1976,16 +1977,6 @@ fn read_card_view(site: &Path, published: &Catalog) -> Option<CardView> {
     })
 }
 
-/// The printed check report. The core report's fields plus the
-/// run's mode, serialized as one struct so the shape lives in
-/// exactly one place.
-#[derive(Serialize)]
-struct PrintedReport<'a> {
-    mode: &'a str,
-    #[serde(flatten)]
-    report: &'a Report,
-}
-
 /// The bytes of a document or card a baseline record
 /// announces: the site file when its URL maps into the
 /// site, the fetched bytes when it does not map and this
@@ -2014,8 +2005,31 @@ fn announced_bytes(
 /// catalog, the run is repo mode and every offline comparison
 /// still runs. An Err is a check that could not run, exit 2 at
 /// the caller.
+/// The check command with explicit output format.
+/// Current UTC date formatted as `YYYY-MM-DD`.
+pub fn today_utc_string() -> String {
+    today_utc()
+}
+
+/// Current UNIX timestamp in seconds.
+pub fn now_unix_seconds() -> i64 {
+    now_unix()
+}
+
+/// Read and parse a catalog file from disk.
+pub fn read_catalog_file(path: &Path) -> Result<Catalog, String> {
+    read_json(path)
+}
+
+/// Run an offline repo-mode drift check without probing or fetching remote surfaces.
+pub fn check_repo_offline(site: &Path, fail_at: Severity) -> Result<Report, String> {
+    let (_, report, _) = check_inner(site, None, fail_at, None, false, None, false, false, false)?;
+    Ok(report)
+}
+
+/// The check command with explicit output format.
 #[allow(clippy::too_many_arguments)]
-pub fn check(
+pub fn check_with_format(
     site: &Path,
     target: Option<&ProbeTarget>,
     fail_at: Severity,
@@ -2024,7 +2038,50 @@ pub fn check(
     trust_keys: Option<&Path>,
     fetch_keys: bool,
     fetch_attestations: bool,
+    output_format: OutputFormat,
 ) -> Result<i32, String> {
+    let (mode, report, refused_step) = check_inner(
+        site,
+        target,
+        fail_at,
+        token,
+        fetch_remote,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        true,
+    )?;
+    if output_format == OutputFormat::Github {
+        format::write_github_step_summary(mode, &report);
+    }
+    println!("{}", format::format_report(mode, &report, output_format));
+    if mode == "declared-evidence-only" {
+        match refused_step {
+            Some(step) => eprintln!(
+                "declared evidence only, the presented credential was refused at {step} and the surface was not probed live"
+            ),
+            None => {
+                eprintln!(
+                    "declared evidence only, the surface is protected and was not probed live"
+                )
+            }
+        }
+    }
+    Ok(drift::exit_code(&report.findings, fail_at))
+}
+
+#[allow(clippy::too_many_arguments)]
+fn check_inner(
+    site: &Path,
+    target: Option<&ProbeTarget>,
+    fail_at: Severity,
+    token: Option<&str>,
+    fetch_remote: bool,
+    trust_keys: Option<&Path>,
+    fetch_keys: bool,
+    fetch_attestations: bool,
+    resolve_catalog_target: bool,
+) -> Result<(&'static str, Report, Option<String>), String> {
     let ard_path = site.join(".well-known/ard.json");
     let legacy_path = site.join(".well-known/ai-catalog.json");
     let legacy_catalog: Option<Catalog> = if legacy_path.exists() {
@@ -2053,10 +2110,11 @@ pub fn check(
     let resolved;
     let target = match target {
         Some(target) => Some(target),
-        None => {
+        None if resolve_catalog_target => {
             resolved = resolve_target(site, &published);
             resolved.as_ref()
         }
+        None => None,
     };
     let snapshot = target.map(|target| run_probe(target, token));
     let card = match &snapshot {
@@ -2352,38 +2410,49 @@ pub fn check(
         },
     };
     let report = Report::new(findings, fail_at);
-    let printed = PrintedReport {
-        mode,
-        report: &report,
-    };
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&printed).expect("the report always serializes")
-    );
-    if mode == "declared-evidence-only" {
-        match snapshot.as_ref().map(|snapshot| &snapshot.credential) {
-            Some(CredentialOutcome::Refused(step)) => eprintln!(
-                "declared evidence only, the presented credential was refused at {step} and the surface was not probed live"
-            ),
-            _ => {
-                eprintln!(
-                    "declared evidence only, the surface is protected and was not probed live"
-                )
-            }
+    let refused_step = if mode == "declared-evidence-only" {
+        match snapshot.as_ref().map(|s| &s.credential) {
+            Some(CredentialOutcome::Refused(step)) => Some(step.clone()),
+            _ => None,
         }
-    }
-    Ok(drift::exit_code(&report.findings, fail_at))
+    } else {
+        None
+    };
+    Ok((mode, report, refused_step))
 }
 
-/// The validate command over a site, reading the catalog pair.
-/// Exit 1 when any finding is major or above, 0 when the
-/// catalog is sound or only warns. An Err is a catalog that
-/// could not be read, exit 2 at the caller.
-pub fn validate_site(
+/// The check command using the default JSON report format.
+#[allow(dead_code, clippy::too_many_arguments)]
+pub fn check(
+    site: &Path,
+    target: Option<&ProbeTarget>,
+    fail_at: Severity,
+    token: Option<&str>,
+    fetch_remote: bool,
+    trust_keys: Option<&Path>,
+    fetch_keys: bool,
+    fetch_attestations: bool,
+) -> Result<i32, String> {
+    check_with_format(
+        site,
+        target,
+        fail_at,
+        token,
+        fetch_remote,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        OutputFormat::Json,
+    )
+}
+
+/// The validate command over a site with explicit output format.
+pub fn validate_site_with_format(
     site: &Path,
     trust_keys: Option<&Path>,
     fetch_keys: bool,
     fetch_attestations: bool,
+    output_format: OutputFormat,
 ) -> Result<i32, String> {
     let published: Catalog = read_json(&site.join(".well-known/ard.json"))?;
     let legacy_path = site.join(".well-known/ai-catalog.json");
@@ -2398,18 +2467,64 @@ pub fn validate_site(
         trust_keys,
         fetch_keys,
         fetch_attestations,
+        output_format,
+    )
+}
+
+/// The validate command over a site, reading the catalog pair.
+/// Exit 1 when any finding is major or above, 0 when the
+/// catalog is sound or only warns. An Err is a catalog that
+/// could not be read, exit 2 at the caller.
+#[allow(dead_code)]
+pub fn validate_site(
+    site: &Path,
+    trust_keys: Option<&Path>,
+    fetch_keys: bool,
+    fetch_attestations: bool,
+) -> Result<i32, String> {
+    validate_site_with_format(
+        site,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        OutputFormat::Json,
+    )
+}
+
+/// The validate command over one catalog file with explicit output format.
+pub fn validate_file_with_format(
+    path: &Path,
+    trust_keys: Option<&Path>,
+    fetch_keys: bool,
+    fetch_attestations: bool,
+    output_format: OutputFormat,
+) -> Result<i32, String> {
+    let published: Catalog = read_json(path)?;
+    report_validation(
+        &published,
+        None,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        output_format,
     )
 }
 
 /// The validate command over one catalog file.
+#[allow(dead_code)]
 pub fn validate_file(
     path: &Path,
     trust_keys: Option<&Path>,
     fetch_keys: bool,
     fetch_attestations: bool,
 ) -> Result<i32, String> {
-    let published: Catalog = read_json(path)?;
-    report_validation(&published, None, trust_keys, fetch_keys, fetch_attestations)
+    validate_file_with_format(
+        path,
+        trust_keys,
+        fetch_keys,
+        fetch_attestations,
+        OutputFormat::Json,
+    )
 }
 
 /// The DID document URL a did:web identity resolves at:
@@ -3407,6 +3522,7 @@ fn report_validation(
     trust_keys: Option<&Path>,
     fetch_keys: bool,
     fetch_attestations: bool,
+    output_format: OutputFormat,
 ) -> Result<i32, String> {
     let now_unix = now_unix();
     let keys = validation_keys(published, trust_keys, fetch_keys)?;
@@ -3430,13 +3546,12 @@ fn report_validation(
         pins_held,
     );
     let report = Report::new(findings, Severity::Major);
-    let printed = PrintedReport {
-        mode: "validate",
-        report: &report,
-    };
+    if output_format == OutputFormat::Github {
+        format::write_github_step_summary("validate", &report);
+    }
     println!(
         "{}",
-        serde_json::to_string_pretty(&printed).expect("the report always serializes")
+        format::format_report("validate", &report, output_format)
     );
     Ok(drift::exit_code(&report.findings, Severity::Major))
 }

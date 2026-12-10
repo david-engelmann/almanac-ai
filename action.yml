@@ -13,20 +13,103 @@ inputs:
     description: The live target URL to check against. When omitted, the check resolves the target from the catalog itself.
     required: false
   version:
-    description: The almanac-cli version to install from crates.io. Pinned by default so the gate itself never drifts under its users. Set it explicitly to move.
+    description: The almanac-cli version to install. Pinned by default so the gate itself never drifts under its users. Set it explicitly to move.
     required: true
     default: "0.1.0"
+  format:
+    description: Output format for the check report (json, text, sarif, or github).
+    required: false
+    default: "github"
+  fetch-remote:
+    description: Set to true to fetch remote artifacts, OpenAPI specs, agent cards, and served catalogs even in offline mode.
+    required: false
+    default: "false"
+  token-env:
+    description: Environment variable name holding a publisher bearer token for protected MCP surfaces.
+    required: false
+    default: "ALMANAC_TOKEN"
+  sarif-file:
+    description: Optional file path to write SARIF 2.1.0 output when format is sarif.
+    required: false
+    default: ""
 runs:
   using: composite
   steps:
     - name: Install almanac
       shell: bash
-      run: cargo install almanac-cli --locked --version "${{ inputs.version }}"
+      run: |
+        set -euo pipefail
+        ver="${{ inputs.version }}"
+        tag="v${ver#v}"
+        bin_dir="${CARGO_HOME:-${HOME}/.cargo}/bin"
+        mkdir -p "${bin_dir}"
+
+        install_prebuilt() {
+          local os_name arch_name target ext archive base_url tmpdir expected actual
+          os_name="$(uname -s)"
+          arch_name="$(uname -m)"
+          case "${os_name}:${arch_name}" in
+            Linux:x86_64) target="x86_64-unknown-linux-gnu"; ext="tar.gz" ;;
+            Linux:aarch64|Linux:arm64) target="aarch64-unknown-linux-gnu"; ext="tar.gz" ;;
+            Darwin:arm64|Darwin:aarch64) target="aarch64-apple-darwin"; ext="tar.gz" ;;
+            Darwin:x86_64) target="x86_64-apple-darwin"; ext="tar.gz" ;;
+            MINGW*:x86_64|MSYS*:x86_64|CYGWIN*:x86_64) target="x86_64-pc-windows-msvc"; ext="zip" ;;
+            *) return 1 ;;
+          esac
+          archive="almanac-${tag}-${target}.${ext}"
+          base_url="https://github.com/david-engelmann/almanac-ai/releases/download/${tag}"
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "${tmpdir}"' RETURN
+          curl -fsSL -o "${tmpdir}/${archive}" "${base_url}/${archive}" || return 1
+          curl -fsSL -o "${tmpdir}/SHA256SUMS.txt" "${base_url}/SHA256SUMS.txt" || return 1
+          expected="$(awk -v file="${archive}" '{ sub(/\r$/, ""); if ($2 == file || $2 == ("*" file)) { print $1; exit } }' "${tmpdir}/SHA256SUMS.txt")"
+          [ "${#expected}" -eq 64 ] || return 1
+          if command -v sha256sum >/dev/null 2>&1; then
+            actual="$(sha256sum "${tmpdir}/${archive}" | awk '{print $1}')"
+          else
+            actual="$(shasum -a 256 "${tmpdir}/${archive}" | awk '{print $1}')"
+          fi
+          [ "${actual}" = "${expected}" ] || return 1
+          if [ "${ext}" = "zip" ]; then
+            unzip -q "${tmpdir}/${archive}" -d "${tmpdir}/extract"
+            cp "${tmpdir}/extract/almanac.exe" "${bin_dir}/almanac.exe"
+            chmod +x "${bin_dir}/almanac.exe"
+          else
+            tar -xzf "${tmpdir}/${archive}" -C "${tmpdir}"
+            if [ -f "${tmpdir}/almanac" ]; then
+              cp "${tmpdir}/almanac" "${bin_dir}/almanac"
+            elif [ -f "${tmpdir}/almanac-${tag}-${target}/almanac" ]; then
+              cp "${tmpdir}/almanac-${tag}-${target}/almanac" "${bin_dir}/almanac"
+            else
+              return 1
+            fi
+            chmod 0755 "${bin_dir}/almanac"
+          fi
+        }
+
+        if ! install_prebuilt; then
+          cargo install almanac-cli --locked --version "${{ inputs.version }}"
+        fi
     - name: Check the catalog for drift
       shell: bash
       run: |
-        args=(check --site "${{ inputs.site }}" --fail-at "${{ inputs.fail-at }}")
+        args=(check --site "${{ inputs.site }}" --fail-at "${{ inputs.fail-at }}" --format "${{ inputs.format }}")
         if [ -n "${{ inputs.target }}" ]; then
           args+=(--url "${{ inputs.target }}")
         fi
-        "${CARGO_HOME:-${HOME}/.cargo}/bin/almanac" "${args[@]}"
+        if [ "${{ inputs.fetch-remote }}" = "true" ]; then
+          args+=(--fetch-remote)
+        fi
+        if [ -n "${{ inputs.token-env }}" ] && [ "${{ inputs.token-env }}" != "ALMANAC_TOKEN" ]; then
+          args+=(--token-env "${{ inputs.token-env }}")
+        fi
+        bin="${CARGO_HOME:-${HOME}/.cargo}/bin/almanac"
+        if [ -n "${{ inputs.sarif-file }}" ]; then
+          mkdir -p "$(dirname "${{ inputs.sarif-file }}")"
+          set +e
+          "${bin}" "${args[@]}" > "${{ inputs.sarif-file }}"
+          status=$?
+          set -e
+          exit "${status}"
+        fi
+        "${bin}" "${args[@]}"

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="almanac v0.1.0 social preview">
+  <defs>
+    <linearGradient id="alm-sc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="60%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <pattern id="alm-sc-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="1280" height="640" fill="url(#alm-sc-bg)"/>
+  <rect x="0" y="0" width="1280" height="640" fill="url(#alm-sc-grid)"/>
+  <text x="56" y="64" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="17" font-weight="600" fill="#94a3b8">github.com/david-engelmann/almanac-ai</text>
+  <rect x="1126" y="40" width="98" height="34" rx="17" fill="#0d2538" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="1175" y="62" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="16" font-weight="700" fill="#7dd3fc">v0.1.0</text>
+  <rect x="56" y="160" width="84" height="84" rx="20" fill="#0d2538" stroke="#38bdf8" stroke-width="2.4"/>
+  <circle cx="98" cy="202" r="22" fill="none" stroke="#38bdf8" stroke-width="2.6"/><circle cx="98" cy="202" r="11" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="4 3"/><line x1="98" y1="174" x2="98" y2="230" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><line x1="72" y1="202" x2="124" y2="202" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/><circle cx="98" cy="202" r="4" fill="#38bdf8"/>
+  <text x="162" y="224" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="68" font-weight="800" fill="#f8fafc" letter-spacing="-2">almanac</text>
+  <text x="56" y="294" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="28" font-weight="700" fill="#e2e8f0">Drift gate for agent discovery catalogs</text>
+  <text x="56" y="336" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="18.5" fill="#94a3b8">Keep ard.json, ai-catalog.json, baseline.json, and live MCP, OpenAPI, and skill surfaces aligned.</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "name": "almanac",
+  "displayName": "almanac",
+  "version": "0.1.0",
+  "description": "Drift gate for agent discovery catalogs (ARD, MCP server cards, OpenAPI, A2A, and SKILL.md), with dual-path coherence, ES256 trust manifest verification, and offline repo checks.",
+  "author": {
+    "name": "david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/almanac-ai/",
+  "repository": "https://github.com/david-engelmann/almanac-ai",
+  "license": "MIT OR Apache-2.0",
+  "logo": "./docs/media/icon.png",
+  "keywords": ["ard", "agent-discovery", "mcp", "drift", "ci"],
+  "category": "developer-tools",
+  "skills": "./skills/",
+  "mcpServers": {
+    "almanac": {
+      "command": "almanac",
+      "args": ["mcp"]
+    }
+  }
+}

@@ -4890,7 +4890,7 @@ fn the_release_workflow_carries_its_contract() {
             "the gate runs {command}"
         );
     }
-    // The matrix is exactly the three named targets.
+    // The matrix covers the five supported release targets.
     let include = jobs
         .get("build")
         .and_then(|b| b.get("strategy"))
@@ -4898,11 +4898,13 @@ fn the_release_workflow_carries_its_contract() {
         .and_then(|m| m.get("include"))
         .and_then(|i| i.as_sequence())
         .expect("matrix include declared");
-    assert_eq!(include.len(), 3, "the matrix is three targets");
+    assert_eq!(include.len(), 5, "the matrix is five targets");
     for target in [
         "x86_64-unknown-linux-gnu",
-        "x86_64-pc-windows-msvc",
+        "aarch64-unknown-linux-gnu",
         "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+        "x86_64-pc-windows-msvc",
     ] {
         assert!(
             include
@@ -4975,7 +4977,8 @@ fn the_release_workflow_carries_its_contract() {
         );
     }
     assert!(
-        text.contains("almanac-${{ github.ref_name }}-${{ matrix.target }}"),
+        text.contains("almanac-${tag}-${{ matrix.target }}")
+            || text.contains("almanac-${{ github.ref_name }}-${{ matrix.target }}"),
         "packages are named with the tag and the target"
     );
     assert!(

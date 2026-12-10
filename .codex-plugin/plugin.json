@@ -1,0 +1,39 @@
+{
+  "name": "almanac",
+  "version": "0.1.0",
+  "description": "Drift gate for agent discovery catalogs (ARD, MCP server cards, OpenAPI, A2A, and SKILL.md), with dual-path coherence, ES256 trust manifest verification, and offline repo checks.",
+  "author": {
+    "name": "david-engelmann",
+    "url": "https://github.com/david-engelmann"
+  },
+  "homepage": "https://david-engelmann.github.io/almanac-ai/",
+  "repository": "https://github.com/david-engelmann/almanac-ai",
+  "license": "MIT OR Apache-2.0",
+  "keywords": ["ard", "agent-discovery", "mcp", "drift", "ci"],
+  "skills": "./skills/",
+  "mcpServers": {
+    "almanac": {
+      "command": "almanac",
+      "args": ["mcp"]
+    }
+  },
+  "interface": {
+    "displayName": "almanac",
+    "shortDescription": "Drift gate for ARD catalogs, MCP server cards, OpenAPI, A2A, and skills",
+    "longDescription": "Drift gate for agent discovery catalogs (ARD, MCP server cards, OpenAPI, A2A, and SKILL.md), with dual-path coherence, ES256 trust manifest verification, and offline repo checks.",
+    "developerName": "david-engelmann",
+    "category": "Developer Tools",
+    "capabilities": ["Read"],
+    "websiteURL": "https://david-engelmann.github.io/almanac-ai/",
+    "privacyPolicyURL": "https://github.com/david-engelmann/almanac-ai/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/david-engelmann/almanac-ai/blob/main/LICENSE-MIT",
+    "defaultPrompt": [
+      "Validate this repository's ARD discovery catalog and dual-path coherence",
+      "Check whether the site baseline and published catalog have drifted",
+      "Diff /.well-known/ard.json against /.well-known/ai-catalog.json"
+    ],
+    "composerIcon": "./docs/media/icon.png",
+    "logo": "./docs/media/icon.png",
+    "screenshots": ["./docs/assets/social-card.png"]
+  }
+}

@@ -5,18 +5,17 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 description = "Core library for almanac, the drift gate for agent discovery catalogs. Catalog model, generation rules, baseline format and drift logic, free of network and filesystem code."
+homepage = "https://david-engelmann.github.io/almanac-ai/"
+documentation = "https://docs.rs/almanac-core"
 repository = "https://github.com/david-engelmann/almanac-ai"
 readme = "../../README.md"
 keywords = ["ard", "agent-discovery", "mcp", "drift", "ci"]
+categories = ["development-tools", "web-programming"]
 
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true }
 sha2 = "0.10"
-# ES256 verification for trust manifest signatures.
-# ring is already in the tree through rustls; naming
-# it here adds no new dependency family.
-ring = "0.17"
 # The provably shortest float digits RFC 8785's
 # number serialization needs. Rust's own float
 # formatting can run one digit long on exactly the
@@ -24,3 +23,14 @@ ring = "0.17"
 # algorithm ECMAScript implementations use, and it
 # is already in the tree through serde_json.
 ryu = "1.0"
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+# ES256 verification for trust manifest signatures on native targets.
+# ring is already in the tree through rustls; naming it here adds
+# no new dependency family.
+ring = "0.17"
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+# Pure-Rust ES256 verification for wasm32-unknown-unknown targets
+# where ring's C/assembly symbols are unavailable.
+p256 = { version = "0.14", default-features = false, features = ["ecdsa"] }

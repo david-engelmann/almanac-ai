@@ -5,10 +5,20 @@ edition.workspace = true
 license.workspace = true
 rust-version.workspace = true
 description = "Command line interface for almanac, the drift gate for agent discovery catalogs."
+homepage = "https://david-engelmann.github.io/almanac-ai/"
+documentation = "https://docs.rs/almanac-cli"
 repository = "https://github.com/david-engelmann/almanac-ai"
 readme = "../../README.md"
 keywords = ["ard", "agent-discovery", "mcp", "drift", "ci"]
-categories = ["command-line-utilities"]
+categories = ["command-line-utilities", "development-tools"]
+
+[package.metadata.binstall]
+pkg-url = "{ repo }/releases/download/v{ version }/almanac-v{ version }-{ target }.{ archive-format }"
+pkg-fmt = "tgz"
+bin-dir = "almanac-v{ version }-{ target }/{ bin }{ binary-ext }"
+
+[package.metadata.binstall.overrides.x86_64-pc-windows-msvc]
+pkg-fmt = "zip"
 
 [[bin]]
 name = "almanac"

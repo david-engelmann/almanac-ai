@@ -296,11 +296,30 @@ pub fn verify_detached_jws(
         );
     }
     let input = format!("{}.{}", segments[0], b64url_encode(canonical));
-    let public = ring::signature::UnparsedPublicKey::new(
-        &ring::signature::ECDSA_P256_SHA256_FIXED,
-        &key.point,
-    );
-    match public.verify(input.as_bytes(), &signature_bytes) {
+    verify_es256_p256(&key.point, input.as_bytes(), &signature_bytes)
+}
+
+#[cfg(not(target_arch = "wasm32"))]
+fn verify_es256_p256(point: &[u8], message: &[u8], signature_bytes: &[u8]) -> SignatureVerdict {
+    let public =
+        ring::signature::UnparsedPublicKey::new(&ring::signature::ECDSA_P256_SHA256_FIXED, point);
+    match public.verify(message, signature_bytes) {
+        Ok(()) => SignatureVerdict::Valid,
+        Err(_) => SignatureVerdict::Invalid("the signature does not verify".into()),
+    }
+}
+
+#[cfg(target_arch = "wasm32")]
+fn verify_es256_p256(point: &[u8], message: &[u8], signature_bytes: &[u8]) -> SignatureVerdict {
+    use p256::ecdsa::{Signature, VerifyingKey, signature::Verifier};
+
+    let Ok(verifying_key) = VerifyingKey::from_sec1_bytes(point) else {
+        return SignatureVerdict::Invalid("the key is not a valid P-256 point".into());
+    };
+    let Ok(signature) = Signature::from_slice(signature_bytes) else {
+        return SignatureVerdict::Invalid("the signature does not verify".into());
+    };
+    match verifying_key.verify(message, &signature) {
         Ok(()) => SignatureVerdict::Valid,
         Err(_) => SignatureVerdict::Invalid("the signature does not verify".into()),
     }

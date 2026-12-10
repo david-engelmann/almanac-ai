@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-label="almanac v0.1.0 overview hero">
+  <defs>
+    <linearGradient id="alm-hero-bg-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101b"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1120"/>
+    </linearGradient>
+    <linearGradient id="alm-hero-acc-dark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <pattern id="alm-hero-grid-dark" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#94a3b8" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+  <rect x="4" y="4" width="1192" height="352" rx="20" fill="url(#alm-hero-bg-dark)" stroke="#243247" stroke-width="1.5"/>
+  <rect x="4" y="4" width="1192" height="352" rx="20" fill="url(#alm-hero-grid-dark)"/>
+  <path d="M 28 4.75 L 1172 4.75" stroke="url(#alm-hero-acc-dark)" stroke-width="3" stroke-linecap="round"/>
+
+  <rect x="42" y="44" width="84" height="84" rx="20" fill="#0d2538" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="84" cy="86" r="22" fill="none" stroke="#38bdf8" stroke-width="2.6"/><circle cx="84" cy="86" r="11" fill="none" stroke="#818cf8" stroke-width="2.2" stroke-dasharray="4 3"/><line x1="84" y1="58" x2="84" y2="114" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/><line x1="58" y1="86" x2="110" y2="86" stroke="#818cf8" stroke-width="2" stroke-linecap="round"/><circle cx="84" cy="86" r="4" fill="#38bdf8"/>
+
+  <text x="148" y="84" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="46" font-weight="800" fill="#f8fafc" letter-spacing="-1.2">almanac</text>
+  <rect x="348" y="54" width="78" height="28" rx="14" fill="#0d2538" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="387" y="72" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13.5" font-weight="700" fill="#7dd3fc">v0.1.0</text>
+
+  <text x="148" y="118" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="19" font-weight="600" fill="#e2e8f0">Drift gate for agent discovery catalogs (ARD, MCP, OpenAPI, A2A, skills).</text>
+  <text x="42" y="164" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="15.5" fill="#94a3b8">Keep /.well-known/ard.json, /.well-known/ai-catalog.json, baseline.json, and live endpoints in lockstep.</text>
+
+  <rect x="42" y="196" width="352" height="122" rx="14" fill="#151f32" stroke="#86efac" stroke-width="1.4"/>
+  <rect x="58" y="212" width="126" height="24" rx="7" fill="#0c291a"/>
+  <text x="121" y="228" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#86efac">PASS  EXIT 0</text>
+  <text x="58" y="260" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e2e8f0">almanac check --site .</text>
+  <text x="58" y="284" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#94a3b8">Catalog, baseline, and server agree</text>
+  <text x="58" y="304" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#86efac">42 us deterministic 3-way check</text>
+
+  <rect x="424" y="196" width="352" height="122" rx="14" fill="#151f32" stroke="#fca5a5" stroke-width="1.4"/>
+  <rect x="440" y="212" width="150" height="24" rx="7" fill="#311217"/>
+  <text x="515" y="228" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#fca5a5">CRITICAL  EXIT 1</text>
+  <text x="440" y="260" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e2e8f0">tool renamed in source</text>
+  <text x="440" y="284" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#94a3b8">announced-tool-missing + unannounced</text>
+  <text x="440" y="304" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#fca5a5">60+ named drift &amp; trust findings</text>
+
+  <rect x="806" y="196" width="352" height="122" rx="14" fill="#151f32" stroke="#38bdf8" stroke-width="1.4"/>
+  <rect x="822" y="212" width="154" height="24" rx="7" fill="#0d2538"/>
+  <text x="899" y="228" text-anchor="middle" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" font-weight="700" fill="#7dd3fc">MIGRATE &amp; VERIFY</text>
+  <text x="822" y="260" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="13" font-weight="700" fill="#e2e8f0">cargo install almanac-cli</text>
+  <text x="822" y="284" font-family='ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif' font-size="13" fill="#94a3b8">Dual-path, ES256 JWS, WASM Drift Lab</text>
+  <text x="822" y="304" font-family='ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace' font-size="11.5" fill="#7dd3fc">Composite Action + SARIF + MCP</text>
+</svg>

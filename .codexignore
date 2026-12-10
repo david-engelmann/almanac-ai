@@ -1,0 +1,6 @@
+# Paths a Codex scanner or packager skips.
+target/
+playground/pkg/
+playground/target/
+playground/web/pkg/
+book/book/
