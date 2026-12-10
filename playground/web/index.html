@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>almanac Drift Lab (Zero-Server WASM)</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #d0d7de;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --pass: #15803d;
+      --pass-bg: rgba(21, 128, 61, 0.13);
+      --crit: #b91c1c;
+      --crit-bg: rgba(185, 28, 28, 0.13);
+      --major: #c2410c;
+      --major-bg: rgba(194, 65, 12, 0.13);
+      --minor: #b45309;
+      --minor-bg: rgba(180, 83, 9, 0.13);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-theme="auto"] {
+        --bg: #0b101b;
+        --surface: #121a2b;
+        --surface-2: #182236;
+        --border: #25334a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-soft: rgba(56, 189, 248, 0.14);
+        --pass: #4ade80;
+        --pass-bg: rgba(74, 222, 128, 0.14);
+        --crit: #f87171;
+        --crit-bg: rgba(248, 113, 113, 0.15);
+        --major: #fb923c;
+        --major-bg: rgba(251, 146, 60, 0.15);
+        --minor: #fbbf24;
+        --minor-bg: rgba(251, 191, 36, 0.15);
+      }
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0b101b;
+      --surface: #121a2b;
+      --surface-2: #182236;
+      --border: #25334a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --pass: #4ade80;
+      --pass-bg: rgba(74, 222, 128, 0.14);
+      --crit: #f87171;
+      --crit-bg: rgba(248, 113, 113, 0.15);
+      --major: #fb923c;
+      --major-bg: rgba(251, 146, 60, 0.15);
+      --minor: #fbbf24;
+      --minor-bg: rgba(251, 191, 36, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      font-weight: 800;
+      font-family: var(--mono);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .pill.ready {
+      color: var(--pass);
+      background: var(--pass-bg);
+      border-color: var(--pass);
+    }
+
+    a.btn-link, button {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    button:hover, a.btn-link:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 18px 24px 36px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preset-desc {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .editor-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .pane label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 210px;
+      resize: vertical;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    textarea.tall {
+      min-height: 320px;
+    }
+
+    textarea:focus, select:focus, input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    select, input[type="text"] {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .verdict-banner.pass { background: var(--pass-bg); border-color: var(--pass); }
+    .verdict-banner.fail { background: var(--crit-bg); border-color: var(--crit); }
+    .verdict-banner.err { background: var(--major-bg); border-color: var(--major); }
+
+    .exit-badge {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .counts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .count-box {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      text-align: center;
+    }
+
+    .count-box .num {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .count-box .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .c-crit { color: var(--crit); }
+    .c-major { color: var(--major); }
+    .c-minor { color: var(--minor); }
+
+    .findings-list {
+      display: grid;
+      gap: 8px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    .finding {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .finding-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .sev-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .sev-CRITICAL { background: var(--crit-bg); color: var(--crit); }
+    .sev-MAJOR { background: var(--major-bg); color: var(--major); }
+    .sev-MINOR { background: var(--minor-bg); color: var(--minor); }
+
+    .kind-name {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .entry-urn {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .detail {
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      overflow-x: auto;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">A</div>
+      <div>
+        <h1>almanac Drift Lab</h1>
+        <div class="subtitle">Zero-server WebAssembly ARD validator, 3-way drift gate, and RFC 8785 JCS inspector</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <span id="wasm-status" class="pill">Loading WASM core...</span>
+      <button id="theme-toggle" type="button">Theme: Auto</button>
+      <a class="btn-link" href="../">Handbook</a>
+      <a class="btn-link" href="https://github.com/david-engelmann/almanac-ai">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="controls-bar">
+        <div class="tabs">
+          <button id="tab-drift" class="active" type="button">3-Way Drift Lab (P x B x L)</button>
+          <button id="tab-validate" type="button">Catalog Validator</button>
+          <button id="tab-jcs" type="button">RFC 8785 JCS + SHA-256</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <label for="fail-at" style="font-size:12px; font-weight:700; color:var(--muted);">--fail-at</label>
+          <select id="fail-at">
+            <option value="major" selected>major (default)</option>
+            <option value="critical">critical</option>
+            <option value="minor">minor</option>
+          </select>
+          <label for="today-input" style="font-size:12px; font-weight:700; color:var(--muted);">date</label>
+          <input id="today-input" type="text" value="2026-12-09" style="width:110px;">
+        </div>
+      </div>
+
+      <div class="presets" id="preset-buttons"></div>
+      <div class="preset-desc" id="preset-summary">Select a scenario or edit any JSON surface below. Everything evaluates locally inside browser memory.</div>
+    </section>
+
+    <section id="view-drift" class="workspace">
+      <div class="card editor-grid">
+        <div class="pane">
+          <label for="ed-ard"><span>Published Catalog (P) -- /.well-known/ard.json</span><span>Catalog JSON</span></label>
+          <textarea id="ed-ard" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="ed-legacy"><span>Legacy Catalog -- /.well-known/ai-catalog.json</span><span>Optional JSON</span></label>
+          <textarea id="ed-legacy" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="ed-baseline"><span>Repo Baseline (B) -- baseline.json</span><span>Lockfile JSON</span></label>
+          <textarea id="ed-baseline" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="ed-live"><span>Live Surface Snapshot (L)</span><span>MCP / Auth JSON</span></label>
+          <textarea id="ed-live" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="ed-jwks"><span>Trust Keys (JWKS / JWK)</span><span>Optional P-256 JWK</span></label>
+          <textarea id="ed-jwks" style="min-height:96px;" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="ed-overrides"><span>Lab Overrides (Skill hashes, artifact digests, card view)</span><span>JSON</span></label>
+          <textarea id="ed-overrides" style="min-height:96px;" spellcheck="false"></textarea>
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="drift-banner" class="verdict-banner pass">
+          <div>
+            <strong id="drift-title">PASS</strong>
+            <div id="drift-mode" class="subtitle">mode: live</div>
+          </div>
+          <span id="drift-exit" class="exit-badge">exit 0</span>
+        </div>
+
+        <div class="counts">
+          <div class="count-box"><div id="cnt-crit" class="num c-crit">0</div><div class="lbl">CRITICAL</div></div>
+          <div class="count-box"><div id="cnt-major" class="num c-major">0</div><div class="lbl">MAJOR</div></div>
+          <div class="count-box"><div id="cnt-minor" class="num c-minor">0</div><div class="lbl">MINOR</div></div>
+        </div>
+
+        <div id="drift-findings" class="findings-list"></div>
+
+        <div style="margin-top:16px;">
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">ADD THIS GATE TO CI</div>
+          <pre id="ci-snippet">- uses: david-engelmann/almanac-ai@v0.1.0
+  with:
+    site: .
+    fail-at: major</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-validate" class="workspace hidden">
+      <div class="card editor-grid">
+        <div class="pane">
+          <label for="val-ard"><span>Catalog JSON -- /.well-known/ard.json</span><span>Required</span></label>
+          <textarea id="val-ard" class="tall" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="val-legacy"><span>Legacy Twin -- /.well-known/ai-catalog.json</span><span>Optional</span></label>
+          <textarea id="val-legacy" spellcheck="false"></textarea>
+        </div>
+        <div class="pane">
+          <label for="val-jwks"><span>Verification Keys (JWKS / JWK)</span><span>Optional ES256</span></label>
+          <textarea id="val-jwks" style="min-height:110px;" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div id="val-banner" class="verdict-banner pass">
+          <div>
+            <strong id="val-title">PASS</strong>
+            <div class="subtitle">mode: validate</div>
+          </div>
+          <span id="val-exit" class="exit-badge">exit 0</span>
+        </div>
+        <div id="val-findings" class="findings-list"></div>
+      </div>
+    </section>
+
+    <section id="view-jcs" class="workspace hidden">
+      <div class="card editor-grid">
+        <div class="pane">
+          <label for="jcs-in"><span>Input JSON (trust envelope or artifact)</span><span>Arbitrary key order</span></label>
+          <textarea id="jcs-in" class="tall" spellcheck="false">{
+  "signature": "detached",
+  "identity": "did:web:example.com",
+  "numbers": [333333333.33333329, 1e30, 0.0],
+  "subject": {
+    "type": "application/mcp-server-card+json",
+    "identifier": "urn:air:example.com:mcp:telorama"
+  }
+}</textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">RFC 8785 CANONICAL BYTES</div>
+        <pre id="jcs-out" style="white-space:pre-wrap; word-break:break-all; margin-bottom:14px;"></pre>
+        <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px;">ARD DIGEST FIELD</div>
+        <pre id="jcs-digest"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import init, {
+      validate_json,
+      check_drift_lab,
+      canonicalize_jcs,
+      presets_json,
+    } from "./almanac_playground.js";
+
+    const $ = (id) => document.getElementById(id);
+
+    const state = {
+      presets: [],
+      activePreset: 0,
+      tab: "drift",
+      ready: false,
+    };
+
+    const themeOrder = ["auto", "dark", "light"];
+    let themeIdx = 0;
+    $("theme-toggle").addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % themeOrder.length;
+      const mode = themeOrder[themeIdx];
+      document.documentElement.setAttribute("data-theme", mode);
+      $("theme-toggle").textContent = "Theme: " + mode[0].toUpperCase() + mode.slice(1);
+    });
+
+    function switchTab(name) {
+      state.tab = name;
+      for (const t of ["drift", "validate", "jcs"]) {
+        $("tab-" + t).classList.toggle("active", t === name);
+        $("view-" + t).classList.toggle("hidden", t !== name);
+      }
+      evaluateCurrent();
+    }
+
+    $("tab-drift").addEventListener("click", () => switchTab("drift"));
+    $("tab-validate").addEventListener("click", () => switchTab("validate"));
+    $("tab-jcs").addEventListener("click", () => switchTab("jcs"));
+
+    function renderFindings(container, data, bannerEl, titleEl, exitEl, modeEl) {
+      if (!data.ok) {
+        bannerEl.className = "verdict-banner err";
+        titleEl.textContent = "UNPARSEABLE INPUT";
+        exitEl.textContent = "exit 2";
+        if (modeEl) modeEl.textContent = data.error || "parse error";
+        container.innerHTML = `<div class="finding"><div class="detail">${escapeHtml(data.error || "Parse error")}</div></div>`;
+        return;
+      }
+
+      const code = data.exit_code;
+      const pass = code === 0;
+      bannerEl.className = "verdict-banner " + (pass ? "pass" : "fail");
+      titleEl.textContent = pass ? "PASS (Gate Clean)" : "FAIL (Drift Detected)";
+      exitEl.textContent = `exit ${code}`;
+      if (modeEl) modeEl.textContent = `mode: ${data.mode} | fail-at: ${data.fail_at}`;
+
+      if (container.id === "drift-findings") {
+        $("cnt-crit").textContent = data.counts?.CRITICAL ?? 0;
+        $("cnt-major").textContent = data.counts?.MAJOR ?? 0;
+        $("cnt-minor").textContent = data.counts?.MINOR ?? 0;
+      }
+
+      if (!data.findings || data.findings.length === 0) {
+        container.innerHTML = `<div class="finding"><div class="detail">Zero findings. Published catalog, baseline, and surface agree.</div></div>`;
+        return;
+      }
+
+      container.innerHTML = data.findings
+        .map((f) => {
+          const entry = f.entry ? `<span class="entry-urn">${escapeHtml(f.entry)}</span>` : "";
+          return `<div class="finding">
+            <div class="finding-top">
+              <span class="sev-tag sev-${escapeHtml(f.severity)}">${escapeHtml(f.severity)}</span>
+              <span class="kind-name">${escapeHtml(f.kind)}</span>
+              ${entry}
+            </div>
+            <div class="detail">${escapeHtml(f.detail)}</div>
+          </div>`;
+        })
+        .join("");
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function evaluateCurrent() {
+      if (!state.ready) return;
+      const today = $("today-input").value || "2026-12-09";
+      const preset = state.presets[state.activePreset];
+      const nowUnix = preset ? preset.now_unix : 1796774400;
+      const failAt = $("fail-at").value;
+
+      if (state.tab === "drift") {
+        const res = JSON.parse(
+          check_drift_lab(
+            $("ed-ard").value,
+            $("ed-legacy").value,
+            $("ed-baseline").value,
+            $("ed-live").value,
+            $("ed-overrides").value,
+            failAt,
+            $("ed-jwks").value,
+            today,
+            BigInt(nowUnix)
+          )
+        );
+        renderFindings($("drift-findings"), res, $("drift-banner"), $("drift-title"), $("drift-exit"), $("drift-mode"));
+        $("ci-snippet").textContent = `- uses: david-engelmann/almanac-ai@v0.1.0\n  with:\n    site: .\n    fail-at: ${failAt}`;
+      } else if (state.tab === "validate") {
+        const res = JSON.parse(
+          validate_json($("val-ard").value, $("val-legacy").value, $("val-jwks").value, today, BigInt(nowUnix))
+        );
+        renderFindings($("val-findings"), res, $("val-banner"), $("val-title"), $("val-exit"), null);
+      } else {
+        const res = JSON.parse(canonicalize_jcs($("jcs-in").value));
+        if (res.ok) {
+          $("jcs-out").textContent = res.canonical;
+          $("jcs-digest").textContent = res.digest;
+        } else {
+          $("jcs-out").textContent = res.error;
+          $("jcs-digest").textContent = "-";
+        }
+      }
+    }
+
+    function applyPreset(idx) {
+      state.activePreset = idx;
+      const p = state.presets[idx];
+      if (!p) return;
+      $("preset-summary").textContent = p.summary;
+      $("fail-at").value = p.fail_at;
+      $("today-input").value = p.today;
+      $("ed-ard").value = p.ard_json;
+      $("ed-legacy").value = p.legacy_json;
+      $("ed-baseline").value = p.baseline_json;
+      $("ed-live").value = p.live_snapshot_json;
+      $("ed-overrides").value = p.overrides_json;
+      $("ed-jwks").value = p.jwks_json;
+
+      $("val-ard").value = p.ard_json;
+      $("val-legacy").value = p.legacy_json;
+      $("val-jwks").value = p.jwks_json;
+
+      document.querySelectorAll("#preset-buttons button").forEach((btn, i) => {
+        btn.classList.toggle("active", i === idx);
+      });
+      evaluateCurrent();
+    }
+
+    for (const id of [
+      "ed-ard",
+      "ed-legacy",
+      "ed-baseline",
+      "ed-live",
+      "ed-overrides",
+      "ed-jwks",
+      "val-ard",
+      "val-legacy",
+      "val-jwks",
+      "jcs-in",
+      "today-input",
+    ]) {
+      $(id).addEventListener("input", evaluateCurrent);
+    }
+    $("fail-at").addEventListener("change", evaluateCurrent);
+
+    async function boot() {
+      await init();
+      state.ready = true;
+      state.presets = JSON.parse(presets_json());
+      const box = $("preset-buttons");
+      box.innerHTML = "";
+      state.presets.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = p.label;
+        btn.addEventListener("click", () => applyPreset(idx));
+        box.appendChild(btn);
+      });
+      $("wasm-status").textContent = "Zero-server client WASM active";
+      $("wasm-status").classList.add("ready");
+      applyPreset(0);
+    }
+
+    boot().catch((err) => {
+      $("wasm-status").textContent = "WASM load failed: " + err;
+    });
+  </script>
+</body>
+</html>
