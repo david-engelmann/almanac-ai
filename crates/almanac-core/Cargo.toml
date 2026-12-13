@@ -15,7 +15,7 @@ categories = ["development-tools", "web-programming"]
 [dependencies]
 serde = { workspace = true }
 serde_json = { workspace = true }
-sha2 = "0.10"
+sha2 = "0.11"
 # The provably shortest float digits RFC 8785's
 # number serialization needs. Rust's own float
 # formatting can run one digit long on exactly the
